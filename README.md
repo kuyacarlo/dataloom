@@ -14,6 +14,8 @@ tab.
 - [x] Repo bootstrapped from the official `agentify-website` templates + runtime
 - [x] Internal schedule: **submit before EoY**, recheck by Jan 3 (see
   `CONSTRAINTS.md`)
+- [x] Decisions: **Cloudflare Workers static assets**; **agent-less offline
+  mode (PWA)** added; name `DataLoom`; peer-sharing on
 - [ ] Data core (sql.js + CSV loader + guarded `run_sql`)
 - [ ] Site actions + agent network (`data_guide` + `sql_analyst`)
 - [ ] Deploy + official conformance check PASS
@@ -23,19 +25,25 @@ tab.
 
 - `CONSTRAINTS.md` — canonical deadline, gates, submission requirements
 - Full plan: `../hackathon-research/cognizant-oaw-2026/PLAN.md`
+- Research prompts (Google Deep Research):
+  `../hackathon-research/cognizant-oaw-2026/RESEARCH-PROMPTS.md`
+  (engine/PWA · PH datasets · landscape · SQL guard)
 - Spec: https://github.com/cognizant-ai-labs/agentic-web (clone at
   `../hackathon-research/cognizant-oaw-2026/agentic-web`)
 
 ## Design (target)
 
-- **Modes:** SQL console (no key needed) · assistant chat (BYOK via the official
-  runtime) · CSV upload (local parse, nothing uploaded)
+- **Modes:** SQL console (no key needed) · **offline PWA, agent-less**
+  (service-worker cached shell + datasets; SQL console and uploads work with no
+  network) · assistant chat (BYOK via the official runtime, online only) · CSV
+  upload (local parse, nothing uploaded)
 - **Agents:** `data_guide` (front) + `sql_analyst` (specialist)
 - **Site actions:** `list_datasets` (read), `describe_dataset` (read),
   `run_sql` (read, guarded: single SELECT/WITH only, capped rows),
   `select_dataset` (write, reversible)
 - **Peers:** read actions shared through the action bridge; `links.json`
-- **Hosting:** Cloudflare static (HTTPS) with CORS `*` on agent files
+- **Hosting:** **Cloudflare Workers static assets** (HTTPS) with CORS `*` on
+  agent files; PWA `sw.js` + `manifest.webmanifest` same-origin
 
 ## Run locally
 
