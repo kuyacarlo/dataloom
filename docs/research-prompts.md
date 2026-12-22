@@ -6,6 +6,10 @@ prompt 1 first — it unblocks D1 (engine choice). Save the returned reports as
 `research/01-engine.md`, `research/02-datasets.md`, `research/03-landscape.md`,
 `research/04-sql-guard.md` in the build repo (`~/projects/dataloom/`).
 
+**Problem validation is a separate, standalone prompt** (RLSRU matrix + Big 4/
+MBB check + First Principles 5 Whys + ICP): `./RESEARCH-PROMPT-RLSRU.md` →
+save the report as `research/05-rlsru.md`.
+
 ---
 
 ## Prompt 1 — In-browser SQL engine + offline PWA + Cloudflare Workers static assets
