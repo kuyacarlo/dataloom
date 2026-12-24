@@ -547,7 +547,7 @@ style: |
   <li><span class="tag">VERIFIED</span><span>Zero-key browser flow: UAR 8 findings, vulnerability 11 findings, peer lookup, receipt finalize and download.</span></li>
   <li><span class="tag">PASS</span><span>9 unit tests; <code>check-all.mjs</code> 4 checks passed; MIT source, static deploy.</span></li>
 </ul>
-<p class="subline limit">Limit: real-key Otari conformance is pending. The key check passed, but the hosted model request returned HTTP 402 Insufficient funds. Self-hosted Otari + Ollama local test path verified.</p>
+<p class="subline limit">Limit: real-key conformance is pending. The default router is OpenRouter; the page passes scripted-only checks and the zero-key flow works. A real-key run with <code>CONFORMANCE_OPENROUTER_API_KEY</code> has not been executed.</p>
 
 <!-- NOTE: 1:24-1:38. State the scripted-only boundary plainly. Do not claim a real-key PASS. -->
 

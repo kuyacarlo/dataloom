@@ -54,7 +54,7 @@ behind Purview DLP + VDI; small PH NGOs; non-technical generalists.
      before calling the peer (only CVE IDs / control codes; zero emails,
      hostnames, internal IPs, or raw rows).
 3. **Egress firewall + schema-only BYOK assistant** — optional BYOK drawer
-   (Otari / OpenRouter / OpenAI-compatible) with a schema-only guardrail
+   (OpenRouter / OpenAI-compatible) with a schema-only guardrail
    (column names, types, counts, public finding IDs, preset SQL and receipt
    metadata; never raw rows) and an Outbound Payload Inspector showing exact
    bytes transmitted (0 bytes to any LLM in zero-key mode; the peer receives only
@@ -126,7 +126,7 @@ must pass on both origins independently of the extension, and
       `check_site.mjs --local-site --scripted-only` PASS on both origins;
       `check_partner.mjs` OK for the desk → peer path (local HTTP only)
 - [x] Deploy both origins to HTTPS (Cloudflare Workers static assets) via GitHub Actions; live conformance PASS on both origins + partner OK
-- [ ] Real-key official conformance run (Otari key works but account returned 402 Insufficient funds)
+- [ ] Real-key official conformance run (default router is OpenRouter; run with `CONFORMANCE_OPENROUTER_API_KEY`)
 - [ ] Submission assets (video recorded by entrant, Devpost form) + submit
 
 **Old WIP archive:** the earlier sql.js/Pyodide D1 spike is moved out of the

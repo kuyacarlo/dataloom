@@ -75,12 +75,14 @@ all PASS; `check_partner.mjs` OK. `node scripts/check-all.mjs` also prints
 `PASS: 4 checks passed` (9 tests). These are local HTTP checks, not live HTTPS
 conformance.
 
-`.env` is gitignored and must never be committed. It holds `OTARI_API_KEY`,
-which is only for local conformance checks (`check_site.mjs`,
-`check_partner.mjs`) and local hosted runs against the Otari router. A real-key
-run on the intel peer with that key passed the key test but the real model
-request returned HTTP 402 Insufficient funds from `api.otari.ai`; real-key
-conformance is blocked on account balance, not code, and is not a PASS.
+`.env` is gitignored and must never be committed. The default router is now
+OpenRouter (`https://openrouter.ai/api/v1`) with model
+`google/gemma-4-31b-it:free`. For a local real-key conformance check, export
+`CONFORMANCE_OPENROUTER_API_KEY` for the command and never commit it. The old
+`OTARI_API_KEY` in `.env` was for the legacy Otari router; its earlier run
+passed the key check but the model request returned HTTP 402 Insufficient
+funds, and Otari is no longer the default. `docs/OTARI-LOCAL.md` remains an
+optional self-hosted test reference.
 
 ## Headers
 
@@ -150,7 +152,7 @@ Generated files rewritten by the build: `<site>/<network>.network.json`,
 `agent-mcp.json`, `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json`,
 `bridge/action-bridge.html`, and `bridge/agent-manifest.json`.
 
-Official conformance checks (`check_site.mjs` on each origin, `check_partner.mjs` for the peer path) pass locally in scripted-only mode and on the live HTTPS origins (GitHub Actions run `51683804370` and manual re-run from thinkpad). Real-key conformance is pending: the local attempt returned HTTP 402 Insufficient funds from `api.otari.ai` with the `.env` key (the key test itself works). See `docs/OTARI-LOCAL.md` for a zero-cost self-hosted Otari test path.
+Official conformance checks (`check_site.mjs` on each origin, `check_partner.mjs` for the peer path) pass locally in scripted-only mode and on the live HTTPS origins (GitHub Actions run `51683804370` and manual re-run from thinkpad). Real-key conformance is pending: the default router is OpenRouter, and a run with `CONFORMANCE_OPENROUTER_API_KEY` has not been executed yet. See `docs/OTARI-LOCAL.md` only for the optional self-hosted Otari test path.
 
 ## GitHub Actions deploy
 

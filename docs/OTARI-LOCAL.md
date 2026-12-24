@@ -1,4 +1,8 @@
-# Testing Otari locally without paying
+# Testing Otari locally without paying (optional; not the default)
+
+> DataLoom now defaults to OpenRouter (`https://openrouter.ai/api/v1`, model
+> `google/gemma-4-31b-it:free`). This document is kept only as an optional
+> self-hosted Otari test path for the vendored runtime's Otari support.
 
 The hosted Otari key in `.env` passes the key check but its account returned
 `402 Insufficient funds` for real model requests. Otari is open source, so the
