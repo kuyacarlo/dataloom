@@ -1,0 +1,85 @@
+{
+  "brand": "DataLoom Assistant",
+  "networks": [
+    {
+      "name": "dataloom_desk",
+      "front_man": "dataloom_guide",
+      "hocon": "./dataloom_desk.network.json",
+      "description": "Run local compliance and vulnerability evidence triage, record reviewer decisions and finalize a SHA-256 audit receipt without sending raw rows.",
+      "tags": [
+        "agentified-website",
+        "grc",
+        "evidence-triage"
+      ],
+      "sample_queries": [
+        "What synthetic tables are loaded and what does the workbench state show?",
+        "Load the user access review data and run the deterministic audit.",
+        "Record REVOKE for the orphaned terminated account finding with rationale and reviewer name.",
+        "Build the sanitized lookup keys for the intel peer.",
+        "Finalize the audit receipt for the current decisions."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8098"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the intel peer in allowed_peers, after the visitor agrees on the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "dataloom_desk",
+    "front_man": "dataloom_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#185a45"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "dataloom_desk",
+        "front_man": "dataloom_guide",
+        "aliases": [
+          "dataloom_desk",
+          "dataloom_guide"
+        ],
+        "url": "dataloom_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workbench_state",
+      "load_local_table",
+      "run_deterministic_audit",
+      "extract_sanitized_lookup_keys",
+      "commit_reviewer_signoff",
+      "finalize_audit_pack"
+    ]
+  }
+}

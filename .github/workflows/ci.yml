@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout DataLoom
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Checkout OAW agentify-website toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 1dea725bfd77e2a6cdeca13eea3547ad7672fabe
+          path: .oaw/agentic-web
+          fetch-depth: 1
+
+      - name: Run checks
+        env:
+          DATALOOM_BUILD_NETWORK: ${{ github.workspace }}/.oaw/agentic-web/skills/agentify-website/scripts/build_network.mjs
+        run: node scripts/check-all.mjs

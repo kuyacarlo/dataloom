@@ -1,0 +1,10 @@
+// Assets-only Cloudflare Workers static-assets config for the DataLoom intel-peer origin.
+// Serves the intel-peer/ folder as its own origin; no Worker script.
+// Not deployed or validated against Cloudflare yet. See docs/DEPLOYMENT.md.
+{
+  "name": "dataloom-intel-peer",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./"
+  }
+}

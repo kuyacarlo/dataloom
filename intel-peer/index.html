@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DataLoom Intel Peer — CISA KEV and control reference</title>
+    <meta name="description" content="Read-only public reference catalog for the DataLoom evidence triage workbench: CISA KEV metadata and paraphrased compliance-control summaries.">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./assistant.css">
+    <script type="module" src="./script.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html">DataLoom Intel Peer</a>
+        <nav aria-label="Primary">
+          <a href="#kev">KEV catalog</a>
+          <a href="#controls">Controls</a>
+          <a href="#assistant">Assistant</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Public threat and control reference for evidence triage</h1>
+        <p class="lede">This static peer serves a pinned CISA Known Exploited Vulnerabilities snapshot and paraphrased compliance-control summaries. It is read-only and contains no private records.</p>
+        <dl class="summary-strip" id="snapshot-summary">
+          <div><dt>KEV records</dt><dd id="kev-count">Loading…</dd></div>
+          <div><dt>Catalog version</dt><dd id="kev-version">Loading…</dd></div>
+          <div><dt>Controls</dt><dd id="control-count">Loading…</dd></div>
+          <div><dt>Snapshot SHA-256</dt><dd id="kev-hash" class="mono">Loading…</dd></div>
+        </dl>
+      </section>
+
+      <section id="kev" aria-labelledby="kev-heading">
+        <h2 id="kev-heading">CISA KEV catalog</h2>
+        <p>Source: CISA Known Exploited Vulnerabilities Catalog (CC0). Showing the newest entries unless you search or filter.</p>
+        <form class="filter-row" id="kev-filter" role="search">
+          <label for="kev-query">Search CVE, vendor, product or vulnerability</label>
+          <input id="kev-query" name="query" type="search" autocomplete="off" placeholder="CVE-2021-44228 or product name">
+          <label for="ransomware-filter">Ransomware use</label>
+          <select id="ransomware-filter" name="ransomware">
+            <option value="all">All entries</option>
+            <option value="Known">Known</option>
+            <option value="Unknown">Unknown</option>
+          </select>
+          <button type="submit" id="kev-search-button">Show matching entries</button>
+        </form>
+        <p id="kev-status" role="status">Loading KEV entries…</p>
+        <div class="table-wrap">
+          <table id="kev-table">
+            <thead>
+              <tr>
+                <th scope="col">CVE</th>
+                <th scope="col">Vendor / product</th>
+                <th scope="col">Added</th>
+                <th scope="col">Due</th>
+                <th scope="col">Ransomware</th>
+              </tr>
+            </thead>
+            <tbody id="kev-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="controls" aria-labelledby="controls-heading">
+        <h2 id="controls-heading">Compliance control and legal reference</h2>
+        <p>Paraphrased summaries for mapping findings, plus a penalty-schedule legal reference that is not itself a control. These are not legal advice and do not reproduce the standards.</p>
+        <div class="table-wrap">
+          <table id="controls-table">
+            <thead>
+              <tr>
+                <th scope="col">Code</th>
+                <th scope="col">Framework</th>
+                <th scope="col">Title</th>
+                <th scope="col">Summary</th>
+              </tr>
+            </thead>
+            <tbody id="controls-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask DataLoom Intel Peer</h2>
+        <p>Look up public CVE IDs against the KEV snapshot or list the bundled control summaries.</p>
+        <p class="assistant-note">Your messages go to the LLM provider you choose in the settings below. This site never asks for private data.</p>
+        <p id="assistant-status" role="status">Connecting the assistant. If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>DataLoom Intel Peer is a static Open Agentic Web site. Its action bridge shares read-only public reference queries only.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "dataloom_intel_peer",
+      "front_man": "intel_guide",
+      "aliases": [
+        "dataloom_intel_peer",
+        "intel_guide"
+      ],
+      "url": "dataloom_intel_peer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

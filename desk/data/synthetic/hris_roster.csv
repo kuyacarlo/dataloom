@@ -1,0 +1,13 @@
+employee_id,full_name,email,department,manager_email,employment_status,hire_date,termination_date,last_login_date
+EMP-001,Maya Santos,maya.santos@example.test,Finance,mark.reyes@example.test,ACTIVE,2022-03-14,,2026-12-20
+EMP-002,Ravi Menon,ravi.menon@example.test,IT,mark.reyes@example.test,ACTIVE,2021-07-01,,2026-12-18
+EMP-003,Lena Cruz,lena.cruz@example.test,Sales,mark.reyes@example.test,TERMINATED,2020-01-10,2026-09-15,2026-09-10
+EMP-004,Noah Lim,noah.lim@example.test,Operations,mark.reyes@example.test,ACTIVE,2023-02-20,,2026-06-01
+EMP-005,Iris Tan,iris.tan@example.test,IT,mark.reyes@example.test,ACTIVE,2024-05-06,,2026-12-19
+EMP-006,Omar Bautista,omar.bautista@example.test,Platform,mark.reyes@example.test,ACTIVE,2019-11-04,,2026-12-22
+EMP-007,Jules Aquino,jules.aquino@example.test,Finance,mark.reyes@example.test,TERMINATED,2021-04-12,2026-03-30,2026-03-25
+EMP-008,Bea Ramos,bea.ramos@example.test,Support,mark.reyes@example.test,ACTIVE,2025-01-15,,2026-12-23
+EMP-009,Kai Navarro,kai.navarro@example.test,IT,mark.reyes@example.test,ACTIVE,2022-09-01,,2026-11-30
+EMP-010,Sofia Villar,sofia.villar@example.test,HR,mark.reyes@example.test,ACTIVE,2020-06-08,,2026-12-21
+EMP-011,Theo Castillo,theo.castillo@example.test,Platform,mark.reyes@example.test,ACTIVE,2023-08-14,,2026-08-15
+EMP-012,Ari Mendoza,ari.mendoza@example.test,Finance,mark.reyes@example.test,ACTIVE,2024-10-01,,2026-12-24

@@ -1,0 +1,16 @@
+entitlement_id,employee_id,system,role,privilege_level,account_status,approver_email,last_reviewed_date
+ENT-1001,EMP-001,GitHub,member,STANDARD,ACTIVE,mark.reyes@example.test,2026-10-01
+ENT-1002,EMP-002,AWS,AdministratorAccess,PRIVILEGED,ACTIVE,mark.reyes@example.test,2026-11-15
+ENT-1003,EMP-003,AWS,Developer,STANDARD,ACTIVE,mark.reyes@example.test,2026-08-20
+ENT-1004,EMP-003,GitHub,member,STANDARD,DISABLED,mark.reyes@example.test,2026-09-15
+ENT-1005,EMP-004,Okta,SalesforceUser,STANDARD,ACTIVE,mark.reyes@example.test,2026-09-01
+ENT-1006,EMP-005,AWS,BillingAdmin,PRIVILEGED,ACTIVE,,2026-12-01
+ENT-1007,EMP-005,GitHub,org-owner,PRIVILEGED,ACTIVE,iris.tan@example.test,2026-12-02
+ENT-1008,EMP-006,GitHub,org-owner,PRIVILEGED,ACTIVE,mark.reyes@example.test,2026-12-10
+ENT-1009,EMP-006,AWS,AdministratorAccess,PRIVILEGED,ACTIVE,mark.reyes@example.test,2026-12-10
+ENT-1010,EMP-007,AWS,Developer,STANDARD,DISABLED,mark.reyes@example.test,2026-04-01
+ENT-1011,EMP-008,Zendesk,SupportAgent,STANDARD,ACTIVE,sam.reyes@example.test,2026-11-20
+ENT-1012,EMP-009,GitHub,org-owner,PRIVILEGED,ACTIVE,kai.navarro@example.test,2026-10-05
+ENT-1013,EMP-010,Workday,HRAdmin,PRIVILEGED,ACTIVE,mark.reyes@example.test,2026-11-01
+ENT-1014,EMP-011,AWS,AdministratorAccess,PRIVILEGED,ACTIVE,mark.reyes@example.test,2026-08-01
+ENT-1015,EMP-012,GitHub,member,STANDARD,ACTIVE,mark.reyes@example.test,2026-12-05

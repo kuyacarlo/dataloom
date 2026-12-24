@@ -1,0 +1,17 @@
+{
+  "name": "dataloom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"desk/tests/*.test.mjs\" \"intel-peer/tests/*.test.mjs\"",
+    "check": "node scripts/check-all.mjs",
+    "check:networks": "node scripts/check-all.mjs --networks-only",
+    "build:networks": "node scripts/build-networks.mjs",
+    "verify": "node scripts/check-all.mjs"
+  }
+}

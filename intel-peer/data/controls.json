@@ -1,0 +1,86 @@
+{
+  "snapshot": {
+    "version": "2026-12-25",
+    "license": "MIT (DataLoom-authored summaries; source standards are cited, not reproduced)",
+    "notes": "Short paraphrased summaries for evidence-mapping demonstration. This is not legal advice and does not reproduce copyrighted standards text. Verify against the official publications."
+  },
+  "controls": [
+    {
+      "code": "ISO27001-A.5.18",
+      "framework": "ISO/IEC 27001:2022",
+      "title": "Access rights",
+      "summary": "Establish and operate a process to assign, review, modify and remove access rights to information and information-processing facilities.",
+      "applies_to": [
+        "uar"
+      ],
+      "source_url": "https://www.iso.org/standard/27001",
+      "kind": "control"
+    },
+    {
+      "code": "ISO27001-A.8.2",
+      "framework": "ISO/IEC 27001:2022",
+      "title": "Privileged access rights",
+      "summary": "Restrict, control and review privileged access rights, and require explicit approval for elevated roles.",
+      "applies_to": [
+        "uar",
+        "vuln"
+      ],
+      "source_url": "https://www.iso.org/standard/27001",
+      "kind": "control"
+    },
+    {
+      "code": "ISO27001-A.8.8",
+      "framework": "ISO/IEC 27001:2022",
+      "title": "Management of technical vulnerabilities",
+      "summary": "Identify, assess and remediate technical vulnerabilities in a timely manner, with prioritisation based on risk and exploitation evidence.",
+      "applies_to": [
+        "vuln"
+      ],
+      "source_url": "https://www.iso.org/standard/27001",
+      "kind": "control"
+    },
+    {
+      "code": "SOC2-CC6.1",
+      "framework": "SOC 2 Trust Services Criteria",
+      "title": "Logical access controls",
+      "summary": "Logical access security software, infrastructure and architectures are in place to protect information assets, with access granted only to authorised personnel.",
+      "applies_to": [
+        "uar",
+        "vuln"
+      ],
+      "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+      "kind": "control"
+    },
+    {
+      "code": "SOC2-CC6.3",
+      "framework": "SOC 2 Trust Services Criteria",
+      "title": "Role-based access and least privilege",
+      "summary": "Role-based access and least-privilege principles govern access, with periodic review and removal of inappropriate access.",
+      "applies_to": [
+        "uar"
+      ],
+      "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+      "kind": "control"
+    },
+    {
+      "code": "PCI-DSS-7.2.4",
+      "framework": "PCI DSS v4.0.1",
+      "title": "Review user accounts and access privileges",
+      "summary": "Review user accounts and access privileges at least once every six months to confirm access remains appropriate and authorised.",
+      "applies_to": [
+        "uar"
+      ],
+      "source_url": "https://www.pcisecuritystandards.org/document_library/",
+      "kind": "control"
+    },
+    {
+      "code": "PH-NPC-2022-01",
+      "framework": "Philippines National Privacy Commission (legal context)",
+      "title": "Legal context \u2014 Administrative fines framework (NPC Circular No. 2022-01)",
+      "summary": "Guidelines on Administrative Fines dated 8 August 2022: Grave Infractions 0.5% to 3% of prior-year annual gross income; Major Infractions 0.25% to 2%; Other Infractions PHP 50,000 to PHP 200,000 or up to PHP 50,000 for failure to comply with an NPC order; total imposable fine for a single act capped at PHP 5,000,000. General DPA penalty schedule, not an access-review control.",
+      "applies_to": [],
+      "source_url": "https://privacy.gov.ph/wp-content/uploads/2022/08/NPC-CIRCULAR-NO.-2022-01-GUIDELINES-ON-ADMINISTRATIVE-FINES-dated-08-AUGUST-2022-w-SGD.pdf",
+      "kind": "legal_context"
+    }
+  ]
+}

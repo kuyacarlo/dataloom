@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DataLoom Intel Peer">
+  <rect width="64" height="64" rx="12" fill="#1f5f4a"/>
+  <path d="M16 20h32v8H16zM16 36h32v8H16z" fill="#ffffff"/>
+  <path d="M26 14v36M38 14v36" stroke="#ffffff" stroke-width="4"/>
+</svg>

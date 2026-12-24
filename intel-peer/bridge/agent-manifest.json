@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "dataloom_intel_peer"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

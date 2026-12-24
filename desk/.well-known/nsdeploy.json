@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "dataloom_desk",
+      "front_man": "dataloom_guide",
+      "aliases": [
+        "dataloom_desk",
+        "dataloom_guide"
+      ],
+      "url": "dataloom_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

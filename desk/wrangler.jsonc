@@ -1,0 +1,12 @@
+// Assets-only Cloudflare Workers static-assets config for the DataLoom desk origin.
+// Serves the desk/ folder as its own origin; no Worker script.
+// Desk wasm is vendored gzip-compressed (duckdb-eh.wasm.gz, ~7.3 MiB) and
+// decompressed in-browser; live deploy remains unverified.
+// See docs/DEPLOYMENT.md.
+{
+  "name": "dataloom-desk",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./"
+  }
+}

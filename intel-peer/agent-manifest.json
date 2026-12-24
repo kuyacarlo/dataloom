@@ -1,0 +1,77 @@
+{
+  "brand": "DataLoom Intel Peer",
+  "networks": [
+    {
+      "name": "dataloom_intel_peer",
+      "front_man": "intel_guide",
+      "hocon": "./dataloom_intel_peer.network.json",
+      "description": "Query public CISA KEV metadata and paraphrased compliance-control summaries.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What CISA KEV catalog snapshot is this site serving?",
+        "Is CVE-2021-44228 in the CISA KEV catalog and what is its due date?",
+        "Which bundled control codes cover privileged access reviews?",
+        "Can you scan my private employee CSV?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only public reference site. It does not call other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "dataloom_intel_peer",
+    "front_man": "intel_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f5f4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "dataloom_intel_peer",
+        "front_man": "intel_guide",
+        "aliases": [
+          "dataloom_intel_peer",
+          "intel_guide"
+        ],
+        "url": "dataloom_intel_peer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_peer_snapshot",
+      "match_kev",
+      "list_controls"
+    ]
+  }
+}
