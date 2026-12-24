@@ -120,11 +120,7 @@ runtime files and a notice:
 `DecompressionStream("gzip")`, and passes a `Blob` URL with `application/wasm`
 MIME type to `AsyncDuckDB.instantiate()`. The raw uncompressed wasm files are
 not in the tree, so the largest desk file is the 7.3 MiB gzip wasm, under the
-25 MiB limit. This works in local Chrome 159. **Live Cloudflare upload/serving
-of the gzipped path is still unverified**; run the deploy and the official
-conformance checks after configuring the two origins. `intel-peer/` has no wasm
-and its largest file is `data/cisa-kev.json` (~1.9 MB); its deploy is also
-unverified.
+25 MiB limit. This works in local Chrome 159 and on the live Cloudflare origin (live desk browser flow passed after deploy; `duckdb-eh.wasm.gz` served as `application/gzip`). `intel-peer/` has no wasm and its largest file is `data/cisa-kev.json` (~1.9 MB).
 
 ## Two-origin URLs to update before deploying
 
@@ -151,16 +147,27 @@ Generated files rewritten by the build: `<site>/<network>.network.json`,
 `agent-mcp.json`, `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json`,
 `bridge/action-bridge.html`, and `bridge/agent-manifest.json`.
 
-Official conformance checks (`check_site.mjs` on each origin,
-`check_partner.mjs` for the peer path) pass locally in scripted-only mode
-(`--local-site --scripted-only`; peer check OK) but still need to pass against
-the HTTPS origins before the deployment is considered working. Real-key
-conformance is also pending: the local attempt returned HTTP 402 Insufficient
-funds from `api.otari.ai` with the `.env` key (the key test itself works).
+Official conformance checks (`check_site.mjs` on each origin, `check_partner.mjs` for the peer path) pass locally in scripted-only mode and on the live HTTPS origins (GitHub Actions run `51637785642` and manual re-run from thinkpad). Real-key conformance is pending: the local attempt returned HTTP 402 Insufficient funds from `api.otari.ai` with the `.env` key (the key test itself works). See `docs/OTARI-LOCAL.md` for a zero-cost self-hosted Otari test path.
 
-Deploy commands once the two-origin production URLs are set (not run, not verified):
+## GitHub Actions deploy
 
-```sh
-npx wrangler deploy --config desk/wrangler.jsonc
-npx wrangler deploy --config intel-peer/wrangler.jsonc
-```
+Production deploys are automated by `.github/workflows/deploy.yml` on pushes to
+`main` (and `workflow_dispatch`):
+
+1. `checks` runs `node scripts/check-all.mjs`.
+2. `deploy-peer` runs `npx wrangler@4 deploy --config intel-peer/wrangler.jsonc`.
+3. `deploy-desk` runs `node scripts/configure-origins.mjs https://dataloom-intel-peer.kuyacarlo.workers.dev`
+   then rebuilds networks and runs `npx wrangler@4 deploy --config desk/wrangler.jsonc`.
+4. `verify-live` runs the official OAW checker on both live HTTPS origins and
+   `check_partner.mjs` for the cross-origin peer path.
+
+Required GitHub repository secrets (set, values not committed):
+
+- `CLOUDFLARE_API_TOKEN` — account-owned token on the `magallanes` account
+  (`04a311dd63265e896ca15a8e8124f144`), name `dataloom-github-actions-2026-12-25`,
+  Workers Scripts Write + Account Settings Read, expires 2027-12-31.
+- `CLOUDFLARE_ACCOUNT_ID` — `04a311dd63265e896ca15a8e8124f144`.
+
+Local config (`desk/agent-manifest.json` allowed_peers and HOCON peer URL) stays
+on the loopback peer; the deploy job rewrites those in its checkout with
+`scripts/configure-origins.mjs` before building the production desk bundle.

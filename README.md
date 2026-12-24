@@ -125,8 +125,8 @@ must pass on both origins independently of the extension, and
 - [x] Local gates: `node scripts/check-all.mjs` passes (9 tests); official
       `check_site.mjs --local-site --scripted-only` PASS on both origins;
       `check_partner.mjs` OK for the desk → peer path (local HTTP only)
-- [ ] Real-key official conformance run + production two-origin URLs
-- [ ] Deploy both origins to HTTPS (Cloudflare Workers static assets)
+- [x] Deploy both origins to HTTPS (Cloudflare Workers static assets) via GitHub Actions; live conformance PASS on both origins + partner OK
+- [ ] Real-key official conformance run (Otari key works but account returned 402 Insufficient funds)
 - [ ] Submission assets (video recorded by entrant, Devpost form) + submit
 
 **Old WIP archive:** the earlier sql.js/Pyodide D1 spike is moved out of the
@@ -145,6 +145,19 @@ Delete that folder when the project finishes (user directive 2026-12-23).
 - OAW spec, checker, and starter kit:
   https://github.com/cognizant-ai-labs/agentic-web (clone at
   `../hackathon-research/cognizant-oaw-2026/agentic-web`)
+
+## Live deployment
+
+- Desk: **https://dataloom-desk.kuyacarlo.workers.dev/**
+- Intel peer: **https://dataloom-intel-peer.kuyacarlo.workers.dev/**
+- Repository: **https://github.com/kuyacarlo/dataloom**
+
+Deploys run through GitHub Actions (`.github/workflows/deploy.yml`) using
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets. The
+workflow runs checks, deploys the peer, configures the desk for the production
+peer origin and rebuilds its networks, deploys the desk, then runs the official
+live `check_site.mjs` and `check_partner.mjs` checks on the deployed HTTPS
+origins. See `docs/DEPLOYMENT.md`.
 
 ## Run locally
 

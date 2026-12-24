@@ -4,6 +4,14 @@ Cognizant Open Agentic Web Challenge (Devpost challenge id 32026).
 Canonical deadline: Monday, January 11, 2027, 8:00 AM Pacific Time = Tuesday, January 12, 2027, 00:00 GMT+8.
 Internal target from `CONSTRAINTS.md`: submit before January 1, 2027 and recheck by January 2-3, 2027.
 
+## Live project
+
+- Desk: https://dataloom-desk.kuyacarlo.workers.dev/
+- Intel peer: https://dataloom-intel-peer.kuyacarlo.workers.dev/
+- Public repository: https://github.com/kuyacarlo/dataloom
+
+GitHub Actions `Deploy and verify` run `51637785642` deployed both origins and passed live `check_site.mjs --scripted-only` on both origins plus `check_partner.mjs`. A full browser flow was also run against the live desk: UAR 8 findings, vulnerability 11 findings, 109/177-byte payloads, 3 KEV matches, receipt finalize/download. The real-key Otari run remains blocked by `402 Insufficient funds` on the supplied key; local self-hosted Otari with Ollama is the zero-cost test path.
+
 ## One-line pitch
 
 DataLoom is a zero-upload, browser-local DuckDB-WASM workbench for access-review and vulnerability evidence triage, with an Open Agentic Web split-execution peer for public KEV and control lookups.
@@ -82,7 +90,7 @@ Five wedge features, described from the code in this repository.
 
 **Local serving**: use `scripts/serve_site.mjs`, not the upstream `serve_site.mjs` from the OAW skill. The upstream copy lacks a `.wasm` MIME type mapping (`".wasm": "application/wasm"`), which the project copy adds. The desk now fetches `duckdb-eh.wasm.gz` and instantiates a `Blob` URL typed `application/wasm`, so the mapping is not on the current load path, but the project copy keeps it and is the script the docs and checks use.
 
-**Hosting**: two Cloudflare Workers static-assets deploys are intended, one per origin, with `_headers` setting `Access-Control-Allow-Origin: *` on public OAW files and CSP on `runtime/sandbox-worker.js`. No deploy has been run.
+**Hosting**: both origins are deployed on Cloudflare Workers static assets via GitHub Actions (`deploy.yml`), with `_headers` setting `Access-Control-Allow-Origin: *` on public OAW files and CSP on `runtime/sandbox-worker.js`. Live URLs: desk `https://dataloom-desk.kuyacarlo.workers.dev/`, peer `https://dataloom-intel-peer.kuyacarlo.workers.dev/`; public repo `https://github.com/kuyacarlo/dataloom`.
 
 ## Zero-key local demo
 
@@ -181,13 +189,13 @@ Useful local URLs and files:
 
 ### Not verified or not yet done
 
-- **Cloudflare deployment has not been run.** The wasm size blocker is resolved: `desk/vendor/duckdb/` ships only `duckdb-browser.bundle.mjs` (435,493 bytes), `duckdb-browser-eh.worker.js` (772,759 bytes), `duckdb-eh.wasm.gz` (7,639,912 bytes / ~7.3 MiB), and `NOTICE.md`; the raw `.wasm` files were removed, so the largest desk file is under Cloudflare's 25 MiB per-file limit. The app loads the gzipped wasm path, which works locally; live Cloudflare upload/serving of the gzipped path is still unverified. `intel-peer` has no wasm and its largest file is about 1.9 MB, but its deploy is also unverified.
-- **Official OAW checks pass locally in scripted-only mode, not yet against HTTPS.** Live `check_site.mjs` on the two HTTPS origins and live `check_partner.mjs` still need to be run. The real-key run reached `api.otari.ai` but returned HTTP 402 Insufficient funds, so real-key conformance is pending a funded account; do not report a real-key PASS.
+- **Cloudflare deployment is live and verified.** GitHub Actions `Deploy and verify` run `51637785642` deployed both origins; live `check_site.mjs --scripted-only` passed on both HTTPS origins (desk P1-P6 all PASS) and `check_partner.mjs` returned OK. Live desk served `duckdb-eh.wasm.gz` (application/gzip) and a real browser flow passed (audit, peer enrichment, decision, receipt finalize/download).
+- **Official OAW checks pass live in scripted-only mode; real-key conformance is pending.** Live `check_site.mjs` PASS on both origins and `check_partner.mjs` OK in Actions run `51637785642` and re-run locally from thinkpad. The real-key Otari run reached `api.otari.ai` but returned HTTP 402 Insufficient funds, so real-key conformance is blocked on account balance; do not report a real-key PASS. See `docs/OTARI-LOCAL.md` for the zero-cost self-hosted Otari/Ollama test path.
 - **Local browser two-origin peer flow is verified in zero-key mode** for UAR and vulnerability (see above); the video still needs to be recorded by the entrant in a browser with human explanation.
-- **No public HTTPS URL, no public repo URL, no public YouTube video, and no Devpost form submission exist yet.** The video must be recorded by the entrant in a browser with human explanation.
+- **Public HTTPS URLs and public repo exist; no public YouTube video and no Devpost form submission yet.** Desk `https://dataloom-desk.kuyacarlo.workers.dev/`, peer `https://dataloom-intel-peer.kuyacarlo.workers.dev/`, repo `https://github.com/kuyacarlo/dataloom`. The video must be recorded by the entrant in a browser with human explanation.
 - **Arbitrary user CSV upload is not implemented.** Only the bundled synthetic CSVs can be loaded. The desk fine-print now accurately says "Bundled synthetic demo data only. The demo parses CSV snapshots into DuckDB-WASM locally in your browser; nothing is sent to a server." (the earlier "Uploads are parsed" line was removed).
 - **The threat/control reference is a pinned snapshot, not a live registry fetch.** The peer serves the pinned CISA KEV snapshot (`2026.12.23`) and static paraphrased control summaries plus one legal-context entry; describe it as a pinned snapshot in submission materials.
-- **README status checklist is current as of 2026-12-25.** It shows implemented work and local tests/scripted-only conformance PASS, with deploy, real-key conformance, and video/Devpost submission still unchecked; keep it in sync if those change.
+- **README status checklist is current as of 2026-12-25.** It shows deployed origins, local/CI tests and scripted-only conformance PASS, with real-key conformance and video/Devpost submission still unchecked; keep it in sync if those change.
 - **The reusable `oaw-duckdb-split-bridge` community module named in `README.md` is not present as a separate package or published module.**
 - **Keyed live assistant behavior with Otari is not verified.** Manifests, network HOCON, runtime, and key settings UI are present; the local real-key run's key test worked, but the real model request returned HTTP 402 Insufficient funds. The keyed chat turn and `.assistant-review` dialog have not been exercised; screenshots show the assistant waiting for a provider key.
 - **Performance at larger CSV row counts was not measured.** The bundled demo tables are small (12, 15, and 10 rows). Do not claim tested 1k-500k row performance.
@@ -199,27 +207,28 @@ Official requirements are in `CONSTRAINTS.md` ("Submission requirements (hard)" 
 
 | Requirement | Status | Evidence or next action |
 | --- | --- | --- |
-| Public URL to open agentic website built with standard open web tech, OAW MVP conforming | **Pending** | Two static origins exist locally; the desk wasm size blocker is resolved (compressed wasm only, largest file ~7.3 MiB) and no deploy has been run. Deploy both Workers over HTTPS, update `allowed_peers` and peer URL in HOCON, rebuild with `node scripts/build-networks.mjs`, then verify with live `check_site.mjs` and `check_partner.mjs`. Never put a placeholder URL in Devpost. |
-| Conforming `.json` agent-network description | **Present locally; local scripted-only PASS** | `desk/agent-manifest.json` + `desk/dataloom_desk.network.json`; `intel-peer/agent-manifest.json` + `intel-peer/dataloom_intel_peer.network.json`; `scripts/check-all.mjs` passes network checks and local `check_site.mjs --local-site --scripted-only` passes on both origins. Live HTTPS PASS still to be recorded. |
-| Browser runtime | **Present** | `desk/runtime/` and `intel-peer/runtime/`; `desk/site.js` boots runtime at `#agent-app` with sandbox worker URL. Runtime loads in local browser and local scripted-only conformance passes; live HTTPS not verified yet. |
+| Public URL to open agentic website built with standard open web tech, OAW MVP conforming | **LIVE** | Desk `https://dataloom-desk.kuyacarlo.workers.dev/`, peer `https://dataloom-intel-peer.kuyacarlo.workers.dev/`; deployed via GitHub Actions run `51637785642`; live `check_site.mjs --scripted-only` PASS both + `check_partner.mjs` OK. |
+| Conforming `.json` agent-network description | **LIVE PASS (scripted-only)** | `desk/agent-manifest.json` + `desk/dataloom_desk.network.json`; `intel-peer/agent-manifest.json` + `intel-peer/dataloom_intel_peer.network.json`; live HTTPS `check_site.mjs --scripted-only` PASS on both origins and `check_partner.mjs` OK in GitHub Actions run `51637785642`. |
+| Browser runtime | **Present; live verified** | `desk/runtime/` and `intel-peer/runtime/`; `desk/site.js` boots runtime at `#agent-app`. Live `check_site.mjs --scripted-only` PASS on both HTTPS origins; live browser flow verified UAR/vuln/peer/receipt. |
 | User/agent interface | **Present** | Desk workbench UI at `desk/index.html` with assistant panel; intel peer page at `intel-peer/index.html` with assistant panel; recaptured screenshots in `docs/screenshots/`. |
 | Optional LLM/key config UI | **Present** | OAW runtime settings/key panel rendered in `#agent-app` (visible in screenshots); default router Otari; page and peer workflow work in zero-key mode. Live key test works, but the real model request returned HTTP 402 Insufficient funds from `api.otari.ai`; real-key conformance is blocked on account balance. |
-| Agent network interacts with the website and optionally peers or callable by peers | **Present locally; peer flow verified locally** | Desk registers six local site actions in `desk/site-actions.js`. Intel peer exposes `get_peer_snapshot`, `match_kev`, `list_controls` through `intel-peer/bridge/action-bridge.html` (`callerOrigins: ["*"]`). Desk calls peer through `desk/lib/peer-client.js` after consent. Local browser peer calls verified for UAR (109 B, 0 KEV, 5 controls) and vulnerability (177 B, 3 KEV matches, 3 missing, 3 controls); live HTTPS origins still to verify. |
+| Agent network interacts with the website and optionally peers or callable by peers | **LIVE verified** | Desk registers six local site actions in `desk/site-actions.js`. Intel peer exposes `get_peer_snapshot`, `match_kev`, `list_controls` through `intel-peer/bridge/action-bridge.html` (`callerOrigins: ["*"]`). Desk calls peer through `desk/lib/peer-client.js` after consent. Live browser peer calls verified for UAR (109 B, 0 KEV, 5 controls) and vulnerability (177 B, 3 KEV matches, 3 missing, 3 controls). |
 | Text description (features and functionality) | **Draft ready here** | Use the paste-ready description and sections in this file. Devpost form not filled. |
 | Video under 2 minutes, public on YouTube, shows project in browser, entrant explaining (not AI-generated), no third-party trademarks or copyrighted music | **Pending, human required** | Script and recording notes in `docs/DEMO-SCRIPT.md`. Entrant must record live browser narration, upload as public YouTube video, and verify in incognito. Not recorded or uploaded. |
 | One or more screenshots | **Present** | `docs/screenshots/desk-1440.png` (1440x8384), `desk-390.png` (390x16662), `intel-peer-1440.png` (1440x6015), `intel-peer-390.png` (390x14197). Recaptured after fixes; no horizontal scroll on either page. Pick at least one for Devpost. |
 | Otari account email plus 1-2 sentence problem faced (optional) | **Pending human input** | Supply from entrant's Otari account. Do not fabricate. See Otari section. |
 | Optional community tools/services built alongside (Potential Impact) | **Not shipped** | The codebase is MIT and includes reusable build/check scripts, but the `oaw-duckdb-split-bridge` reusable module is not yet extracted or published. Only claim what is actually public at submission time. |
-| Everything open source, original work, new or significantly updated in submission period, MIT license | **License present; public repo pending** | MIT `LICENSE` in repo. Implementation files are currently uncommitted and there is no git remote. Create public repo, commit the working tree, and use that URL. |
-| Stage-1 automated conformance: file checks and page checks (S1-S2, M1-M5, L1, N1-N12, F1, R1, P1-P6): HTTPS only, CORS on public files, manifest/network rules, chat control findable, real model request possible with key, irreversible actions ask first, key only to router, in-browser network, no secrets in public files | **Local scripted-only PASS; live HTTPS and real-key pending** | Local `check_site.mjs --local-site --scripted-only` PASS on both origins (desk P1-P6 all PASS) and `check_partner.mjs` OK; real-key run returned HTTP 402 Insufficient funds from `api.otari.ai`, blocked on account balance. `_headers` files send CORS on the listed public paths and CSP on `runtime/sandbox-worker.js`; manifests use Otari router and confirmation gates exist. Run official `check_site.mjs` on live URLs and rerun real-key before submission. Check no `.env` or API key is included in repo/public files. |
+| Everything open source, original work, new or significantly updated in submission period, MIT license | **Present** | MIT `LICENSE`; public repo `https://github.com/kuyacarlo/dataloom`. |
+| Stage-1 automated conformance: file checks and page checks (S1-S2, M1-M5, L1, N1-N12, F1, R1, P1-P6): HTTPS only, CORS on public files, manifest/network rules, chat control findable, real model request possible with key, irreversible actions ask first, key only to router, in-browser network, no secrets in public files | **LIVE scripted-only PASS; real-key pending** | Live `check_site.mjs --scripted-only` PASS on both HTTPS origins (desk P1-P6 all PASS) and live `check_partner.mjs` OK. Real-key run returned HTTP 402 Insufficient funds from `api.otari.ai`, blocked on account balance; zero-cost self-hosted Otari test documented in `docs/OTARI-LOCAL.md`. No `.env` or API key in repo/public files. |
 | Pre-submit second-person check | **Pending** | Second agent/person must check: every URL opens incognito; video is public and belongs to this project; site loads and chat/assistant works; category/bonus match; no TODO, placeholder, or test links; slide/deck not applicable; repo state matches what is described and untracked deliverables are backed up. |
 
 ## Links
 
 - Local desk URL: `http://127.0.0.1:8099/`
 - Local intel peer URL: `http://127.0.0.1:8098/` (printed as `http://localhost:8098/` with `--open-as localhost`)
-- Public URL: **not available yet** (no deploy run)
-- Public repository URL: **not available yet** (no remote configured)
+- Public desk URL: `https://dataloom-desk.kuyacarlo.workers.dev/`
+- Public peer URL: `https://dataloom-intel-peer.kuyacarlo.workers.dev/`
+- Public repository URL: `https://github.com/kuyacarlo/dataloom`
 - Demo script: `docs/DEMO-SCRIPT.md`
 - Deployment notes: `docs/DEPLOYMENT.md`
 - Screenshots: `docs/screenshots/`
