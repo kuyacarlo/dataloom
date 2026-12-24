@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DataLoom desk and intel peer screenshots</title>
+    <meta name="description" content="Viewport screenshots of the deployed DataLoom desk and intel peer: user access review audit, recorded decision, peer consent payload, vulnerability KEV matches, and finalized audit receipt.">
+    <meta property="og:title" content="DataLoom desk and intel peer screenshots">
+    <meta property="og:description" content="Live screenshots of the DataLoom desk and intel peer workbench states.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dataloom-desk.kuyacarlo.workers.dev/gallery.html">
+    <meta property="og:image" content="https://dataloom-desk.kuyacarlo.workers.dev/gallery/01-uar-audit.png">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./gallery/gallery.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html">DataLoom</a>
+        <span class="product-line">Local compliance and vulnerability evidence triage</span>
+        <nav aria-label="Primary">
+          <a href="./index.html">Desk</a>
+          <a href="./gallery.html" aria-current="page">Gallery</a>
+          <a href="https://dataloom-intel-peer.kuyacarlo.workers.dev/">Intel peer</a>
+          <a href="./gallery/dataloom-pitch.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <h1>DataLoom desk and intel peer screenshots</h1>
+      <p class="lede">Screenshots from the deployed DataLoom desk and intel peer, captured at 1440 by 900 after running the user access review audit, saving a REVOKE decision, sending the sanitized lookup, and finalizing the audit receipt.</p>
+
+      <div class="gallery">
+        <figure>
+          <a href="./gallery/01-uar-audit.png" target="_blank" rel="noopener">
+            <img src="./gallery/01-uar-audit.png" width="1440" height="900" alt="DataLoom desk after the user access review audit: the audit summary shows 8 findings, 4 high or critical, and 5 controls touched above the findings table.">
+          </a>
+          <figcaption>User access review audit on the desk. Eight findings across five controls, with four high or critical findings and each finding ready for reviewer review.</figcaption>
+        </figure>
+
+        <figure>
+          <a href="./gallery/02-uar-finding-decision.png" target="_blank" rel="noopener">
+            <img src="./gallery/02-uar-finding-decision.png" width="1440" height="900" alt="Selected finding detail for the orphaned terminated account at AWS Developer, showing a saved REVOKE decision, reviewer Local reviewer, rationale, and the Save decision button.">
+          </a>
+          <figcaption>Finding detail for the orphaned terminated account on AWS Developer. The reviewer saved a REVOKE decision with rationale, recorded by the desk as one of eight findings decided.</figcaption>
+        </figure>
+
+        <figure>
+          <a href="./gallery/03-uar-peer-consent.png" target="_blank" rel="noopener">
+            <img src="./gallery/03-uar-peer-consent.png" width="1440" height="900" alt="Consent dialog titled Send sanitized lookup to the intel peer, showing the peer origin and the exact JSON payload with five control codes and an empty CVE list.">
+          </a>
+          <figcaption>Consent dialog before any peer call. It shows the exact outbound JSON payload: five public control codes, an empty CVE list, no raw rows, and 109 bytes total.</figcaption>
+        </figure>
+
+        <figure>
+          <a href="./gallery/04-uar-receipt.png" target="_blank" rel="noopener">
+            <img src="./gallery/04-uar-receipt.png" width="1440" height="900" alt="Decision ledger and audit receipt panel showing the finalized SHA-256 receipt hash and Download Markdown, Download CSV, and Download JSON buttons.">
+          </a>
+          <figcaption>Finalized audit receipt showing the full SHA-256 hash and download buttons for Markdown, CSV and JSON. The ledger notes that one of eight findings has a recorded decision.</figcaption>
+        </figure>
+
+        <figure>
+          <a href="./gallery/05-vuln-peer-response.png" target="_blank" rel="noopener">
+            <img src="./gallery/05-vuln-peer-response.png" width="1440" height="900" alt="Peer response for the vulnerability preset showing three CISA KEV matches with due dates and ransomware status, three CVEs absent from the snapshot, and three control summaries.">
+          </a>
+          <figcaption>Vulnerability and SBOM preset after the intel peer answered. Three CVE IDs matched the pinned 2026.12.23 KEV snapshot, three were absent, and three control summaries returned over 177 outbound bytes.</figcaption>
+        </figure>
+
+        <figure>
+          <a href="./gallery/06-intel-catalog.png" target="_blank" rel="noopener">
+            <img src="./gallery/06-intel-catalog.png" width="1440" height="900" alt="Intel peer catalog showing the KEV summary strip with 1867 records, catalog version 2026.12.23, 7 controls, and the search, ransomware filter, and Show matching entries controls.">
+          </a>
+          <figcaption>Intel peer catalog with the pinned KEV snapshot summary (1867 records, version 2026.12.23, 7 controls) and the search and ransomware filters above the KEV table.</figcaption>
+        </figure>
+
+        <figure class="phone-shot">
+          <a href="./gallery/07-desk-phone.png" target="_blank" rel="noopener">
+            <img src="./gallery/07-desk-phone.png" width="390" height="844" alt="Phone viewport of the DataLoom desk after the user access review audit, showing stacked summary metrics and the start of the findings list.">
+          </a>
+          <figcaption>Desk at a 390 by 844 phone viewport after the user access review audit, with stacked summary metrics and the start of the findings cards.</figcaption>
+        </figure>
+
+        <figure class="phone-shot">
+          <a href="./gallery/08-intel-peer-phone.png" target="_blank" rel="noopener">
+            <img src="./gallery/08-intel-peer-phone.png" width="390" height="844" alt="Phone viewport of the DataLoom intel peer showing the wrapped navigation, headline, introduction, and the start of the snapshot summary.">
+          </a>
+          <figcaption>Intel peer at a 390 by 844 phone viewport, with wrapped navigation, the introduction, and the start of the stacked snapshot summary.</figcaption>
+        </figure>
+      </div>
+    </main>
+
+    <footer>
+      <p>DataLoom is an MIT-licensed static Open Agentic Web workbench. The intel peer is a separate read-only static origin. No telemetry. No server.</p>
+    </footer>
+  </body>
+</html>

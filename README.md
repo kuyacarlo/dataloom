@@ -188,6 +188,14 @@ without printing it and set `CONFORMANCE_OTARI_API_KEY`. See `docs/DEPLOYMENT.md
 for the two-origin production URL steps and `docs/SUBMISSION.md` /
 `docs/DEMO-SCRIPT.md` for the submission pack.
 
+## Pitch, slides, and gallery
+
+- Slide deck (Marp source + rendered): `pitch/slides.md`, `pitch/slides.pdf`, `pitch/slides.html`, `pitch/rendered/`
+- Pitch scripts, Q&A, judging map: `pitch/PITCH.md`
+- Slide outline: `pitch/slides-outline.md`
+- Live screenshot gallery: https://dataloom-desk.kuyacarlo.workers.dev/gallery.html
+- Gallery source and images: `desk/gallery.html`, `desk/gallery/`
+
 ## License
 
 MIT — see `LICENSE`.

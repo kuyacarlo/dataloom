@@ -153,6 +153,8 @@ Useful local URLs and files:
 - Intel peer: `http://127.0.0.1:8098/`
 - Screenshots: `docs/screenshots/desk-1440.png`, `docs/screenshots/desk-390.png`, `docs/screenshots/intel-peer-1440.png`, `docs/screenshots/intel-peer-390.png`
 - Demo script: `docs/DEMO-SCRIPT.md`
+- Pitch package: `pitch/PITCH.md`, `pitch/slides.md`, `pitch/slides.pdf`, `pitch/slides-outline.md`
+- Live gallery: https://dataloom-desk.kuyacarlo.workers.dev/gallery.html (`desk/gallery.html`, `desk/gallery/`)
 - Deployment notes: `docs/DEPLOYMENT.md`
 
 ## Otari
@@ -230,6 +232,8 @@ Official requirements are in `CONSTRAINTS.md` ("Submission requirements (hard)" 
 - Public peer URL: `https://dataloom-intel-peer.kuyacarlo.workers.dev/`
 - Public repository URL: `https://github.com/kuyacarlo/dataloom`
 - Demo script: `docs/DEMO-SCRIPT.md`
+- Pitch package: `pitch/PITCH.md`, `pitch/slides.md`, `pitch/slides.pdf`, `pitch/slides-outline.md`
+- Live gallery: https://dataloom-desk.kuyacarlo.workers.dev/gallery.html (`desk/gallery.html`, `desk/gallery/`)
 - Deployment notes: `docs/DEPLOYMENT.md`
 - Screenshots: `docs/screenshots/`
 - OAW specification, checker, and starter kit: https://github.com/cognizant-ai-labs/agentic-web (sibling clone at `../hackathon-research/cognizant-oaw-2026/agentic-web`)
