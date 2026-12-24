@@ -6,8 +6,8 @@ Internal target from `CONSTRAINTS.md`: submit before January 1, 2027 and recheck
 
 ## Live project
 
-- Desk: https://dataloom-desk.kuyacarlo.workers.dev/
-- Intel peer: https://dataloom-intel-peer.kuyacarlo.workers.dev/
+- Desk: https://dataloom.kuyacarlo.dev/
+- Intel peer: https://dataloom-peer.kuyacarlo.dev/
 - Public repository: https://github.com/kuyacarlo/dataloom
 
 GitHub Actions `Deploy and verify` run `51637785642` deployed both origins and passed live `check_site.mjs --scripted-only` on both origins plus `check_partner.mjs`. A full browser flow was also run against the live desk: UAR 8 findings, vulnerability 11 findings, 109/177-byte payloads, 3 KEV matches, receipt finalize/download. The real-key Otari run remains blocked by `402 Insufficient funds` on the supplied key; local self-hosted Otari with Ollama is the zero-cost test path.
@@ -90,7 +90,7 @@ Five wedge features, described from the code in this repository.
 
 **Local serving**: use `scripts/serve_site.mjs`, not the upstream `serve_site.mjs` from the OAW skill. The upstream copy lacks a `.wasm` MIME type mapping (`".wasm": "application/wasm"`), which the project copy adds. The desk now fetches `duckdb-eh.wasm.gz` and instantiates a `Blob` URL typed `application/wasm`, so the mapping is not on the current load path, but the project copy keeps it and is the script the docs and checks use.
 
-**Hosting**: both origins are deployed on Cloudflare Workers static assets via GitHub Actions (`deploy.yml`), with `_headers` setting `Access-Control-Allow-Origin: *` on public OAW files and CSP on `runtime/sandbox-worker.js`. Live URLs: desk `https://dataloom-desk.kuyacarlo.workers.dev/`, peer `https://dataloom-intel-peer.kuyacarlo.workers.dev/`; public repo `https://github.com/kuyacarlo/dataloom`.
+**Hosting**: both origins are deployed on Cloudflare Workers static assets via GitHub Actions (`deploy.yml`), with `_headers` setting `Access-Control-Allow-Origin: *` on public OAW files and CSP on `runtime/sandbox-worker.js`. Live URLs: desk `https://dataloom.kuyacarlo.dev/`, peer `https://dataloom-peer.kuyacarlo.dev/`; public repo `https://github.com/kuyacarlo/dataloom`.
 
 ## Zero-key local demo
 
@@ -154,7 +154,7 @@ Useful local URLs and files:
 - Screenshots: `docs/screenshots/desk-1440.png`, `docs/screenshots/desk-390.png`, `docs/screenshots/intel-peer-1440.png`, `docs/screenshots/intel-peer-390.png`
 - Demo script: `docs/DEMO-SCRIPT.md`
 - Pitch package: `pitch/PITCH.md`, `pitch/slides.md`, `pitch/slides.pdf`, `pitch/slides-outline.md`
-- Live gallery: https://dataloom-desk.kuyacarlo.workers.dev/gallery (`desk/gallery.html`, `desk/gallery/`)
+- Live gallery: https://dataloom.kuyacarlo.dev/gallery (`desk/gallery.html`, `desk/gallery/`)
 - Deployment notes: `docs/DEPLOYMENT.md`
 
 ## Otari
@@ -194,7 +194,7 @@ Useful local URLs and files:
 - **Cloudflare deployment is live and verified.** GitHub Actions `Deploy and verify` run `51637785642` deployed both origins; live `check_site.mjs --scripted-only` passed on both HTTPS origins (desk P1-P6 all PASS) and `check_partner.mjs` returned OK. Live desk served `duckdb-eh.wasm.gz` (application/gzip) and a real browser flow passed (audit, peer enrichment, decision, receipt finalize/download).
 - **Official OAW checks pass live in scripted-only mode; real-key conformance is pending.** Live `check_site.mjs` PASS on both origins and `check_partner.mjs` OK in Actions run `51637785642` and re-run locally from thinkpad. The real-key Otari run reached `api.otari.ai` but returned HTTP 402 Insufficient funds, so real-key conformance is blocked on account balance; do not report a real-key PASS. See `docs/OTARI-LOCAL.md` for the zero-cost self-hosted Otari/Ollama test path.
 - **Local browser two-origin peer flow is verified in zero-key mode** for UAR and vulnerability (see above); the video still needs to be recorded by the entrant in a browser with human explanation.
-- **Public HTTPS URLs and public repo exist; no public YouTube video and no Devpost form submission yet.** Desk `https://dataloom-desk.kuyacarlo.workers.dev/`, peer `https://dataloom-intel-peer.kuyacarlo.workers.dev/`, repo `https://github.com/kuyacarlo/dataloom`. The video must be recorded by the entrant in a browser with human explanation.
+- **Public HTTPS URLs and public repo exist; no public YouTube video and no Devpost form submission yet.** Desk `https://dataloom.kuyacarlo.dev/`, peer `https://dataloom-peer.kuyacarlo.dev/`, repo `https://github.com/kuyacarlo/dataloom`. The video must be recorded by the entrant in a browser with human explanation.
 - **Arbitrary user CSV upload is not implemented.** Only the bundled synthetic CSVs can be loaded. The desk fine-print now accurately says "Bundled synthetic demo data only. The demo parses CSV snapshots into DuckDB-WASM locally in your browser; nothing is sent to a server." (the earlier "Uploads are parsed" line was removed).
 - **The threat/control reference is a pinned snapshot, not a live registry fetch.** The peer serves the pinned CISA KEV snapshot (`2026.12.23`) and static paraphrased control summaries plus one legal-context entry; describe it as a pinned snapshot in submission materials.
 - **README status checklist is current as of 2026-12-25.** It shows deployed origins, local/CI tests and scripted-only conformance PASS, with real-key conformance and video/Devpost submission still unchecked; keep it in sync if those change.
@@ -209,7 +209,7 @@ Official requirements are in `CONSTRAINTS.md` ("Submission requirements (hard)" 
 
 | Requirement | Status | Evidence or next action |
 | --- | --- | --- |
-| Public URL to open agentic website built with standard open web tech, OAW MVP conforming | **LIVE** | Desk `https://dataloom-desk.kuyacarlo.workers.dev/`, peer `https://dataloom-intel-peer.kuyacarlo.workers.dev/`; deployed via GitHub Actions run `51637785642`; live `check_site.mjs --scripted-only` PASS both + `check_partner.mjs` OK. |
+| Public URL to open agentic website built with standard open web tech, OAW MVP conforming | **LIVE** | Desk `https://dataloom.kuyacarlo.dev/`, peer `https://dataloom-peer.kuyacarlo.dev/`; deployed via GitHub Actions run `51637785642`; live `check_site.mjs --scripted-only` PASS both + `check_partner.mjs` OK. |
 | Conforming `.json` agent-network description | **LIVE PASS (scripted-only)** | `desk/agent-manifest.json` + `desk/dataloom_desk.network.json`; `intel-peer/agent-manifest.json` + `intel-peer/dataloom_intel_peer.network.json`; live HTTPS `check_site.mjs --scripted-only` PASS on both origins and `check_partner.mjs` OK in GitHub Actions run `51637785642`. |
 | Browser runtime | **Present; live verified** | `desk/runtime/` and `intel-peer/runtime/`; `desk/site.js` boots runtime at `#agent-app`. Live `check_site.mjs --scripted-only` PASS on both HTTPS origins; live browser flow verified UAR/vuln/peer/receipt. |
 | User/agent interface | **Present** | Desk workbench UI at `desk/index.html` with assistant panel; intel peer page at `intel-peer/index.html` with assistant panel; recaptured screenshots in `docs/screenshots/`. |
@@ -228,12 +228,12 @@ Official requirements are in `CONSTRAINTS.md` ("Submission requirements (hard)" 
 
 - Local desk URL: `http://127.0.0.1:8099/`
 - Local intel peer URL: `http://127.0.0.1:8098/` (printed as `http://localhost:8098/` with `--open-as localhost`)
-- Public desk URL: `https://dataloom-desk.kuyacarlo.workers.dev/`
-- Public peer URL: `https://dataloom-intel-peer.kuyacarlo.workers.dev/`
+- Public desk URL: `https://dataloom.kuyacarlo.dev/`
+- Public peer URL: `https://dataloom-peer.kuyacarlo.dev/`
 - Public repository URL: `https://github.com/kuyacarlo/dataloom`
 - Demo script: `docs/DEMO-SCRIPT.md`
 - Pitch package: `pitch/PITCH.md`, `pitch/slides.md`, `pitch/slides.pdf`, `pitch/slides-outline.md`
-- Live gallery: https://dataloom-desk.kuyacarlo.workers.dev/gallery (`desk/gallery.html`, `desk/gallery/`)
+- Live gallery: https://dataloom.kuyacarlo.dev/gallery (`desk/gallery.html`, `desk/gallery/`)
 - Deployment notes: `docs/DEPLOYMENT.md`
 - Screenshots: `docs/screenshots/`
 - OAW specification, checker, and starter kit: https://github.com/cognizant-ai-labs/agentic-web (sibling clone at `../hackathon-research/cognizant-oaw-2026/agentic-web`)

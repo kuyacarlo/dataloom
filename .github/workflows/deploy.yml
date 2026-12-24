@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PEER_ORIGIN: https://dataloom-intel-peer.kuyacarlo.workers.dev
-  DESK_ORIGIN: https://dataloom-desk.kuyacarlo.workers.dev
+  PEER_ORIGIN: https://dataloom-peer.kuyacarlo.dev
+  DESK_ORIGIN: https://dataloom.kuyacarlo.dev
 
 jobs:
   checks:

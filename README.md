@@ -148,8 +148,8 @@ Delete that folder when the project finishes (user directive 2026-12-23).
 
 ## Live deployment
 
-- Desk: **https://dataloom-desk.kuyacarlo.workers.dev/**
-- Intel peer: **https://dataloom-intel-peer.kuyacarlo.workers.dev/**
+- Desk: **https://dataloom.kuyacarlo.dev/**
+- Intel peer: **https://dataloom-peer.kuyacarlo.dev/**
 - Repository: **https://github.com/kuyacarlo/dataloom**
 
 Deploys run through GitHub Actions (`.github/workflows/deploy.yml`) using
@@ -193,7 +193,7 @@ for the two-origin production URL steps and `docs/SUBMISSION.md` /
 - Slide deck (Marp source + rendered): `pitch/slides.md`, `pitch/slides.pdf`, `pitch/slides.html`, `pitch/rendered/`
 - Pitch scripts, Q&A, judging map: `pitch/PITCH.md`
 - Slide outline: `pitch/slides-outline.md`
-- Live screenshot gallery: https://dataloom-desk.kuyacarlo.workers.dev/gallery
+- Live screenshot gallery: https://dataloom.kuyacarlo.dev/gallery
 - Gallery source and images: `desk/gallery.html`, `desk/gallery/`
 
 ## License

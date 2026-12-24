@@ -6,8 +6,8 @@ Demo recording script: `docs/DEMO-SCRIPT.md`.
 
 ## Links
 
-- **Live desk (try it, zero key):** https://dataloom-desk.kuyacarlo.workers.dev/
-- **Live intel peer:** https://dataloom-intel-peer.kuyacarlo.workers.dev/
+- **Live desk (try it, zero key):** https://dataloom.kuyacarlo.dev/
+- **Live intel peer:** https://dataloom-peer.kuyacarlo.dev/
 - **Repository (MIT):** https://github.com/kuyacarlo/dataloom
 - **Screenshots:** [`desk-1440.png`](../docs/screenshots/desk-1440.png), [`desk-390.png`](../docs/screenshots/desk-390.png), [`intel-peer-1440.png`](../docs/screenshots/intel-peer-1440.png), [`intel-peer-390.png`](../docs/screenshots/intel-peer-390.png)
 

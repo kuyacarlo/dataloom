@@ -3,16 +3,19 @@
 DataLoom ships as two independent static origins, each intended for its own
 Cloudflare Workers static-assets Worker (no Worker script):
 
-| Site | Folder | Local port | Worker name | Config |
-| --- | --- | --- | --- | --- |
-| DataLoom desk | `desk/` | 8099 | `dataloom-desk` | `desk/wrangler.jsonc` |
-| Intel peer | `intel-peer/` | 8098 | `dataloom-intel-peer` | `intel-peer/wrangler.jsonc` |
+| Site | Folder | Local port | Worker name | Config | Production origin |
+| --- | --- | --- | --- | --- | --- |
+| DataLoom desk | `desk/` | 8099 | `dataloom-desk` | `desk/wrangler.jsonc` | `https://dataloom.kuyacarlo.dev/` |
+| Intel peer | `intel-peer/` | 8098 | `dataloom-intel-peer` | `intel-peer/wrangler.jsonc` | `https://dataloom-peer.kuyacarlo.dev/` |
 
-Status: wrangler configs and reproducible checks exist; local scripted-only OAW
-checks pass on both origins and the peer check is OK; **no deploy has been run
-or verified**. The desk wasm is vendored gzip-compressed and decompressed in the
-browser, so the site's largest file is under Cloudflare's 25 MiB per-file limit
-(see wasm note below).
+Status: wrangler configs and reproducible checks exist; both origins are deployed
+to Cloudflare Workers static assets and attached to custom domains on the
+`kuyacarlo.dev` zone (Cloudflare Worker Custom Domains, which create proxied
+explicit DNS records that override the zone's `*.kuyacarlo.dev` wildcard).
+Local scripted-only OAW checks pass on both origins and the live checks pass on
+the production origins. The desk wasm is vendored gzip-compressed and
+decompressed in the browser, so the site's largest file is under Cloudflare's
+25 MiB per-file limit (see wasm note below).
 
 ## Local run
 
@@ -156,7 +159,7 @@ Production deploys are automated by `.github/workflows/deploy.yml` on pushes to
 
 1. `checks` runs `node scripts/check-all.mjs`.
 2. `deploy-peer` runs `npx wrangler@4 deploy --config intel-peer/wrangler.jsonc`.
-3. `deploy-desk` runs `node scripts/configure-origins.mjs https://dataloom-intel-peer.kuyacarlo.workers.dev`
+3. `deploy-desk` runs `node scripts/configure-origins.mjs https://dataloom-peer.kuyacarlo.dev`
    then rebuilds networks and runs `npx wrangler@4 deploy --config desk/wrangler.jsonc`.
 4. `verify-live` runs the official OAW checker on both live HTTPS origins and
    `check_partner.mjs` for the cross-origin peer path.
@@ -171,3 +174,9 @@ Required GitHub repository secrets (set, values not committed):
 Local config (`desk/agent-manifest.json` allowed_peers and HOCON peer URL) stays
 on the loopback peer; the deploy job rewrites those in its checkout with
 `scripts/configure-origins.mjs` before building the production desk bundle.
+
+The custom domains were attached to the Workers with `PUT
+/accounts/{account_id}/workers/domains` and Cloudflare created the proxied DNS
+records. They persist across `wrangler deploy` runs without being listed in
+`wrangler.jsonc`; the GitHub Actions token does not need DNS or route permissions
+to redeploy the static assets.

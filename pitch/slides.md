@@ -593,8 +593,8 @@ style: |
   <p class="closing-line">Evidence crosses.<br><span class="accent">Raw rows don't.</span></p>
   <p class="closing-cta">Try it in your browser — no API key needed. MIT · synthetic demo data.</p>
   <div class="urls">
-    <p><span class="url-label">Desk</span><span class="mono">https://dataloom-desk.kuyacarlo.workers.dev/</span></p>
-    <p><span class="url-label">Peer</span><span class="mono">https://dataloom-intel-peer.kuyacarlo.workers.dev/</span></p>
+    <p><span class="url-label">Desk</span><span class="mono">https://dataloom.kuyacarlo.dev/</span></p>
+    <p><span class="url-label">Peer</span><span class="mono">https://dataloom-peer.kuyacarlo.dev/</span></p>
     <p><span class="url-label">Repo</span><span class="mono">https://github.com/kuyacarlo/dataloom</span></p>
   </div>
 </div>
