@@ -150,7 +150,7 @@ Generated files rewritten by the build: `<site>/<network>.network.json`,
 `agent-mcp.json`, `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json`,
 `bridge/action-bridge.html`, and `bridge/agent-manifest.json`.
 
-Official conformance checks (`check_site.mjs` on each origin, `check_partner.mjs` for the peer path) pass locally in scripted-only mode and on the live HTTPS origins (GitHub Actions run `51637785642` and manual re-run from thinkpad). Real-key conformance is pending: the local attempt returned HTTP 402 Insufficient funds from `api.otari.ai` with the `.env` key (the key test itself works). See `docs/OTARI-LOCAL.md` for a zero-cost self-hosted Otari test path.
+Official conformance checks (`check_site.mjs` on each origin, `check_partner.mjs` for the peer path) pass locally in scripted-only mode and on the live HTTPS origins (GitHub Actions run `51683804370` and manual re-run from thinkpad). Real-key conformance is pending: the local attempt returned HTTP 402 Insufficient funds from `api.otari.ai` with the `.env` key (the key test itself works). See `docs/OTARI-LOCAL.md` for a zero-cost self-hosted Otari test path.
 
 ## GitHub Actions deploy
 
@@ -180,3 +180,12 @@ The custom domains were attached to the Workers with `PUT
 records. They persist across `wrangler deploy` runs without being listed in
 `wrangler.jsonc`; the GitHub Actions token does not need DNS or route permissions
 to redeploy the static assets.
+
+The `kuyacarlo.dev` zone has Bot Fight Mode off, plus a zone custom rule named
+`DataLoom public OAW origins` (phase `http_request_firewall_custom`) with a skip
+action for `bic` and `securityLevel` on only the two DataLoom hostnames. All
+other subdomains keep the zone's Browser Integrity Check and security level.
+Without these, automated OAW checkers and the GitHub Actions `curl`/`fetch`
+probes can receive HTTP 403 (error 1010) before reaching the Worker; the live
+`verify-live` job failed this way until Bot Fight Mode was disabled. Bot Fight
+Mode cannot be bypassed by custom rules, so it is zone-wide off.
