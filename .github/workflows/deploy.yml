@@ -1,0 +1,107 @@
+name: Deploy and verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dataloom-production
+  cancel-in-progress: false
+
+env:
+  PEER_ORIGIN: https://dataloom-intel-peer.kuyacarlo.workers.dev
+  DESK_ORIGIN: https://dataloom-desk.kuyacarlo.workers.dev
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Checkout OAW toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 1dea725bfd77e2a6cdeca13eea3547ad7672fabe
+          path: .oaw/agentic-web
+          fetch-depth: 1
+      - name: Run local checks
+        env:
+          DATALOOM_BUILD_NETWORK: ${{ github.workspace }}/.oaw/agentic-web/skills/agentify-website/scripts/build_network.mjs
+        run: node scripts/check-all.mjs
+
+  deploy-peer:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Deploy intel peer to Cloudflare Workers static assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy --config intel-peer/wrangler.jsonc
+
+  deploy-desk:
+    needs: deploy-peer
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Checkout OAW toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 1dea725bfd77e2a6cdeca13eea3547ad7672fabe
+          path: .oaw/agentic-web
+          fetch-depth: 1
+      - name: Configure production peer origin and rebuild networks
+        env:
+          DATALOOM_BUILD_NETWORK: ${{ github.workspace }}/.oaw/agentic-web/skills/agentify-website/scripts/build_network.mjs
+        run: |
+          node scripts/configure-origins.mjs "$PEER_ORIGIN"
+          node scripts/build-networks.mjs
+      - name: Deploy desk to Cloudflare Workers static assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy --config desk/wrangler.jsonc
+
+  verify-live:
+    needs: deploy-desk
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Checkout OAW toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 1dea725bfd77e2a6cdeca13eea3547ad7672fabe
+          path: .oaw/agentic-web
+          fetch-depth: 1
+      - name: Wait for deployed origins
+        run: |
+          curl -fsS --retry 10 --retry-delay 2 "$PEER_ORIGIN/agent-manifest.json" > /dev/null
+          curl -fsS --retry 10 --retry-delay 2 "$DESK_ORIGIN/agent-manifest.json" > /dev/null
+      - name: Official OAW conformance checks
+        run: |
+          node .oaw/agentic-web/conformance/check_site.mjs "$PEER_ORIGIN/" --scripted-only
+          node .oaw/agentic-web/conformance/check_site.mjs "$DESK_ORIGIN/" --scripted-only
+          node .oaw/agentic-web/skills/agentify-website/scripts/check_partner.mjs "$PEER_ORIGIN/dataloom_intel_peer" --origin "$DESK_ORIGIN"

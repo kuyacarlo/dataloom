@@ -18,11 +18,18 @@ export class DuckDbEngine {
     const db = new duckdb.AsyncDuckDB(logger, worker);
     const response = await fetch(wasmGzUrl);
     if (!response.ok) throw new Error(`Could not load DuckDB-WASM (${response.status}).`);
-    if (typeof DecompressionStream !== "function") {
-      throw new Error("This browser cannot decompress the bundled DuckDB-WASM module.");
+    const raw = new Uint8Array(await response.arrayBuffer());
+    let wasmBytes;
+    if (raw.length >= 2 && raw[0] === 0x1f && raw[1] === 0x8b) {
+      if (typeof DecompressionStream !== "function") {
+        throw new Error("This browser cannot decompress the bundled DuckDB-WASM module.");
+      }
+      const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"));
+      wasmBytes = await new Response(stream).arrayBuffer();
+    } else {
+      // A host may have already added Content-Encoding: gzip and decoded the body.
+      wasmBytes = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
     }
-    const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
-    const wasmBytes = await new Response(stream).arrayBuffer();
     const wasmUrl = URL.createObjectURL(new Blob([wasmBytes], { type: "application/wasm" }));
     try {
       await db.instantiate(wasmUrl, undefined);
