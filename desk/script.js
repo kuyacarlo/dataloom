@@ -5,14 +5,26 @@ import { receiptToCsv, receiptToJson, receiptToMarkdown } from "./lib/receipt.js
 import { Workbench } from "./lib/workbench.js";
 
 const RULE_LABELS = {
-  orphaned_terminated: "Terminated employee retains an active entitlement.",
-  unapproved_privileged: "Privileged entitlement has no independent approver.",
-  dormant_90d: "Active account has no login in more than 90 days.",
-  it_self_review: "IT staff member approves their own entitlement.",
-  critical_or_high: "Deduplicated critical or high scanner finding.",
-  duplicate_finding: "Same host, package and CVE appears more than once.",
-  missing_fix: "High or critical finding has no fixed version recorded."
+  orphaned_terminated: "Orphaned terminated accounts",
+  unapproved_privileged: "Unapproved privileged access",
+  dormant_90d: "Dormant over 90 days",
+  it_self_review: "IT self-review conflicts",
+  critical_or_high: "Critical or high",
+  duplicate_finding: "Duplicate finding",
+  missing_fix: "Missing fix"
 };
+
+const FINDING_TITLES = {
+  orphaned_terminated: "Orphaned terminated account",
+  unapproved_privileged: "Unapproved privileged access",
+  dormant_90d: "Dormant account",
+  it_self_review: "IT self-review conflict",
+  critical_or_high: "Critical or high finding",
+  duplicate_finding: "Duplicate finding",
+  missing_fix: "Missing fix"
+};
+
+const TABS = ["sql", "peer", "receipt"];
 
 function el(selector) {
   return document.querySelector(selector);
@@ -42,6 +54,65 @@ function definition(label, value) {
   return [dt, dd];
 }
 
+function capitalize(text) {
+  const value = String(text || "");
+  return value ? value.charAt(0).toUpperCase() + value.slice(1) : "";
+}
+
+function findingTitle(type) {
+  return FINDING_TITLES[type] || String(type || "").replaceAll("_", " ");
+}
+
+function decisionLabel(code) {
+  if (!code || code === "NOT_REVIEWED") return "Not reviewed";
+  return capitalize(String(code).replaceAll("_", " ").toLowerCase());
+}
+
+function subjectShort(finding) {
+  if (finding.preset === "uar") {
+    return finding.local.full_name || finding.local.employee_id || finding.display.subject;
+  }
+  return `${finding.local.host} (${finding.local.internal_ip})`;
+}
+
+function scopeShort(finding) {
+  if (finding.preset === "uar") return finding.display.scope;
+  return `${finding.local.package_name}@${finding.local.installed_version} · ${finding.local.cve_id || "no CVE"}`;
+}
+
+function appendBreakable(node, text) {
+  const parts = String(text ?? "").split(/([/@])/);
+  for (const part of parts) {
+    if (!part) continue;
+    node.append(document.createTextNode(part));
+    if (/^[/@]$/.test(part)) node.append(document.createElement("wbr"));
+  }
+  return node;
+}
+
+function appendScope(node, finding) {
+  if (finding.preset === "uar") return appendBreakable(node, scopeShort(finding));
+  appendBreakable(node, `${finding.local.package_name}@${finding.local.installed_version}`);
+  node.append(document.createTextNode(" · "));
+  node.append(make("span", finding.local.cve_id || "no CVE", "nowrap"));
+  return node;
+}
+
+function severityBadge(severity) {
+  const level = String(severity || "unknown").toLowerCase();
+  const span = make("span", null, `severity severity-${level}`);
+  const dot = make("span", null, "severity-dot");
+  dot.setAttribute("aria-hidden", "true");
+  span.append(dot, document.createTextNode(capitalize(level)));
+  return span;
+}
+
+function cell(label, text) {
+  const td = make("td", text);
+  td.setAttribute("data-label", label);
+  return td;
+}
+
 export class App {
   static page = new Workbench({
     createEngine: async () => {
@@ -54,6 +125,7 @@ export class App {
     }
   });
 
+  static view = { tab: "sql", filter: "all", query: "" };
   static peerOrigin = "http://127.0.0.1:8098";
   static selectedFindingId = null;
   static consentResolver = null;
@@ -81,12 +153,52 @@ export class App {
     setText("#workbench-status", text);
   }
 
+  static setViewTab(tab, { scroll = false } = {}) {
+    if (!TABS.includes(tab)) return;
+    App.view.tab = tab;
+    App.renderTabs();
+    if (scroll) {
+      const target = el("#workbench-tabs");
+      if (target) target.scrollIntoView({ block: "start" });
+    }
+  }
+
   static bind() {
     for (const tab of document.querySelectorAll("#tab-uar, #tab-vuln")) {
       tab.addEventListener("click", () => {
         App.page.setPreset(tab.dataset.preset);
+        App.view.filter = "all";
+        App.view.query = "";
         App.render();
         App.setStatus(`Preset selected: ${PRESETS[tab.dataset.preset].title}. Select Run audit to run it.`);
+      });
+    }
+    for (const [selector, tab] of [["#nav-peer", "peer"], ["#nav-receipt", "receipt"]]) {
+      const link = el(selector);
+      if (!link) continue;
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        App.setViewTab(tab, { scroll: true });
+      });
+    }
+    for (const button of document.querySelectorAll('[role="tab"][data-view-tab]')) {
+      button.addEventListener("click", () => App.setViewTab(button.dataset.viewTab));
+    }
+    const tabbar = el(".tabbar");
+    if (tabbar) {
+      tabbar.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        const current = TABS.indexOf(App.view.tab);
+        let next = current;
+        if (event.key === "ArrowLeft") next = (current - 1 + TABS.length) % TABS.length;
+        if (event.key === "ArrowRight") next = (current + 1) % TABS.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = TABS.length - 1;
+        event.preventDefault();
+        const tab = TABS[next];
+        App.setViewTab(tab);
+        const node = el(`#tab-${tab}`);
+        if (node) node.focus();
       });
     }
     el("#btn-load-demo").addEventListener("click", async () => {
@@ -104,11 +216,30 @@ export class App {
       const result = await App.page.runAudit(App.page.state.activePreset);
       if (result.ok) {
         App.selectedFindingId = result.findings[0]?.finding_id || null;
+        App.view.filter = "all";
+        App.view.query = "";
         App.render();
         App.setStatus(`Audit complete: ${result.finding_count} finding${result.finding_count === 1 ? "" : "s"} in ${result.elapsed_ms} ms.`);
       } else {
         App.setStatus(`Audit refused: ${result.reason}`);
       }
+    });
+    for (const button of document.querySelectorAll(".filter-btn")) {
+      button.addEventListener("click", () => {
+        App.view.filter = button.dataset.filter;
+        App.renderFindings();
+      });
+    }
+    const search = el("#findings-search");
+    if (search) {
+      search.addEventListener("input", () => {
+        App.view.query = search.value;
+        App.renderFindings();
+      });
+    }
+    el("#btn-close-detail").addEventListener("click", () => {
+      const dialog = el("#finding-detail");
+      if (dialog?.open) dialog.close();
     });
     el("#btn-extract").addEventListener("click", () => {
       const result = App.page.extractKeys();
@@ -151,17 +282,22 @@ export class App {
     el("#decision-form").addEventListener("submit", (event) => {
       event.preventDefault();
       if (!App.selectedFindingId) return;
+      const checked = document.querySelector('#decision-form input[name="decision"]:checked');
       const result = App.page.recordDecision({
         finding_id: App.selectedFindingId,
-        decision: el("#decision-select").value,
+        decision: checked ? checked.value : "RETAIN",
         reviewer: el("#reviewer-input").value,
         rationale: el("#rationale-input").value
       });
       if (result.ok) {
         App.render();
-        App.setStatus(`Decision recorded for ${result.finding_id}: ${result.decision}.`);
+        const message = `Decision recorded for ${result.finding_id}: ${result.decision}.`;
+        setText("#detail-status", message);
+        App.setStatus(message);
       } else {
-        App.setStatus(`Decision refused: ${result.reason}`);
+        const message = `Decision refused: ${result.reason}`;
+        setText("#detail-status", message);
+        App.setStatus(message);
       }
     });
     el("#btn-finalize").addEventListener("click", async () => {
@@ -213,8 +349,17 @@ export class App {
   static openConsent() {
     const payload = App.page.state.payload;
     const dialog = el("#consent-dialog");
+    const inspection = payload?.inspection || (payload ? App.page.inspection() : null);
+    const bytes = payload?.exact_bytes ?? inspection?.byte_length ?? 0;
+    const allowed = inspection?.allowed_fields?.join(", ") || "cve_ids, control_codes";
+    const rawRows = inspection?.raw_row_count ?? 0;
+    const piiFields = inspection?.pii_field_count ?? 0;
     setText("#consent-origin", `Peer origin: ${App.peerOrigin}`);
     setText("#consent-payload", payload ? payload.exact_json : "{}");
+    setText(
+      "#consent-meta",
+      `${bytes} bytes outbound · Allowed fields: ${allowed} · Raw rows: ${rawRows} · PII fields: ${piiFields}`
+    );
     dialog.showModal();
     return new Promise((resolve) => {
       App.consentResolver = resolve;
@@ -250,8 +395,10 @@ export class App {
   }
 
   static render() {
+    App.renderTabs();
     App.renderPreset();
     App.renderDatasets();
+    App.renderStorageMeta();
     App.renderSummary();
     App.renderFindings();
     App.renderDetail();
@@ -259,6 +406,18 @@ export class App {
     App.renderPeer();
     App.renderReceipt();
     App.renderEgress();
+  }
+
+  static renderTabs() {
+    for (const button of document.querySelectorAll('[role="tab"][data-view-tab]')) {
+      const selected = button.dataset.viewTab === App.view.tab;
+      button.setAttribute("aria-selected", selected ? "true" : "false");
+      button.tabIndex = selected ? 0 : -1;
+    }
+    for (const tab of TABS) {
+      const panel = el(`#panel-${tab}`);
+      if (panel) panel.hidden = tab !== App.view.tab;
+    }
   }
 
   static renderPreset() {
@@ -282,16 +441,13 @@ export class App {
       "#dataset-list",
       entries.map((entry) => {
         const meta = state.datasets[entry.table];
-        const item = make("li");
-        item.append(make("strong", entry.label));
-        item.append(make("span", ` — ${entry.file}`));
-        item.append(make("br"));
+        const item = make("li", null, "dataset-item");
+        item.append(make("strong", entry.file, "dataset-file"));
         item.append(
           make(
             "span",
-            meta
-              ? `Loaded: ${meta.row_count} rows · ${meta.columns.length} columns`
-              : entry.description
+            meta ? `${meta.row_count} rows, ${meta.columns.length} cols` : entry.description,
+            "dataset-meta"
           )
         );
         return item;
@@ -299,74 +455,162 @@ export class App {
     );
   }
 
+  static renderStorageMeta() {
+    const state = App.page.state;
+    const entries = DATASETS[state.activePreset] || [];
+    const loaded = entries.filter((entry) => Boolean(state.datasets[entry.table])).length;
+    const outbound = state.peer?.outbound_byte_length ?? 0;
+    setText("#storage-meta", `${loaded} local table${loaded === 1 ? "" : "s"} loaded · ${outbound} B outbound`);
+  }
+
   static renderSummary() {
     const state = App.page.state;
-    const hasAudit = Boolean(state.audit);
-    el("#summary-empty").hidden = hasAudit;
-    el("#summary-content").hidden = !hasAudit;
-    if (!hasAudit) return;
-    const summary = state.audit.summary;
-    setText("#stat-total", summary.total);
-    const high = (summary.by_severity.high || 0) + (summary.by_severity.critical || 0);
+    const summary = state.audit?.summary;
+    setText("#stat-total", summary ? summary.total : 0);
+    const high = summary ? (summary.by_severity.high || 0) + (summary.by_severity.critical || 0) : 0;
     setText("#stat-high", high);
-    setText("#stat-controls", summary.control_codes.length);
-    setText("#stat-time", `${state.audit.elapsed_ms} ms`);
+    setText("#stat-controls", summary ? summary.control_codes.length : 0);
+    setText("#stat-time", state.audit ? `${state.audit.elapsed_ms} ms` : "0 ms");
     setText(
       "#audit-meta",
-      `${PRESETS[state.audit.preset].title} · as of ${state.audit.as_of} · executed ${state.audit.executed_at} · ${state.audit.row_count} SQL rows`
+      state.audit
+        ? `${PRESETS[state.audit.preset].title} · as of ${state.audit.as_of} · executed ${state.audit.executed_at} · ${state.audit.row_count} SQL rows`
+        : "No audit has been run. Choose a preset and select Run audit."
     );
+  }
+
+  static matchesFilter(finding, decision, filter) {
+    if (filter === "critical") return finding.severity === "critical";
+    if (filter === "high") return finding.severity === "high";
+    if (filter === "medium") return finding.severity === "medium";
+    if (filter === "unreviewed") return decision === "NOT_REVIEWED";
+    return true;
+  }
+
+  static matchesQuery(finding, shortId, query) {
+    if (!query) return true;
+    const haystack = [
+      shortId,
+      finding.id,
+      finding.finding_type,
+      findingTitle(finding.finding_type),
+      finding.display.subject,
+      subjectShort(finding),
+      finding.display.scope,
+      scopeShort(finding),
+      finding.severity,
+      finding.cve_id || ""
+    ].join(" ").toLowerCase();
+    return haystack.includes(query);
+  }
+
+  static renderFilters() {
+    const state = App.page.state;
+    const findings = state.findings;
+    const counts = {
+      all: findings.length,
+      critical: findings.filter((finding) => finding.severity === "critical").length,
+      high: findings.filter((finding) => finding.severity === "high").length,
+      medium: findings.filter((finding) => finding.severity === "medium").length,
+      unreviewed: findings.filter((finding) => !state.decisions[finding.id]).length
+    };
+    for (const button of document.querySelectorAll(".filter-btn")) {
+      const filter = button.dataset.filter;
+      const active = filter === App.view.filter;
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+      const countNode = button.querySelector(".filter-count");
+      if (countNode) countNode.textContent = `(${counts[filter] ?? 0})`;
+    }
+  }
+
+  static buildFindingRow(finding, shortId, decision) {
+    const tr = document.createElement("tr");
+    if (finding.id === App.selectedFindingId) tr.className = "selected-row";
+
+    const findingCell = cell("Finding", null);
+    const findingWrap = make("div", null, "finding-cell");
+    const idSpan = make("span", shortId, "finding-id mono");
+    idSpan.title = finding.id;
+    const typeSpan = appendBreakable(make("span", null, "finding-type"), findingTitle(finding.finding_type));
+    findingWrap.append(idSpan, typeSpan);
+    findingCell.append(findingWrap);
+
+    const subjectCell = cell("Local subject", null);
+    appendBreakable(subjectCell, subjectShort(finding));
+
+    const scopeCell = cell("Scope", null);
+    appendScope(scopeCell, finding);
+
+    const severityCell = cell("Severity", null);
+    severityCell.append(severityBadge(finding.severity));
+
+    const decisionCell = cell("Decision", decisionLabel(decision));
+
+    const actionCell = cell("Review action", null);
+    const button = make("button", "Review", "secondary review-button");
+    button.type = "button";
+    button.setAttribute("aria-label", `Review ${shortId}`);
+    button.addEventListener("click", () => {
+      App.selectedFindingId = finding.id;
+      App.renderFindings();
+      App.renderDetail();
+      App.openDetail();
+    });
+    actionCell.append(button);
+
+    tr.append(findingCell, subjectCell, scopeCell, severityCell, decisionCell, actionCell);
+    return tr;
   }
 
   static renderFindings() {
     const state = App.page.state;
-    const hasFindings = state.findings.length > 0;
-    el("#findings-empty").hidden = hasFindings || !state.audit;
-    if (!state.audit) el("#findings-empty").hidden = false;
-    el("#findings-content").hidden = !hasFindings;
-    if (!state.audit) {
-      setText("#findings-empty", "Run an audit to list findings and record reviewer decisions.");
+    const findings = state.findings;
+    const hasAudit = Boolean(state.audit);
+    const content = el("#findings-content");
+    const empty = el("#findings-empty");
+    if (!hasAudit || findings.length === 0) {
+      content.hidden = true;
+      empty.hidden = false;
+      setText(
+        "#findings-empty",
+        hasAudit ? "The audit returned no findings for these tables." : "Run an audit to list findings and record reviewer decisions."
+      );
+      App.renderFilters();
       return;
     }
-    if (!hasFindings) {
-      setText("#findings-empty", "The audit returned no findings for these tables.");
-      return;
-    }
+    content.hidden = false;
+    const query = App.view.query.trim().toLowerCase();
+    const rows = [];
+    findings.forEach((finding, index) => {
+      const shortId = `F-${String(index + 1).padStart(2, "0")}`;
+      const decision = state.decisions[finding.id]?.decision || "NOT_REVIEWED";
+      if (App.matchesFilter(finding, decision, App.view.filter) && App.matchesQuery(finding, shortId, query)) {
+        rows.push(App.buildFindingRow(finding, shortId, decision));
+      }
+    });
+    const wrap = el("#findings-table-wrap");
     const body = el("#findings-body");
-    const cell = (label, text) => {
-      const td = make("td", text);
-      td.setAttribute("data-label", label);
-      return td;
-    };
-    const decisionLabel = (code) => (code && code !== "NOT_REVIEWED" ? code.replaceAll("_", " ").toLowerCase() : "Not reviewed");
-    body.replaceChildren(
-      ...state.findings.map((finding, index) => {
-        const tr = document.createElement("tr");
-        if (finding.id === App.selectedFindingId) tr.className = "selected-row";
-        const decision = state.decisions[finding.id]?.decision || "NOT_REVIEWED";
-        const shortId = `F-${String(index + 1).padStart(2, "0")}`;
-        const idCell = cell("Finding", shortId);
-        idCell.title = finding.id;
-        tr.append(
-          idCell,
-          cell("Type", finding.finding_type.replaceAll("_", " ")),
-          cell("Local subject", finding.display.subject),
-          cell("Scope", finding.display.scope),
-          cell("Decision", decisionLabel(decision))
-        );
-        const actionCell = document.createElement("td");
-        actionCell.setAttribute("data-label", "Review");
-        const button = make("button", "Review", "secondary");
-        button.type = "button";
-        button.addEventListener("click", () => {
-          App.selectedFindingId = finding.id;
-          App.renderFindings();
-          App.renderDetail();
-        });
-        actionCell.append(button);
-        tr.append(actionCell);
-        return tr;
-      })
-    );
+    if (rows.length === 0) {
+      body.replaceChildren();
+      wrap.hidden = true;
+      empty.hidden = false;
+      setText("#findings-empty", "No findings match this filter and search.");
+    } else {
+      wrap.hidden = false;
+      empty.hidden = true;
+      body.replaceChildren(...rows);
+    }
+    App.renderFilters();
+    const search = el("#findings-search");
+    if (search && document.activeElement !== search && search.value !== App.view.query) {
+      search.value = App.view.query;
+    }
+  }
+
+  static openDetail() {
+    const dialog = el("#finding-detail");
+    if (!dialog || dialog.open || !App.selectedFindingId) return;
+    dialog.showModal();
   }
 
   static renderDetail() {
@@ -375,16 +619,17 @@ export class App {
     const hasFinding = Boolean(finding);
     el("#finding-detail-empty").hidden = hasFinding;
     el("#finding-detail-content").hidden = !hasFinding;
+    setText("#detail-status", "");
     if (!finding) return;
+    setText("#detail-key", finding.id);
+    setText("#detail-title", findingTitle(finding.finding_type));
+    setText("#detail-detail", finding.detail);
     const list = el("#finding-detail-list");
     const local = finding.local;
     const details = [
-      ["Finding ID", finding.id],
-      ["Type", finding.finding_type.replaceAll("_", " ")],
-      ["Severity", finding.severity],
-      ["Detail", finding.detail],
+      ["Severity", capitalize(finding.severity)],
       ["Local subject", finding.display.subject],
-      ["Scope", finding.display.scope],
+      ["Scope", scopeShort(finding)],
       ["Evidence", finding.display.evidence],
       ["Controls", finding.control_codes.join(", ")]
     ];
@@ -400,7 +645,10 @@ export class App {
     }
     list.replaceChildren(...details.flatMap(([label, value]) => definition(label, value)));
     const existing = state.decisions[finding.id];
-    el("#decision-select").value = existing?.decision || "RETAIN";
+    const selected = existing?.decision || "RETAIN";
+    for (const input of document.querySelectorAll('#decision-form input[name="decision"]')) {
+      input.checked = input.value === selected;
+    }
     el("#reviewer-input").value = existing?.reviewer || el("#reviewer-input").value || "Local reviewer";
     el("#rationale-input").value = existing?.rationale || "";
   }
@@ -436,6 +684,8 @@ export class App {
     );
     const peer = state.peer;
     el("#peer-results").hidden = !peer;
+    const peerEmpty = el("#peer-empty");
+    if (peerEmpty) peerEmpty.hidden = Boolean(peer);
     if (!peer) return;
     const summary = el("#peer-summary");
     summary.replaceChildren(
@@ -472,15 +722,45 @@ export class App {
   static renderReceipt() {
     const state = App.page.state;
     const total = state.findings.length;
-    const decided = Object.keys(state.decisions).filter((id) =>
-      state.findings.some((finding) => finding.id === id)
-    ).length;
-    setText(
-      "#ledger-summary",
-      total
-        ? `${decided} of ${total} findings have a recorded decision. Undecided findings will be marked NOT_REVIEWED in the receipt.`
-        : "No decisions recorded."
-    );
+    const decided = state.findings.filter((finding) => Boolean(state.decisions[finding.id])).length;
+    if (!state.audit) {
+      setText("#ledger-summary", "Run an audit to build the decision ledger.");
+    } else if (!total) {
+      setText("#ledger-summary", "The audit returned no findings for these tables.");
+    } else {
+      setText(
+        "#ledger-summary",
+        `${decided} of ${total} findings have a recorded decision. Undecided findings will be marked NOT_REVIEWED in the receipt.`
+      );
+    }
+    const ledger = el("#ledger-list");
+    if (!state.audit || total === 0) {
+      ledger.replaceChildren();
+    } else {
+      ledger.replaceChildren(
+        ...state.findings.map((finding, index) => {
+          const shortId = `F-${String(index + 1).padStart(2, "0")}`;
+          const entry = state.decisions[finding.id];
+          const li = make("li", null, "ledger-item");
+          li.append(make("span", shortId, "ledger-id mono"));
+          const body = make("div", null, "ledger-body");
+          body.append(appendBreakable(make("span", null, "ledger-finding"), findingTitle(finding.finding_type)));
+          const meta = make("span", null, "ledger-meta");
+          meta.append(document.createTextNode(`${subjectShort(finding)} · `));
+          meta.append(severityBadge(finding.severity));
+          body.append(meta);
+          li.append(body);
+          li.append(
+            make(
+              "span",
+              entry ? `${decisionLabel(entry.decision)} (recorded)` : "Not reviewed",
+              "ledger-decision"
+            )
+          );
+          return li;
+        })
+      );
+    }
     const receipt = state.receipt;
     el("#receipt-actions").hidden = !receipt;
     if (!receipt) {
@@ -491,6 +771,16 @@ export class App {
       return;
     }
     setText("#receipt-hash", `Receipt SHA-256: ${receipt.receipt_hash}`);
+    const files = Object.keys(receipt.input_hashes || {});
+    const contents = [
+      ["Input file digests", files.length ? files.join(", ") : "none"],
+      ["Executed SQL", "recorded verbatim"],
+      ["Peer snapshot", receipt.peer ? `CISA KEV ${receipt.peer.snapshot_version || "unknown"}` : "Not requested"],
+      ["Decisions", `${receipt.summary.finding_count} findings (${receipt.summary.decided_count} decided, ${receipt.summary.undecided_count} NOT_REVIEWED)`],
+      ["Reviewer", state.finalized?.reviewer_name || "reviewer"],
+      ["Receipt hash", "SHA-256"]
+    ];
+    el("#receipt-contents").replaceChildren(...contents.flatMap(([label, value]) => definition(label, value)));
     setText(
       "#receipt-status",
       `Finalized by ${state.finalized?.reviewer_name || "reviewer"} at ${state.finalized?.finalized_at || receipt.executed_at}. ${receipt.summary.finding_count} findings, ${receipt.summary.decided_count} decided, ${receipt.summary.undecided_count} undecided.`
@@ -513,12 +803,15 @@ export class App {
     fillList(
       "#schema-list",
       datasets.length
-        ? datasets.map((meta) =>
-            make(
-              "li",
-              `${meta.table} (${meta.row_count} rows): ${meta.columns.join(", ")}${meta.sha256 ? ` · SHA-256 ${meta.sha256.slice(0, 16)}…` : ""}`
-            )
-          )
+        ? datasets.map((meta) => {
+            const item = make("li", null, "schema-item");
+            item.append(
+              make("strong", `${meta.table} — ${meta.row_count} rows · ${meta.columns.length} columns`, "schema-table")
+            );
+            item.append(make("span", meta.columns.join(", "), "mono schema-columns"));
+            if (meta.sha256) item.append(make("span", `SHA-256 ${meta.sha256.slice(0, 16)}…`, "fine-note"));
+            return item;
+          })
         : [make("li", "No tables loaded yet.")]
     );
   }

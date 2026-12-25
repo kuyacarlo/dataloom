@@ -7,15 +7,15 @@
    (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
    --ns-accent also underlines the chat header. */
 #agent-app {
-  --ns-font: system-ui, sans-serif;
+  --ns-font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --ns-bg: #ffffff;
-  --ns-fg: #1f2328;
-  --ns-primary: #2563eb;
-  --ns-accent: #2563eb;
-  --ns-border: #d0d7de;
+  --ns-fg: #1c1b1b;
+  --ns-primary: #0f5c4a;
+  --ns-accent: #0f5c4a;
+  --ns-border: #6f7975;
   --ns-panelbg: #ffffff;
-  --ns-msgbg: #f6f8fa;
-  --ns-muted: #59636e;
+  --ns-msgbg: #f6f3f2;
+  --ns-muted: #3f4945;
 }
 
 .assistant-panels {
@@ -47,7 +47,7 @@
 #agent-app .ns-w-multi label,
 #agent-app .ns-w-toggle { font-weight: 400; }
 /* The runtime sizes radio and multi-choice options but not the checkbox label. */
-#agent-app .ns-w-toggle { font-size: 0.8125rem; }
+#agent-app .ns-w-toggle { font-size: 0.875rem; }
 /* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
 #agent-app button { margin: 0; }
 /* Chat choices are buttons with a light background. A site's button color can hide their
@@ -58,6 +58,8 @@
 #agent-app .ns-devtoggle:not(.on):hover,
 #agent-app .ns-modal-close:hover { background: transparent; }
 #agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* Keep the API key help link at a full touch target size. */
+#agent-app .ns-key-help > a { display: flex; align-items: center; min-height: 2.5rem; }
 /* The runtime's message rule hides the partner consent card's own background, and its
    Decline label then has too little contrast. */
 #agent-app .ns-consent { background: #fffbeb; }
@@ -79,7 +81,7 @@ body > dialog h2 { margin: 0 0 0.75rem; font: 700 1.25em system-ui, sans-serif; 
 body > dialog button { margin-right: 0.5rem; }
 /* site.js's dialog: the details in two columns, and a plain decline button, so the two
    choices do not look the same. */
-.assistant-review { max-width: 40rem; width: 85%; max-height: 85vh; overflow: auto; border: 0.0625rem solid #888; border-radius: 0.75rem; padding: 1.5rem; font: 1rem system-ui, sans-serif; }
+.assistant-review { max-width: 40rem; width: 85%; max-height: 85vh; overflow: auto; border: 0.0625rem solid #888; border-radius: 0.75rem; padding: 1.5rem; font: 0.875rem/1.45 system-ui, sans-serif; }
 .assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 0.25rem 1rem; margin: 0.75rem 0; }
 .assistant-review dt { font-weight: 600; }
 .assistant-review dd { margin: 0; overflow-wrap: anywhere; }
@@ -95,24 +97,37 @@ body > dialog button { margin-right: 0.5rem; }
 }
 
 
-/* Keep runtime text readable at the project minimum and let panels scroll. */
-#agent-app { font-size: 1.5rem; }
+/* Keep runtime text at the site scale and let panels scroll. */
+#agent-app { font-size: 0.875rem; }
 #agent-app .ns-msg, #agent-app .ns-w-toggle, #agent-app .ns-settings-body, #agent-app .ns-settings-body label,
 #agent-app .ns-settings-body select, #agent-app .ns-settings-body input, #agent-app .ns-settings-body button,
 #agent-app .ns-consent, #agent-app .ns-devtoggle, #agent-app .ns-widget, #agent-app .ns-widget label,
 #agent-app .ns-widget input, #agent-app .ns-widget select, #agent-app .ns-widget textarea, #agent-app .ns-widget button {
-  font-size: 1.5rem;
+  font-size: 0.875rem;
 }
-#agent-app .ns-header, #agent-app .ns-agent, #agent-app .ns-agents { font-size: 1.5rem; }
+#agent-app .ns-header, #agent-app .ns-agent, #agent-app .ns-agents { font-size: 0.875rem; }
 #agent-app [data-ns-slot="agents"] { overflow-y: auto; max-height: 45rem; }
 #agent-app [data-ns-slot="settings"] { overflow-wrap: anywhere; }
 
 
-/* Readability overrides for the vendored runtime: keep visible text at or above 1.5rem. */
-#agent-app, #agent-app * { font-size: 1.5rem !important; line-height: 1.4; }
+/* Scale overrides for the vendored runtime: keep visible text at 0.875rem. */
+#agent-app, #agent-app * { font-size: 0.875rem !important; line-height: 1.4; }
 #agent-app .ns-aaddr, #agent-app .ns-aname, #agent-app .ns-arole { overflow-wrap: anywhere; }
-body > dialog, body > dialog * { font-size: 1.5rem !important; }
-.assistant-review { font: 1.5rem/1.45 system-ui, sans-serif !important; }
+body > dialog, body > dialog * { font-size: 0.875rem !important; }
+.assistant-review { font: 0.875rem/1.45 system-ui, sans-serif !important; }
+
+/* Touch targets for the runtime's own controls at this tighter type scale. */
+#agent-app button,
+body > dialog button,
+.assistant-review button { min-height: 2.75rem; }
+#agent-app a,
+#agent-app summary,
+#agent-app input:not([type="checkbox"]):not([type="radio"]),
+#agent-app select,
+#agent-app textarea,
+body > dialog input,
+body > dialog select { min-height: 2.5rem; }
+
 @media (max-width: 45rem) {
   #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 34rem; }
   #agent-app .ns-msgs { max-height: 24rem; }
