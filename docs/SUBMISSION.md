@@ -10,7 +10,7 @@ Internal target from `CONSTRAINTS.md`: submit before January 1, 2027 and recheck
 - Intel peer: https://dataloom-peer.kuyacarlo.dev/
 - Public repository: https://github.com/kuyacarlo/dataloom
 
-GitHub Actions `Deploy and verify` run `51683804370` deployed both origins and passed live `check_site.mjs --scripted-only` on both origins plus `check_partner.mjs`. A full browser flow was also run against the live desk: UAR 8 findings, vulnerability 11 findings, 109/177-byte payloads, 3 KEV matches, receipt finalize/download. The default router is now OpenRouter; a real-key conformance run has not been executed with a provider key yet, while all scripted-only checks pass.
+GitHub Actions `Deploy and verify` run `51770519780` deployed both origins with the redesigned UI and passed live `check_site.mjs --scripted-only` on both origins plus `check_partner.mjs`. Local browser checks cover the UAR and vulnerability flows, decision review sheet, tabbed peer/receipt panels, filters, consent, downloads, and assistant mount. The default router is OpenRouter; a real-key conformance run has not been executed with a provider key yet, while all scripted-only checks pass.
 
 ## One-line pitch
 
@@ -54,7 +54,7 @@ Five wedge features, described from the code in this repository.
      - `extract_sanitized_lookup_keys` (read)
      - `commit_reviewer_signoff` (write)
      - `finalize_audit_pack` (irreversible; browser confirmation required)
-   - **Site 2, dataloom intel peer** (`intel-peer/`, local port 8098): read-only public reference site with a bundled CISA KEV snapshot (catalog version `2026.12.23`, 1,867 records, 2,012,516 bytes, SHA-256 `a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b`), six paraphrased control summaries (ISO 27001 A.5.18/A.8.2/A.8.8, SOC 2 CC6.1/CC6.3, PCI DSS 7.2.4), and one separate legal-context entry (PH NPC Circular 2022-01, `kind: "legal_context"`, `applies_to: []`). The page heading is "Compliance control and legal reference" and states the penalty schedule is not itself a control. Its bridge shares three read-only actions: `get_peer_snapshot`, `match_kev`, and `list_controls`.
+   - **Site 2, dataloom intel peer** (`intel-peer/`, local port 8098): read-only public reference site with a bundled CISA KEV snapshot (catalog version `2026.12.23`, 1,867 records, 2,012,516 bytes, SHA-256 `a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b`), six paraphrased control summaries (ISO 27001 A.5.18/A.8.2/A.8.8, SOC 2 CC6.1/CC6.3, PCI DSS 7.2.4), and one separate legal-context entry (PH NPC Circular 2022-01, `kind: "legal_context"`, `applies_to: []`). The page heading is "Compliance control reference" and states the penalty schedule is legal context, not itself a control. Its bridge shares three read-only actions: `get_peer_snapshot`, `match_kev`, and `list_controls`.
    - Cross-origin consent card (`<dialog id="consent-dialog">` on the desk page) displays the peer origin and exact JSON payload before calling the peer. Declining sends nothing.
    - Egress validation in `desk/lib/sanitize.js` allows only keys `cve_ids` and `control_codes`, validates CVE and control-code formats, and rejects email-like values, IPv4-like values, private-key markers, host-like labels, unexpected fields, and payloads over 16,000 bytes.
    - OAW manifest, network JSON, links, `.well-known`, `agent-mcp.json`, action bridge files, runtime, `_headers`, and assets-only `wrangler.jsonc` configs exist for both origins. `desk/agent-manifest.json` sets `allowed_peers` to `["http://127.0.0.1:8098"]` and `peer_policy.mode` to `"closed"`; production must update these per `docs/DEPLOYMENT.md`.
@@ -116,7 +116,7 @@ What the code supports behind that claim:
 ## Open source
 
 - License: MIT, see `LICENSE` (Copyright 2026 John Carlo Santos, `kuyacarlo`).
-- Source: this repository. It has no git remote configured yet and the implementation files are currently untracked in the local working tree. A public repository URL still needs to be created and pushed before Devpost submission.
+- Source: https://github.com/kuyacarlo/dataloom (public, pushed), live at https://dataloom.kuyacarlo.dev/ and https://dataloom-peer.kuyacarlo.dev/.
 
 ## Run locally
 
@@ -176,14 +176,14 @@ Useful local URLs and files:
 - Desk site actions (six) and intel peer bridge actions (three).
 - Sanitization/egress validation and schema-only assistant summaries; `Workbench.publicState()` exposes decision codes/decided flags and receipt metadata without reviewer names.
 - Receipt builder with canonical JSON SHA-256 hash and three exporters.
-- Intel peer page with KEV catalog search/filter, "Compliance control and legal reference" table (6 controls + 1 legal-context entry), snapshot summary, favicon, and its own assistant.
+- Intel peer page with KEV catalog search/filter, "Compliance control reference" table (6 controls + 1 legal-context entry), snapshot summary, favicon, and its own assistant.
 - OAW manifests, HOCON sources, generated network/agent-mcp/.well-known/bridge files, runtime copies, `_headers` files, `wrangler.jsonc` configs, build/check scripts, CI workflow, and four recaptured screenshots.
 
 ### Verified locally
 
 - `node scripts/check-all.mjs` passes (`PASS: 4 checks passed`; network `--check` for both sites, 5 desk tests and 4 intel-peer tests = 9 tests total, 0 failures).
 - Official OAW checks pass locally in scripted-only mode: `check_site.mjs --local-site --scripted-only` PASS on both `8098` and `8099` (desk P1-P6 all PASS), and `check_partner.mjs ...` returns OK. These are local HTTP checks, not HTTPS live checks.
-- Recaptured screenshots on 2026-12-25 after the UI fixes: `desk-1440.png` (1440x8384), `desk-390.png` (390x16662), `intel-peer-1440.png` (1440x6015), `intel-peer-390.png` (390x14197). Both pages have `scrollWidth` equal to viewport width (390 and 1440), no horizontal scroll, and `textBelow24Count: 0` on both pages at both viewports. The recapture log shows 0 console errors, 0 failed requests, 0 bad responses, and 0 overflow elements.
+- Recaptured screenshots on 2026-12-25 for the redesigned UI: `desk-1440.png` (1440x3471), `desk-390.png` (390x7942), `intel-peer-1440.png` (1440x3455), `intel-peer-390.png` (390x7478). Both pages have `scrollWidth` equal to viewport width at 390 and 1440, no horizontal scroll, no console errors, and no overflow elements. The functional scale is 16px base, 14px controls and table cells, 13px metadata.
 - Desktop screenshots show the rendered desk page after a UAR audit with 8 findings, 4 high/critical, 5 controls touched, and the intel peer page with 1,867 KEV entries, catalog version `2026.12.23`, 7 table rows (6 controls + 1 legal-context entry), and SHA-256 prefix `a3f9e35384b410fa…`.
 - The bundled KEV snapshot file itself contains 1,867 records and matches the snapshot metadata hash in `intel-peer/data/snapshot.json`.
 - Demo values were verified live in local Chrome 159: UAR 8 findings, 4 high/critical, 5 controls, 109-byte payload, 0 KEV matches, 5 controls returned; vulnerability 11 findings (5 critical, 6 high), 177-byte payload (6 CVE IDs, 3 control codes), 3 KEV matches (`CVE-2021-44228`, `CVE-2023-34362`, `CVE-2024-3400`), 3 missing (`CVE-2022-3602`, `CVE-2023-38545`, `CVE-2026-9999`), 3 controls returned. UAR first finding detail shows formatted `Last login: 2026-09-10` and no duplicate Employee row.
@@ -191,8 +191,8 @@ Useful local URLs and files:
 
 ### Not verified or not yet done
 
-- **Cloudflare deployment is live and verified.** GitHub Actions `Deploy and verify` run `51683804370` deployed both origins; live `check_site.mjs --scripted-only` passed on both HTTPS origins (desk P1-P6 all PASS) and `check_partner.mjs` returned OK. Live desk served `duckdb-eh.wasm.gz` (application/gzip) and a real browser flow passed (audit, peer enrichment, decision, receipt finalize/download).
-- **Official OAW checks pass live in scripted-only mode; real-key conformance is pending.** Live `check_site.mjs` PASS on both origins and `check_partner.mjs` OK in Actions run `51683804370` and re-run locally from thinkpad. The default router is OpenRouter; a real-key run has not been executed yet, so do not report a real-key PASS.
+- **Cloudflare deployment is live and verified.** GitHub Actions `Deploy and verify` run `51770519780` deployed both origins with the redesigned UI; live `check_site.mjs --scripted-only` passed on both HTTPS origins (desk P1-P6 all PASS) and `check_partner.mjs` returned OK. Live desk serves `duckdb-eh.wasm.gz` (application/gzip). Full local browser flow passed (audit, filters, review sheet, peer enrichment, decision, receipt finalize/download, assistant mount).
+- **Official OAW checks pass live in scripted-only mode; real-key conformance is pending.** Live `check_site.mjs` PASS on both origins and `check_partner.mjs` OK in Actions run `51770519780` and local runs. The default router is OpenRouter; a real-key run has not been executed yet, so do not report a real-key PASS.
 - **Local browser two-origin peer flow is verified in zero-key mode** for UAR and vulnerability (see above); the video still needs to be recorded by the entrant in a browser with human explanation.
 - **Public HTTPS URLs and public repo exist; no public YouTube video and no Devpost form submission yet.** Desk `https://dataloom.kuyacarlo.dev/`, peer `https://dataloom-peer.kuyacarlo.dev/`, repo `https://github.com/kuyacarlo/dataloom`. The video must be recorded by the entrant in a browser with human explanation.
 - **Arbitrary user CSV upload is not implemented.** Only the bundled synthetic CSVs can be loaded. The desk fine-print now accurately says "Bundled synthetic demo data only. The demo parses CSV snapshots into DuckDB-WASM locally in your browser; nothing is sent to a server." (the earlier "Uploads are parsed" line was removed).
@@ -201,7 +201,7 @@ Useful local URLs and files:
 - **The reusable `oaw-duckdb-split-bridge` community module named in `README.md` is not present as a separate package or published module.**
 - **Keyed live assistant behavior with OpenRouter is not verified.** Manifests, network HOCON, runtime, and key settings UI are present and default to OpenRouter. A real-key run with an OpenRouter key has not been executed; the keyed chat turn and `.assistant-review` dialog have not been exercised; screenshots show the assistant waiting for a provider key.
 - **Performance at larger CSV row counts was not measured.** The bundled demo tables are small (12, 15, and 10 rows). Do not claim tested 1k-500k row performance.
-- **Remaining caveats**: vendored runtime CSS still contains px rules (`desk/runtime/ui.js`, `intel-peer/runtime/ui.js`, `runtime/index.js`; the recapture CSSOM scan saw 60 px-containing rules), although site CSS `#agent-app * { font-size: 1.5rem !important }` overrides render to `textBelow24Count: 0`; the browser still logs the runtime `#ns-key` "password field is not contained in a form" recommendation. README now says "0 bytes to any LLM in zero-key mode; the peer receives only the sanitized CVE/control payload after consent" and `intel-peer-390.png` is 390 px wide.
+- **Remaining caveats**: vendored runtime CSS still contains px rules (`desk/runtime/ui.js`, `intel-peer/runtime/ui.js`, `runtime/index.js`); site CSS scales rendered runtime text to `0.875rem` (14px) and metadata to `0.8125rem` (13px). The browser still logs the runtime `#ns-key` "password field is not contained in a form" recommendation. README says "0 bytes to any LLM in zero-key mode; the peer receives only the sanitized CVE/control payload after consent" and `intel-peer-390.png` is 390 px wide.
 
 ## Submission checklist mapped to hackathon requirements
 
@@ -209,15 +209,15 @@ Official requirements are in `CONSTRAINTS.md` ("Submission requirements (hard)" 
 
 | Requirement | Status | Evidence or next action |
 | --- | --- | --- |
-| Public URL to open agentic website built with standard open web tech, OAW MVP conforming | **LIVE** | Desk `https://dataloom.kuyacarlo.dev/`, peer `https://dataloom-peer.kuyacarlo.dev/`; deployed via GitHub Actions run `51683804370`; live `check_site.mjs --scripted-only` PASS both + `check_partner.mjs` OK. |
-| Conforming `.json` agent-network description | **LIVE PASS (scripted-only)** | `desk/agent-manifest.json` + `desk/dataloom_desk.network.json`; `intel-peer/agent-manifest.json` + `intel-peer/dataloom_intel_peer.network.json`; live HTTPS `check_site.mjs --scripted-only` PASS on both origins and `check_partner.mjs` OK in GitHub Actions run `51683804370`. |
+| Public URL to open agentic website built with standard open web tech, OAW MVP conforming | **LIVE** | Desk `https://dataloom.kuyacarlo.dev/`, peer `https://dataloom-peer.kuyacarlo.dev/`; deployed via GitHub Actions run `51770519780`; live `check_site.mjs --scripted-only` PASS both + `check_partner.mjs` OK. |
+| Conforming `.json` agent-network description | **LIVE PASS (scripted-only)** | `desk/agent-manifest.json` + `desk/dataloom_desk.network.json`; `intel-peer/agent-manifest.json` + `intel-peer/dataloom_intel_peer.network.json`; live HTTPS `check_site.mjs --scripted-only` PASS on both origins and `check_partner.mjs` OK in GitHub Actions run `51770519780`. |
 | Browser runtime | **Present; live verified** | `desk/runtime/` and `intel-peer/runtime/`; `desk/site.js` boots runtime at `#agent-app`. Live `check_site.mjs --scripted-only` PASS on both HTTPS origins; live browser flow verified UAR/vuln/peer/receipt. |
 | User/agent interface | **Present** | Desk workbench UI at `desk/index.html` with assistant panel; intel peer page at `intel-peer/index.html` with assistant panel; recaptured screenshots in `docs/screenshots/`. |
 | Optional LLM/key config UI | **Present** | OAW runtime settings/key panel rendered in `#agent-app` (visible in screenshots); default router OpenRouter; page and peer workflow work in zero-key mode. Real-key conformance with OpenRouter is pending. |
 | Agent network interacts with the website and optionally peers or callable by peers | **LIVE verified** | Desk registers six local site actions in `desk/site-actions.js`. Intel peer exposes `get_peer_snapshot`, `match_kev`, `list_controls` through `intel-peer/bridge/action-bridge.html` (`callerOrigins: ["*"]`). Desk calls peer through `desk/lib/peer-client.js` after consent. Live browser peer calls verified for UAR (109 B, 0 KEV, 5 controls) and vulnerability (177 B, 3 KEV matches, 3 missing, 3 controls). |
 | Text description (features and functionality) | **Draft ready here** | Use the paste-ready description and sections in this file. Devpost form not filled. |
 | Video under 2 minutes, public on YouTube, shows project in browser, entrant explaining (not AI-generated), no third-party trademarks or copyrighted music | **Pending, human required** | Script and recording notes in `docs/DEMO-SCRIPT.md`. Entrant must record live browser narration, upload as public YouTube video, and verify in incognito. Not recorded or uploaded. |
-| One or more screenshots | **Present** | `docs/screenshots/desk-1440.png` (1440x8384), `desk-390.png` (390x16662), `intel-peer-1440.png` (1440x6015), `intel-peer-390.png` (390x14197). Recaptured after fixes; no horizontal scroll on either page. Pick at least one for Devpost. |
+| One or more screenshots | **Present** | `docs/screenshots/desk-1440.png` (1440x3471), `desk-390.png` (390x7942), `intel-peer-1440.png` (1440x3455), `intel-peer-390.png` (390x7478). Recaptured for the redesigned UI; no horizontal scroll on either page. Pick at least one for Devpost. |
 | Otari account email plus 1-2 sentence problem faced (optional) | **Not applicable** | DataLoom now defaults to OpenRouter; no Otari account is used. |
 | Optional community tools/services built alongside (Potential Impact) | **Not shipped** | The codebase is MIT and includes reusable build/check scripts, but the `oaw-duckdb-split-bridge` reusable module is not yet extracted or published. Only claim what is actually public at submission time. |
 | Everything open source, original work, new or significantly updated in submission period, MIT license | **Present** | MIT `LICENSE`; public repo `https://github.com/kuyacarlo/dataloom`. |

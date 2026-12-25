@@ -13,7 +13,7 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
    node scripts/serve_site.mjs intel-peer --port 8098 --open-as localhost
    ```
    Confirm `check-all.mjs` prints `PASS: 4 checks passed`. Leave both servers running. Do not show the terminal in the video.
-2. Open `http://127.0.0.1:8099/` in a clean browser profile. The desk page should show "DataLoom", the hero title "Zero-upload evidence triage for access reviews and vulnerability findings", and the status line "Ready. Select a preset and run an audit to begin."
+2. Open `http://127.0.0.1:8099/` in a clean browser profile. The desk page should show the "DataLoom" header, the title "Evidence triage workbench", the preset control, and the status line "Ready. Select a preset and run an audit to begin."
 3. Use a clean browser window with no saved keys. Do not open the assistant settings panel in the video. Never show `.env`, an API key, or a terminal.
 4. Test the full click path once before recording. The expected values below were verified live in local Chrome 159 on 2026-12-25 (UAR 8 findings, 109-byte payload, 5 controls; vulnerability 11 findings, 177-byte payload, 3 KEV matches, 3 missing, 3 controls), and the screenshots were recaptured from that fixed state. Reconfirm them once in your browser before recording. If the peer call fails, fix the local peer server and retake; do not fake the result.
 5. Check the console/network isn't visible. Hide bookmarks bar, downloads shelf, notifications, and other tabs. Close extensions that pop up.
@@ -25,12 +25,12 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
 
 **Spoken line**: "This is DataLoom, a zero-upload workbench for access reviews and vulnerability evidence triage. It runs in the browser, and this demo uses only synthetic data. No API key is configured."
 
-**Screen actions**: Start at the top of the desk page. Point to the title and the "User access review" preset in the left rail, then the "Run audit" button.
+**Screen actions**: Start at the top of the desk page. Point to the title, the "User access review" preset control, and the "Run audit" button in the top-right header.
 
 **Exact expected on-screen evidence**:
-- Page title: "Zero-upload evidence triage for access reviews and vulnerability findings"
+- Page title: "Evidence triage workbench"
 - Preset control: "User access review" selected (`role="group"` with `aria-pressed="true"`), next to "Vulnerability and SBOM"
-- Bundled datasets heading with "HRIS roster — hris_roster.csv" and "IAM entitlements — iam_entitlements.csv", and the fine note "Bundled synthetic demo data only. The demo parses CSV snapshots into DuckDB-WASM locally in your browser; nothing is sent to a server."
+- Left rail "Loaded datasets" listing `hris_roster.csv` (12 rows, 9 cols) and `iam_entitlements.csv` (15 rows, 8 cols), the fine note "Bundled synthetic demo data only. The demo parses CSV snapshots into DuckDB-WASM locally in your browser; nothing is sent to a server.", and an "Active review rules" list.
 - Status line: "Ready. Select a preset and run an audit to begin."
 - The assistant section (lower on the page, do not scroll to it in the main cut) would show it is waiting for a provider key; the page works without one.
 
@@ -60,14 +60,12 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
 
 **Spoken line**: "I can open a finding and see the local evidence: the terminated employee, the active AWS entitlement, and the mapped controls. I record a human decision here. I choose Revoke, add a short rationale, and save."
 
-**Screen actions**: Click **Review** on the first row (`F-01`). Point to the finding detail fields. Change Decision to **REVOKE**, set Reviewer to `Demo reviewer`, type rationale `Synthetic terminated employee retains active AWS access.`, and click **Save decision**.
+**Screen actions**: Click **Review** on the first row (`F-01`). The "Review finding" side sheet opens from the right. Point to the finding fields and evidence block. Select the **REVOKE** radio option, set Reviewer to `Demo reviewer`, type rationale `Synthetic terminated employee retains active AWS access.`, and click **Save decision**.
 
 **Exact expected on-screen evidence**:
-- Finding detail for the first row (fields in order; note there is no separate Employee row):
-  - Finding ID: `uar:orphaned_terminated:EMP-003:AWS:Developer`
-  - Type: `orphaned terminated`
-  - Severity: `high`
-  - Detail: `Terminated employee retains an active entitlement.`
+- Review finding sheet for the first row:
+  - Heading: `Review finding`; key `uar:orphaned_terminated:EMP-003:AWS:Developer`; title `Orphaned terminated account`; sentence `Terminated employee retains an active entitlement.`
+  - Severity: `High`
   - Local subject: `Lena Cruz (lena.cruz@example.test)`
   - Scope: `AWS / Developer`
   - Evidence: `approver mark.reyes@example.test; last login 2026-09-10; level STANDARD`
@@ -75,6 +73,7 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
   - Department: `Sales`
   - Approver: `mark.reyes@example.test`
   - Last login: `2026-09-10`
+  - Reviewer decision radios: RETAIN, REVOKE, REMEDIATE, ACCEPT_RISK
 - After saving: status `Decision recorded for uar:orphaned_terminated:EMP-003:AWS:Developer: REVOKE.`
 - First row Decision column changes from `Not reviewed` to `revoke` (friendly table label; the action/detail code is `REVOKE`).
 - Ledger summary: `1 of 8 findings have a recorded decision. Undecided findings will be marked NOT_REVIEWED in the receipt.`
@@ -83,7 +82,7 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
 
 **Spoken line**: "DataLoom builds the smallest outbound payload: only control codes here, no names, emails, hosts, or raw rows. The consent card shows the exact bytes. I approve it, and the separate intel peer returns five control summaries."
 
-**Screen actions**: Scroll to the section "Split execution with the OAW intel peer". Click **Build sanitized lookup**. Point to the payload inspector and the JSON block. Click **Send lookup to intel peer**. The consent dialog appears. Point to the peer origin and payload. Click **Send to intel peer**. Wait for the peer response.
+**Screen actions**: Click the **Outbound payload inspector** tab (or the top-nav **Intel peer** link) to open the peer panel. Click **Build sanitized lookup**. Point to the payload inspector and the JSON block. Click **Send lookup to intel peer**. The consent dialog appears. Point to the peer origin and payload. Click **Send to intel peer**. Wait for the peer response in the right column.
 
 **Exact expected on-screen evidence**:
 - After Build sanitized lookup:
@@ -105,7 +104,7 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
 - Consent dialog:
   - Heading: `Send sanitized lookup to the intel peer?`
   - Peer origin line: `Peer origin: http://127.0.0.1:8098`
-  - Exact payload above, with buttons `Send to intel peer` and `Keep data local`
+  - Exact payload above, byte line `109 bytes outbound · Allowed fields: cve_ids, control_codes · Raw rows: 0 · PII fields: 0`, and buttons `Send to intel peer` and `Keep data local`
 - After clicking Send to intel peer:
   - Peer status line: `Peer answered: 0 KEV match(es), 5 control summary item(s).`
   - Workbench status: `Peer enrichment complete. Raw rows never left the browser.`
@@ -175,16 +174,14 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
 
 **Spoken line**: "I record one decision for the MOVEit finding. The synthetic scan shows no fixed version, so I choose Remediate and save."
 
-**Screen actions**: Click **Review** on the first vulnerability row (`F-01`). Confirm the detail shows `api-02`, `moveit-transfer@2023.0.1`, `CVE-2023-34362`. Set Decision to **REMEDIATE**, Reviewer to `Demo reviewer`, type rationale `Synthetic MOVEit Transfer finding has no fixed version.`, and click **Save decision**.
+**Screen actions**: Click **Review** on the first vulnerability row (`F-01`). Confirm the Review finding sheet shows `api-02`, `moveit-transfer@2023.0.1`, `CVE-2023-34362`. Select the **REMEDIATE** radio option, set Reviewer to `Demo reviewer`, type rationale `Synthetic MOVEit Transfer finding has no fixed version.`, and click **Save decision**.
 
 **Exact expected on-screen evidence**:
 - Detail fields in order:
-  - Finding ID: `vuln:critical_or_high:api-02:moveit-transfer:CVE-2023-34362`
-  - Type: `critical or high`
-  - Severity: `critical`
-  - Detail: `Deduplicated scanner finding requires remediation.`
+  - Key: `vuln:critical_or_high:api-02:moveit-transfer:CVE-2023-34362`; title `Critical or high finding`; sentence `Deduplicated scanner finding requires remediation.`
+  - Severity: `Critical`
   - Local subject: `api-02 (10.20.4.22) · moveit-transfer@2023.0.1`
-  - Scope: `CVE-2023-34362 · CRITICAL`
+  - Scope: `moveit-transfer@2023.0.1 · CVE-2023-34362`
   - Evidence: `fixed none; seen 1x; scan SC-005`
   - Controls: `ISO27001-A.8.8, ISO27001-A.8.2, SOC2-CC6.1`
   - Host: `api-02 (10.20.4.22)`
@@ -199,7 +196,7 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
 
 **Spoken line**: "Finally, I finalize the audit pack. The browser asks me to confirm because it is irreversible. The receipt has a SHA-256 hash over the inputs, SQL, decisions, and peer snapshot, and I can download it as Markdown, CSV, or JSON. Raw rows stayed in this tab. Only the sanitized IDs crossed to the peer."
 
-**Screen actions**: Scroll to "Decision ledger and audit receipt". Set Reviewer name for sign-off to `Demo reviewer`. Click **Finalize audit pack**. In the browser confirmation dialog, click **OK**. Pause so the receipt hash line is readable. Point to the three download buttons. Optionally click **Download JSON** and show the downloaded filename or briefly show the file in a text editor (do not show a terminal or keys). Stop timer at or before 1:55.
+**Screen actions**: Click the **Decision ledger & SHA-256 export** tab (or the top-nav **Audit receipt** link). Set Reviewer name for sign-off to `Demo reviewer`. Click **Finalize audit pack**. In the browser confirmation dialog, click **OK**. Pause so the receipt hash line is readable. Point to the three download buttons. Optionally click **Download JSON** and show the downloaded filename or briefly show the file in a text editor (do not show a terminal or keys). Stop timer at or before 1:55.
 
 **Exact expected on-screen evidence**:
 - Browser confirmation text: `Finalize the audit receipt for 11 findings? You can still inspect and download it afterwards.`
@@ -235,7 +232,7 @@ Target: 30 seconds. Same browser flow, skip the finding detail and one decision 
 ### 0:13-0:20 - Sanitized lookup and consent
 
 **Spoken line**: "The sanitized lookup carries only control codes, 109 bytes. The consent card shows the exact payload before anything leaves the tab."
-**Screen actions**: Scroll to peer section. Click **Build sanitized lookup**. Point to inspector line and JSON. Click **Send lookup to intel peer**; point to consent card; click **Send to intel peer**.
+**Screen actions**: Open the **Outbound payload inspector** tab. Click **Build sanitized lookup**. Point to inspector line and JSON. Click **Send lookup to intel peer**; point to consent card; click **Send to intel peer**.
 **Evidence**: `109 bytes outbound. Allowed fields: cve_ids, control_codes. Raw rows: 0. PII fields: 0.`; consent dialog with `Peer origin: http://127.0.0.1:8098` and the JSON; after sending, status `Peer answered: 0 KEV match(es), 5 control summary item(s).`
 
 ### 0:20-0:27 - Vulnerability preset and KEV match
@@ -247,7 +244,7 @@ Target: 30 seconds. Same browser flow, skip the finding detail and one decision 
 ### 0:27-0:30 - Receipt hash
 
 **Spoken line**: "Finalize writes the receipt, and the SHA-256 hash covers the inputs, SQL, decisions, and peer snapshot. Raw rows never left the browser."
-**Screen actions**: Scroll to receipt panel. Click **Finalize audit pack**, then **OK** in the browser confirm. Point at hash line and download buttons.
+**Screen actions**: Open the **Decision ledger & SHA-256 export** tab. Click **Finalize audit pack**, then **OK** in the browser confirm. Point at hash line and download buttons.
 **Evidence**: Confirm text `Finalize the audit receipt for 11 findings? You can still inspect and download it afterwards.`; `Receipt SHA-256: <64 lowercase hex characters>`; buttons `Download Markdown`, `Download CSV`, `Download JSON`.
 
 ## Recording notes

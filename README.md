@@ -125,7 +125,7 @@ must pass on both origins independently of the extension, and
 - [x] Local gates: `node scripts/check-all.mjs` passes (9 tests); official
       `check_site.mjs --local-site --scripted-only` PASS on both origins;
       `check_partner.mjs` OK for the desk → peer path (local HTTP only)
-- [x] Deploy both origins to HTTPS (Cloudflare Workers static assets) via GitHub Actions; live conformance PASS on both origins + partner OK
+- [x] Deploy both origins to HTTPS (Cloudflare Workers static assets) via GitHub Actions; live conformance PASS on both origins + partner OK (redesigned UI live in run `51770519780`)
 - [ ] Real-key official conformance run (default router is OpenRouter; run with `CONFORMANCE_OPENROUTER_API_KEY`)
 - [ ] Submission assets (video recorded by entrant, Devpost form) + submit
 
