@@ -147,6 +147,16 @@ export class App {
     App.bind();
     App.render();
     window.__dataloomApp = App;
+    App.setStatus("Loading synthetic data into DuckDB-WASM…");
+    const loaded = await App.page.loadBundle(App.page.state.activePreset);
+    if (loaded.ok) {
+      App.render();
+      App.setStatus(
+        `Loaded ${loaded.datasets.length} synthetic table${loaded.datasets.length === 1 ? "" : "s"} locally. Select Run audit to begin.`
+      );
+    } else {
+      App.setStatus(`Load refused: ${loaded.reason}`);
+    }
   }
 
   static setStatus(text) {

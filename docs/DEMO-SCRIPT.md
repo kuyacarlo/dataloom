@@ -13,7 +13,7 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
    node scripts/serve_site.mjs intel-peer --port 8098 --open-as localhost
    ```
    Confirm `check-all.mjs` prints `PASS: 4 checks passed`. Leave both servers running. Do not show the terminal in the video.
-2. Open `http://127.0.0.1:8099/` in a clean browser profile. The desk page should show the "DataLoom" header, the title "Evidence triage workbench", the preset control, and the status line "Ready. Select a preset and run an audit to begin."
+2. Open `http://127.0.0.1:8099/` in a clean browser profile. The desk page should show the "DataLoom" header, the title "Evidence triage workbench", the preset control, and after the automatic load finishes, the status line "Loaded 2 synthetic tables locally. Select Run audit to begin."
 3. Use a clean browser window with no saved keys. Do not open the assistant settings panel in the video. Never show `.env`, an API key, or a terminal.
 4. Test the full click path once before recording. The expected values below were verified live in local Chrome 159 on 2026-12-25 (UAR 8 findings, 109-byte payload, 5 controls; vulnerability 11 findings, 177-byte payload, 3 KEV matches, 3 missing, 3 controls), and the screenshots were recaptured from that fixed state. Reconfirm them once in your browser before recording. If the peer call fails, fix the local peer server and retake; do not fake the result.
 5. Check the console/network isn't visible. Hide bookmarks bar, downloads shelf, notifications, and other tabs. Close extensions that pop up.
@@ -25,13 +25,13 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
 
 **Spoken line**: "This is DataLoom, a zero-upload workbench for access reviews and vulnerability evidence triage. It runs in the browser, and this demo uses only synthetic data. No API key is configured."
 
-**Screen actions**: Start at the top of the desk page. Point to the title, the "User access review" preset control, and the "Run audit" button in the top-right header.
+**Screen actions**: Start at the top of the desk page. Point to the title, the "User access review" preset control, and the "Run audit" button beside "Load synthetic data".
 
 **Exact expected on-screen evidence**:
 - Page title: "Evidence triage workbench"
 - Preset control: "User access review" selected (`role="group"` with `aria-pressed="true"`), next to "Vulnerability and SBOM"
 - Left rail "Loaded datasets" listing `hris_roster.csv` (12 rows, 9 cols) and `iam_entitlements.csv` (15 rows, 8 cols), the fine note "Bundled synthetic demo data only. The demo parses CSV snapshots into DuckDB-WASM locally in your browser; nothing is sent to a server.", and an "Active review rules" list.
-- Status line: "Ready. Select a preset and run an audit to begin."
+- Status line after autoload: "Loaded 2 synthetic tables locally. Select Run audit to begin."
 - The assistant section (lower on the page, do not scroll to it in the main cut) would show it is waiting for a provider key; the page works without one.
 
 ### 0:11-0:27 - Zero-key UAR audit

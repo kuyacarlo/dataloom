@@ -94,13 +94,6 @@ a:hover { text-decoration-thickness: 0.125rem; }
 }
 .site-nav a:hover { text-decoration: underline; }
 
-.header-actions {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
 main {
   max-width: 90rem;
   margin: 0 auto;
