@@ -6,7 +6,9 @@ Internal target from `CONSTRAINTS.md`: submit before January 1, 2027 and recheck
 
 ## Live project
 
-- Desk: https://dataloom.kuyacarlo.dev/
+- Landing page: https://dataloom.kuyacarlo.dev/
+- Workbench: https://dataloom.kuyacarlo.dev/workbench.html
+- Assistant: https://dataloom.kuyacarlo.dev/assistant.html
 - Intel peer: https://dataloom-peer.kuyacarlo.dev/
 - Public repository: https://github.com/kuyacarlo/dataloom
 
@@ -128,7 +130,7 @@ node scripts/serve_site.mjs desk --port 8099
 node scripts/serve_site.mjs intel-peer --port 8098 --open-as localhost
 ```
 
-Open `http://127.0.0.1:8099/` for the desk. Open `http://localhost:8098/` (or `http://127.0.0.1:8098/`) for the intel peer. The desk calls `http://127.0.0.1:8098` from `allowed_peers`. `--open-as` changes only the printed URL and keeps the server bound to loopback; it is used to give the two local sites different host names for browser cookie isolation.
+Open `http://127.0.0.1:8099/` for the landing page, `http://127.0.0.1:8099/workbench.html` for the workbench, and `http://127.0.0.1:8099/assistant.html` for the assistant page. Open `http://localhost:8098/` (or `http://127.0.0.1:8098/`) for the intel peer. The desk calls `http://127.0.0.1:8098` from `allowed_peers`. `--open-as` changes only the printed URL and keeps the server bound to loopback; it is used to give the two local sites different host names for browser cookie isolation.
 
 Checks:
 
@@ -149,7 +151,9 @@ Latest local results observed on 2026-12-25 (Chrome 159 at `/home/kaoru/.cache/m
 
 Useful local URLs and files:
 
-- Desk: `http://127.0.0.1:8099/`
+- Landing: `http://127.0.0.1:8099/`
+- Workbench: `http://127.0.0.1:8099/workbench.html`
+- Assistant: `http://127.0.0.1:8099/assistant.html`
 - Intel peer: `http://127.0.0.1:8098/`
 - Screenshots: `docs/screenshots/desk-1440.png`, `docs/screenshots/desk-390.png`, `docs/screenshots/intel-peer-1440.png`, `docs/screenshots/intel-peer-390.png`
 - Demo script: `docs/DEMO-SCRIPT.md`
@@ -172,7 +176,7 @@ Useful local URLs and files:
 - DuckDB-WASM engine wrapper with local CSV registration and gzip wasm loading. `desk/vendor/duckdb/` ships only `duckdb-browser.bundle.mjs`, `duckdb-browser-eh.worker.js`, `duckdb-eh.wasm.gz` (7,639,912 bytes / ~7.3 MiB), and `NOTICE.md`; raw `.wasm` files were removed.
 - Bundled synthetic HRIS, IAM, and Trivy-style CSV data.
 - UAR and vulnerability/SBOM SQL presets, deterministic finding normalization, control-code mapping, and summary counts.
-- Desk page UI: preset buttons (`role="group"` + `aria-pressed`), load demo, run audit, summary stats, findings table (short `F-##` labels with full finding ID in the hover title and detail), finding detail with formatted dates and no duplicate Employee row, decision form, executed SQL, sanitized lookup builder, Outbound Payload Inspector, peer response panel, consent dialog, finalize button, receipt hash, Markdown/CSV/JSON download buttons, egress/schema section with legal/certification fine note, and assistant panel.
+- Desk pages: landing page at `/`, workbench at `/workbench.html` with preset buttons (`role="group"` + `aria-pressed`), load demo, run audit, summary stats, findings table (short `F-##` labels with full finding ID in the hover title and detail), finding detail with formatted dates and no duplicate Employee row, decision form, executed SQL, sanitized lookup builder, Outbound Payload Inspector, peer response panel, consent dialog, finalize button, receipt hash, Markdown/CSV/JSON download buttons; separate assistant page at `/assistant.html` with chat and egress firewall stacked vertically.
 - Desk site actions (six) and intel peer bridge actions (three).
 - Sanitization/egress validation and schema-only assistant summaries; `Workbench.publicState()` exposes decision codes/decided flags and receipt metadata without reviewer names.
 - Receipt builder with canonical JSON SHA-256 hash and three exporters.

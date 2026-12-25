@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DataLoom — Evidence triage workbench</title>
-    <meta name="description" content="DataLoom is a zero-upload, browser-local DuckDB-WASM workbench for user access reviews and vulnerability evidence triage with a SHA-256 audit receipt.">
+    <title>DataLoom — browser-local evidence triage</title>
+    <meta name="description" content="DataLoom reconciles HRIS, IAM and scanner CSVs in the browser, enriches findings against a separate public KEV and control peer, and exports a SHA-256 audit receipt.">
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./landing.css">
     <link rel="stylesheet" href="./assistant.css">
-    <script type="module" src="./script.js"></script>
+    <script type="module" src="./landing.js"></script>
     <script type="module" src="./site.js"></script>
   </head>
   <body>
@@ -16,239 +17,139 @@
       <div class="header-inner">
         <a class="brand" href="./index.html">DataLoom</a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="#workspace">Workbench</a>
-          <a href="#workbench-tabs" id="nav-peer">Intel peer</a>
-          <a href="#workbench-tabs" id="nav-receipt">Audit receipt</a>
-          <a href="#assistant">Assistant</a>
+          <a href="./workbench.html">Workbench</a>
+          <button type="button" class="nav-button" data-open-assistant>Assistant</button>
+          <a href="https://dataloom-peer.kuyacarlo.dev/">Intel peer</a>
+          <a href="./gallery.html">Gallery</a>
         </nav>
+        <a class="button-link header-cta" href="./workbench.html">Open workbench</a>
       </div>
     </header>
 
-    <main>
-      <section class="page-head" aria-labelledby="page-title">
-        <h1 id="page-title">Evidence triage workbench</h1>
-        <p class="lede">Reconcile HRIS, IAM, and scanner CSVs locally in DuckDB-WASM and export a SHA-256 audit receipt.</p>
-        <div class="head-controls">
-          <div class="segmented" role="group" aria-label="Audit preset">
-            <button type="button" id="tab-uar" aria-pressed="true" data-preset="uar">User access review</button>
-            <button type="button" id="tab-vuln" aria-pressed="false" data-preset="vuln">Vulnerability and SBOM</button>
+    <main class="landing">
+      <section class="landing-hero" aria-labelledby="page-title">
+        <div class="landing-hero-copy">
+          <h1 id="page-title">Access reviews and vulnerability triage that stay in the browser.</h1>
+          <p class="landing-lede">DataLoom joins bundled HRIS, IAM and scanner CSVs in DuckDB-WASM, cross-checks public CVE and control references through a separate static peer, records reviewer decisions, and exports a SHA-256 audit receipt. Raw rows stay in the tab.</p>
+          <div class="actions-row">
+            <a class="button-link" href="./workbench.html">Open the workbench</a>
+            <a class="button-link secondary" href="https://dataloom-peer.kuyacarlo.dev/">Browse the intel peer</a>
           </div>
-          <div class="head-storage">
-            <button id="btn-run-audit" type="button">Run audit</button>
-            <button id="btn-load-demo" type="button" class="secondary">Load synthetic data</button>
-            <p id="storage-meta" class="fine-note storage-meta">0 local tables loaded · 0 B outbound</p>
-          </div>
+          <p class="fine-note">Zero-key mode. The workbench, peer lookup and receipt export do not need an API key.</p>
         </div>
-        <p id="workbench-status" role="status" class="workbench-status">Ready. Select a preset and run an audit to begin.</p>
+        <figure class="landing-shot">
+          <img src="./gallery/01-uar-audit.png" width="1440" height="900" alt="DataLoom workbench after a user access review audit on synthetic data, showing summary metrics and the findings table.">
+          <figcaption>Workbench after the bundled user access review audit. Synthetic demo data only.</figcaption>
+        </figure>
       </section>
 
-      <section id="workspace" class="workspace" aria-label="Triage workbench">
-        <aside class="rail" aria-label="Preset context">
-          <section class="rail-panel" aria-labelledby="datasets-heading">
-            <h2 id="datasets-heading">Loaded datasets</h2>
-            <ul id="dataset-list" class="plain-list"></ul>
-            <p class="fine-note">Bundled synthetic demo data only. The demo parses CSV snapshots into DuckDB-WASM locally in your browser; nothing is sent to a server.</p>
-          </section>
-          <section class="rail-panel" aria-labelledby="rules-heading">
-            <h2 id="rules-heading">Active review rules</h2>
-            <p id="preset-description" class="fine-note"></p>
-            <ul id="preset-rules" class="plain-list"></ul>
-          </section>
-        </aside>
+      <section class="landing-facts" aria-label="DataLoom at a glance">
+        <div><span>Engine</span><strong>DuckDB-WASM in the browser</strong></div>
+        <div><span>Peer payload</span><strong>CVE IDs and control codes only</strong></div>
+        <div><span>Output</span><strong>SHA-256 audit receipt</strong></div>
+      </section>
 
-        <div class="main-column">
-          <section class="summary-panel" aria-labelledby="summary-heading">
-            <h2 id="summary-heading" class="sr-only">Audit summary</h2>
-            <dl class="stat-strip">
-              <div><dt>Findings</dt><dd id="stat-total">0</dd></div>
-              <div><dt>High or critical</dt><dd id="stat-high">0</dd></div>
-              <div><dt>Controls touched</dt><dd id="stat-controls">0</dd></div>
-              <div><dt>Query time</dt><dd id="stat-time">0 ms</dd></div>
-            </dl>
-            <p id="audit-meta" class="fine-note summary-meta">No audit has been run. Choose a preset and select Run audit.</p>
-          </section>
-
-          <section class="panel findings-panel" aria-labelledby="findings-heading">
-            <h2 id="findings-heading" class="sr-only">Findings</h2>
-            <div id="findings-content" hidden>
-              <div class="findings-toolbar">
-                <div class="filter-group" role="group" aria-label="Filter findings">
-                  <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span class="filter-count"></span></button>
-                  <button type="button" class="filter-btn" data-filter="critical" aria-pressed="false">Critical <span class="filter-count"></span></button>
-                  <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">High <span class="filter-count"></span></button>
-                  <button type="button" class="filter-btn" data-filter="medium" aria-pressed="false">Medium <span class="filter-count"></span></button>
-                  <button type="button" class="filter-btn" data-filter="unreviewed" aria-pressed="false">Unreviewed <span class="filter-count"></span></button>
-                </div>
-                <div class="finding-search">
-                  <label class="sr-only" for="findings-search">Search findings</label>
-                  <input id="findings-search" type="search" placeholder="Search findings..." autocomplete="off">
-                </div>
-              </div>
-              <div class="table-wrap" id="findings-table-wrap">
-                <table id="findings-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Finding</th>
-                      <th scope="col">Local subject</th>
-                      <th scope="col">Scope</th>
-                      <th scope="col">Severity</th>
-                      <th scope="col">Decision</th>
-                      <th scope="col">Review action</th>
-                    </tr>
-                  </thead>
-                  <tbody id="findings-body"></tbody>
-                </table>
-              </div>
-            </div>
-            <p id="findings-empty" class="empty-state">Run an audit to list findings and record reviewer decisions.</p>
-          </section>
-
-          <section class="panel workbench-panel" id="workbench-tabs" aria-labelledby="outputs-heading">
-            <h2 id="outputs-heading" class="sr-only">Audit outputs</h2>
-            <div class="tabbar" role="tablist" aria-label="Audit outputs">
-              <button type="button" role="tab" id="tab-sql" data-view-tab="sql" aria-selected="true" aria-controls="panel-sql" tabindex="0">Executed SQL</button>
-              <button type="button" role="tab" id="tab-peer" data-view-tab="peer" aria-selected="false" aria-controls="panel-peer" tabindex="-1">Outbound payload inspector</button>
-              <button type="button" role="tab" id="tab-receipt" data-view-tab="receipt" aria-selected="false" aria-controls="panel-receipt" tabindex="-1">Decision ledger &amp; SHA-256 export</button>
-            </div>
-
-            <div id="panel-sql" class="tabpanel" role="tabpanel" aria-labelledby="tab-sql">
-              <p id="sql-meta" class="fine-note">The preset query appears here after an audit.</p>
-              <pre id="sql-output" class="code-block"></pre>
-            </div>
-
-            <div id="panel-peer" class="tabpanel two-col" role="tabpanel" aria-labelledby="tab-peer" hidden>
-              <div class="col">
-                <h3>Outbound payload</h3>
-                <div class="actions-row">
-                  <button id="btn-extract" type="button" class="secondary">Build sanitized lookup</button>
-                  <button id="btn-enrich" type="button">Send lookup to intel peer</button>
-                </div>
-                <p id="peer-status" role="status">Build a sanitized lookup after an audit.</p>
-                <p id="payload-bytes">0 bytes outbound. Build a sanitized lookup after an audit.</p>
-                <pre id="payload-output" class="code-block"></pre>
-              </div>
-              <div class="col col-response">
-                <h3>Peer response</h3>
-                <p id="peer-empty" class="empty-state">No peer response yet. Build a sanitized lookup and send it to the intel peer.</p>
-                <div id="peer-results" hidden>
-                  <dl id="peer-summary"></dl>
-                  <h3>CISA KEV matches</h3>
-                  <ul id="peer-kev-list" class="plain-list"></ul>
-                  <h3>Control summaries</h3>
-                  <ul id="peer-control-list" class="plain-list"></ul>
-                </div>
-              </div>
-            </div>
-
-            <div id="panel-receipt" class="tabpanel two-col" role="tabpanel" aria-labelledby="tab-receipt" hidden>
-              <div class="col">
-                <h3>Decision ledger</h3>
-                <p id="ledger-summary" class="fine-note">Run an audit to build the decision ledger.</p>
-                <ul id="ledger-list" class="ledger-list"></ul>
-                <div id="finalize-row">
-                  <label for="finalize-reviewer">Reviewer name for sign-off</label>
-                  <div class="finalize-controls">
-                    <input id="finalize-reviewer" type="text" maxlength="80" value="Local reviewer">
-                    <button id="btn-finalize" type="button">Finalize audit pack</button>
-                  </div>
-                </div>
-                <p class="fine-note">Finalizing locks the ledger and generates a SHA-256 audit receipt. This action cannot be undone.</p>
-              </div>
-              <div class="col col-response">
-                <h3>Audit receipt</h3>
-                <p id="receipt-status" role="status">Finalize to generate a SHA-256 audit receipt.</p>
-                <div id="receipt-actions" hidden>
-                  <p id="receipt-hash" class="mono receipt-hash"></p>
-                  <dl id="receipt-contents"></dl>
-                  <div class="actions-row">
-                    <button type="button" id="btn-download-md" class="secondary">Download Markdown</button>
-                    <button type="button" id="btn-download-csv" class="secondary">Download CSV</button>
-                    <button type="button" id="btn-download-json" class="secondary">Download JSON</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+      <section class="landing-section landing-split" aria-labelledby="local-heading">
+        <div class="landing-section-copy">
+          <h2 id="local-heading">Bring the evidence. Keep the rows.</h2>
+          <p>Load the bundled HRIS roster, IAM entitlements or scanner CSV. Fixed SQL presets run locally and return finding IDs, severity, controls and evidence you can inspect.</p>
+          <ul class="landing-list">
+            <li><strong>User access review.</strong> Flags orphaned terminated accounts, unapproved privileged access, dormant accounts over 90 days and IT self-review conflicts.</li>
+            <li><strong>Vulnerability and SBOM.</strong> Deduplicates scanner rows and flags critical or high findings, duplicate findings and missing fixes.</li>
+          </ul>
+        </div>
+        <div class="landing-artifact" aria-label="Sample user access review findings">
+          <h3>User access review findings</h3>
+          <table class="artifact-table">
+            <thead><tr><th scope="col">Finding</th><th scope="col">Subject</th><th scope="col">Scope</th><th scope="col">Severity</th></tr></thead>
+            <tbody>
+              <tr><td>F-01</td><td>Lena Cruz</td><td>AWS / Developer</td><td>High</td></tr>
+              <tr><td>F-02</td><td>Iris Tan</td><td>AWS / BillingAdmin</td><td>High</td></tr>
+              <tr><td>F-03</td><td>Iris Tan</td><td>GitHub / org-owner</td><td>High</td></tr>
+              <tr><td>F-04</td><td>Kai Navarro</td><td>GitHub / org-owner</td><td>High</td></tr>
+            </tbody>
+          </table>
+          <p class="fine-note">First four of eight synthetic findings. Five controls touched in the bundled demo.</p>
         </div>
       </section>
 
-      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <div class="assistant-head">
-          <h2 id="assistant-heading">Ask DataLoom</h2>
-          <p>Run the local UAR or vulnerability audit, read finding IDs, record reviewer decisions and finalize the audit receipt. The assistant receives schemas, counts, public finding IDs, preset SQL and receipt metadata, never raw rows.</p>
-          <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-          <p id="assistant-status" role="status">Connecting the assistant. If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <section class="landing-section landing-split" aria-labelledby="split-heading">
+        <div class="landing-section-copy">
+          <h2 id="split-heading">Public references cross only after you see the payload.</h2>
+          <p>The desk and the intel peer are separate static origins. Before any peer call, the consent dialog shows the exact JSON and byte count. Only CVE IDs and control codes can leave the tab.</p>
+          <p>The intel peer serves a pinned CISA KEV snapshot and paraphrased compliance-control summaries over an Open Agentic Web action bridge. It is read-only and contains no private records.</p>
         </div>
-        <div class="assistant-layout">
-          <div class="assistant-runtime">
-            <div id="agent-app">
-              <div data-ns-slot="header"></div>
-              <div class="assistant-panels">
-                <div data-ns-slot="chat"></div>
-                <div data-ns-slot="agents"></div>
-              </div>
-              <div data-ns-slot="settings"></div>
-            </div>
-          </div>
-          <aside class="egress-panel" aria-labelledby="egress-heading">
-            <h2 id="egress-heading">Egress firewall</h2>
-            <p id="egress-summary">Zero-key mode: 0 bytes outbound. The assistant receives schemas, counts, public finding IDs, executed preset SQL and receipt metadata, never raw rows.</p>
-            <h3>Schema visibility</h3>
-            <ul id="schema-list" class="schema-list"></ul>
-            <p class="fine-note">The bundled control summaries are paraphrased references, not legal advice, a certification, or a replacement for an audit. Verify mappings against the official standards and the logged reviewer decisions.</p>
-          </aside>
+        <div class="landing-artifact" aria-label="Outbound payload example">
+          <h3>Outbound payload</h3>
+          <p class="mono artifact-meta">109 bytes outbound · Raw rows: 0 · PII fields: 0</p>
+          <pre>{
+  "cve_ids": [],
+  "control_codes": [
+    "ISO27001-A.5.18",
+    "ISO27001-A.8.2",
+    "PCI-DSS-7.2.4",
+    "SOC2-CC6.1",
+    "SOC2-CC6.3"
+  ]
+}</pre>
+        </div>
+      </section>
+
+      <section class="landing-section landing-split" aria-labelledby="receipt-heading">
+        <div class="landing-section-copy">
+          <h2 id="receipt-heading">Review, sign off and export the receipt.</h2>
+          <p>Each finding opens in a review sheet with its local evidence and mapped controls. Record RETAIN, REVOKE, REMEDIATE or ACCEPT_RISK with a rationale, then finalize the audit pack.</p>
+          <p>The receipt hashes the input files, executed SQL, decisions and peer snapshot. Download it as Markdown, CSV or JSON. The optional assistant reads schemas, counts and finding IDs, never raw rows.</p>
+          <p><a href="./assistant.html">Open the assistant page</a></p>
+        </div>
+        <div class="landing-artifact" aria-label="Receipt contents example">
+          <h3>Receipt contents</h3>
+          <dl class="artifact-dl">
+            <div><dt>Schema</dt><dd>dataloom-audit-receipt/v1</dd></div>
+            <div><dt>Input hashes</dt><dd>hris_roster.csv, iam_entitlements.csv</dd></div>
+            <div><dt>Executed SQL</dt><dd>recorded verbatim</dd></div>
+            <div><dt>Peer snapshot</dt><dd>CISA KEV 2026.12.23</dd></div>
+            <div><dt>Decisions</dt><dd>8 findings, 1 recorded, 7 NOT_REVIEWED</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="landing-cta" aria-labelledby="cta-heading">
+        <div>
+          <h2 id="cta-heading">Run the audit on synthetic data.</h2>
+          <p>Open the workbench, choose the user access review or vulnerability preset, and run the full flow without an API key.</p>
+        </div>
+        <div class="actions-row">
+          <a class="button-link" href="./workbench.html">Open the workbench</a>
+          <a class="button-link secondary" href="https://github.com/kuyacarlo/dataloom">View source on GitHub</a>
         </div>
       </section>
     </main>
 
-    <dialog id="finding-detail" aria-labelledby="detail-heading">
-      <div class="sheet-head">
-        <h2 id="detail-heading">Review finding</h2>
-        <button type="button" id="btn-close-detail" class="secondary">Close</button>
+    <dialog id="assistant-dialog" class="assistant-dialog" aria-labelledby="assistant-dialog-heading">
+      <div class="dialog-head">
+        <div>
+          <h2 id="assistant-dialog-heading">Assistant</h2>
+          <p class="fine-note">Ask about loaded schemas, findings, decisions or the audit receipt.</p>
+        </div>
+        <button type="button" class="secondary" id="assistant-dialog-close">Close</button>
       </div>
-      <p id="finding-detail-empty" class="empty-state">Select Review on a finding row to inspect it and record a decision.</p>
-      <div id="finding-detail-content" hidden>
-        <p id="detail-key" class="mono detail-key"></p>
-        <h3 id="detail-title" class="detail-title"></h3>
-        <p id="detail-detail" class="detail-detail"></p>
-        <dl id="finding-detail-list"></dl>
-        <form id="decision-form">
-          <fieldset class="decision-fieldset">
-            <legend>Reviewer decision</legend>
-            <div class="decision-grid">
-              <label class="decision-option"><input type="radio" name="decision" value="RETAIN" checked><span>RETAIN</span></label>
-              <label class="decision-option"><input type="radio" name="decision" value="REVOKE"><span>REVOKE</span></label>
-              <label class="decision-option"><input type="radio" name="decision" value="REMEDIATE"><span>REMEDIATE</span></label>
-              <label class="decision-option"><input type="radio" name="decision" value="ACCEPT_RISK"><span>ACCEPT_RISK</span></label>
-            </div>
-          </fieldset>
-          <label for="reviewer-input">Reviewer</label>
-          <input id="reviewer-input" name="reviewer" type="text" maxlength="120" autocomplete="name" value="Local reviewer">
-          <label for="rationale-input">Rationale</label>
-          <textarea id="rationale-input" name="rationale" rows="3" maxlength="500" required></textarea>
-          <button type="submit" id="btn-save-decision">Save decision</button>
-          <p id="detail-status" role="status" class="fine-note"></p>
-          <p class="fine-note">Undecided findings are marked NOT_REVIEWED in the receipt.</p>
-        </form>
+      <p id="assistant-status" role="status" class="workbench-status">Connecting the assistant. If this message stays, the assistant could not load.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
       </div>
-    </dialog>
-
-    <dialog id="consent-dialog" aria-labelledby="consent-heading">
-      <h2 id="consent-heading">Send sanitized lookup to the intel peer?</h2>
-      <p>The peer will receive exactly the payload below. It contains public CVE IDs and control codes only. No employee names, emails, hostnames, IPs or raw rows are sent.</p>
-      <p id="consent-origin" class="mono"></p>
-      <pre id="consent-payload" class="code-block"></pre>
-      <p id="consent-meta" class="fine-note mono"></p>
-      <div class="dialog-actions">
-        <button type="button" id="consent-decline" class="secondary">Keep data local</button>
-        <button type="button" id="consent-allow">Send to intel peer</button>
-      </div>
+      <p class="fine-note">Messages and page data read by the assistant go to your chosen LLM provider. Raw rows stay in the browser. <a href="./assistant.html">Open the full assistant page</a>.</p>
     </dialog>
 
     <footer>
       <div class="footer-inner">
         <p>DataLoom is an MIT-licensed static Open Agentic Web workbench. The intel peer is a separate read-only static origin. No telemetry. No server.</p>
-        <p><a href="./gallery.html">Gallery</a></p>
+        <p><a href="./workbench.html">Workbench</a> · <a href="./assistant.html">Assistant</a> · <a href="./gallery.html">Gallery</a> · <a href="https://github.com/kuyacarlo/dataloom">GitHub</a></p>
       </div>
     </footer>
   </body>

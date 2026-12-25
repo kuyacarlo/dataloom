@@ -169,8 +169,7 @@ node scripts/serve_site.mjs intel-peer --port 8098
 node scripts/serve_site.mjs desk --port 8099
 ```
 
-Open `http://127.0.0.1:8099/` for the desk and `http://127.0.0.1:8098/` for the
-peer. Full local checks and one-origin conformance:
+Open `http://127.0.0.1:8099/` for the landing page, `http://127.0.0.1:8099/workbench.html` for the workbench, `http://127.0.0.1:8099/assistant.html` for the assistant, and `http://127.0.0.1:8098/` for the peer. Full local checks and one-origin conformance:
 
 ```sh
 node scripts/check-all.mjs

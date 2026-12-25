@@ -13,7 +13,7 @@ Reference: `docs/SUBMISSION.md` has the feature description and honest verificat
    node scripts/serve_site.mjs intel-peer --port 8098 --open-as localhost
    ```
    Confirm `check-all.mjs` prints `PASS: 4 checks passed`. Leave both servers running. Do not show the terminal in the video.
-2. Open `http://127.0.0.1:8099/` in a clean browser profile. The desk page should show the "DataLoom" header, the title "Evidence triage workbench", the preset control, and after the automatic load finishes, the status line "Loaded 2 synthetic tables locally. Select Run audit to begin."
+2. Open `http://127.0.0.1:8099/workbench.html` in a clean browser profile (the root `/` is the landing page). The workbench page should show the "DataLoom" header, the title "Evidence triage workbench", the preset control, and after the automatic load finishes, the status line "Loaded 2 synthetic tables locally. Select Run audit to begin."
 3. Use a clean browser window with no saved keys. Do not open the assistant settings panel in the video. Never show `.env`, an API key, or a terminal.
 4. Test the full click path once before recording. The expected values below were verified live in local Chrome 159 on 2026-12-25 (UAR 8 findings, 109-byte payload, 5 controls; vulnerability 11 findings, 177-byte payload, 3 KEV matches, 3 missing, 3 controls), and the screenshots were recaptured from that fixed state. Reconfirm them once in your browser before recording. If the peer call fails, fix the local peer server and retake; do not fake the result.
 5. Check the console/network isn't visible. Hide bookmarks bar, downloads shelf, notifications, and other tabs. Close extensions that pop up.

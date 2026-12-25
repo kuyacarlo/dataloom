@@ -1,0 +1,249 @@
+.header-cta {
+  margin-left: auto;
+}
+
+.nav-button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  min-height: 2.5rem;
+  padding: 0.2rem 0;
+}
+.nav-button:hover { text-decoration: underline; }
+
+.landing {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem;
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2rem 3rem;
+  align-items: center;
+  padding: 1rem 0 2rem;
+}
+.landing-hero h1 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.1;
+  max-width: 18ch;
+  margin-bottom: 0.75rem;
+}
+.landing-lede {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 58ch;
+  margin-bottom: 1rem;
+}
+.landing-hero .actions-row { margin: 1rem 0 0.75rem; }
+.landing-shot {
+  margin: 0;
+  border: thin solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.landing-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.landing-shot figcaption {
+  border-top: thin solid var(--rule);
+  padding: 0.6rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.landing-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: thin solid var(--rule);
+  border-bottom: thin solid var(--rule);
+  margin-bottom: 1rem;
+}
+.landing-facts > div {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 1rem;
+  border-left: thin solid var(--rule);
+}
+.landing-facts > div:first-child { border-left: 0; padding-left: 0; }
+.landing-facts span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.landing-facts strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.landing-section {
+  padding: 2rem 0;
+  border-bottom: thin solid var(--rule);
+}
+.landing-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem 3rem;
+  align-items: start;
+}
+.landing-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+  max-width: 24ch;
+}
+.landing-section p { max-width: 60ch; }
+.landing-section-copy p { margin-bottom: 0.75rem; }
+
+.landing-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 62ch;
+}
+.landing-list li {
+  padding: 0.65rem 0;
+  border-top: thin solid var(--rule);
+  font-size: 0.9375rem;
+}
+.landing-list li:last-child { border-bottom: thin solid var(--rule); }
+
+.landing-artifact {
+  border: thin solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1rem;
+  min-width: 0;
+}
+.landing-artifact h3 {
+  font-size: 1rem;
+  margin: 0 0 0.6rem;
+}
+.landing-artifact pre {
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--surface-soft, #f5f4f0);
+  border: thin solid var(--rule);
+  border-radius: var(--radius);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.artifact-meta {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin: 0 0 0.5rem;
+}
+.artifact-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.875rem;
+}
+.artifact-table th,
+.artifact-table td {
+  text-align: left;
+  padding: 0.5rem 0.4rem;
+  border-bottom: thin solid var(--rule);
+  overflow-wrap: break-word;
+}
+.artifact-table th:first-child,
+.artifact-table td:first-child { width: 18%; }
+.artifact-table th:nth-child(2),
+.artifact-table td:nth-child(2) { width: 28%; }
+.artifact-table th:nth-child(3),
+.artifact-table td:nth-child(3) { width: 36%; }
+.artifact-table th:nth-child(4),
+.artifact-table td:nth-child(4) { width: 18%; }
+.artifact-table thead th {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.artifact-table tbody tr:last-child td { border-bottom: 0; }
+
+.artifact-dl {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+.artifact-dl > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 32%) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: thin solid var(--rule);
+  font-size: 0.875rem;
+}
+.artifact-dl > div:last-child { border-bottom: 0; }
+.artifact-dl dt { color: var(--muted); }
+.artifact-dl dd { margin: 0; overflow-wrap: anywhere; }
+
+.landing-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 2rem 0 0.5rem;
+}
+.landing-cta h2 { font-size: 1.5rem; margin-bottom: 0.35rem; }
+.landing-cta p { color: var(--muted); margin: 0; }
+
+.assistant-dialog {
+  width: min(68rem, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 1.25rem;
+}
+.assistant-dialog .dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.assistant-dialog .dialog-head h2 { margin: 0 0 0.2rem; }
+.assistant-dialog .dialog-head p { margin: 0; }
+.assistant-dialog #agent-app { margin-top: 0.75rem; }
+
+@media (max-width: 60rem) {
+  .landing-hero,
+  .landing-split { grid-template-columns: minmax(0, 1fr); }
+  .landing-shot { order: -1; }
+  .landing-facts { grid-template-columns: minmax(0, 1fr); }
+  .landing-facts > div {
+    border-left: 0;
+    border-top: thin solid var(--rule);
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .landing-facts > div:first-child { border-top: 0; }
+}
+@media (max-width: 45rem) {
+  .landing { padding: 1rem 1rem 2rem; }
+  .header-cta { display: none; }
+  .landing-hero h1 { font-size: 2rem; }
+  .artifact-table { table-layout: auto; font-size: 0.8125rem; }
+  .artifact-table th,
+  .artifact-table td { padding: 0.4rem 0.25rem; overflow-wrap: normal; }
+  .artifact-table th:first-child,
+  .artifact-table td:first-child,
+  .artifact-table th:nth-child(2),
+  .artifact-table td:nth-child(2),
+  .artifact-table th:nth-child(3),
+  .artifact-table td:nth-child(3),
+  .artifact-table th:nth-child(4),
+  .artifact-table td:nth-child(4) { width: auto; }
+  .artifact-dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+}

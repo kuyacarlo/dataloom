@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Assistant — DataLoom</title>
+    <meta name="description" content="Ask the DataLoom assistant about loaded table schemas, findings, reviewer decisions and the SHA-256 audit receipt.">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./assistant.css">
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html">DataLoom</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="./workbench.html">Workbench</a>
+          <a href="./assistant.html" aria-current="page">Assistant</a>
+          <a href="./gallery.html">Gallery</a>
+          <a href="https://dataloom-peer.kuyacarlo.dev/">Intel peer</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="assistant-page">
+      <section class="page-head" aria-labelledby="assistant-heading">
+        <h1 id="assistant-heading">Assistant</h1>
+        <p class="lede">Ask about loaded table schemas, finding IDs, reviewer decisions and the audit receipt. The assistant receives schemas, counts, public finding IDs, preset SQL and receipt metadata, never raw rows.</p>
+        <p class="fine-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. The workbench and peer lookup work without an API key.</p>
+        <p id="assistant-status" role="status" class="workbench-status">Connecting the assistant. If this message stays, the assistant could not load. You can still use the workbench directly.</p>
+      </section>
+
+      <div class="assistant-single">
+        <section class="assistant-runtime" aria-label="Assistant chat">
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+
+        <section class="egress-panel" aria-labelledby="egress-heading">
+          <h2 id="egress-heading">Egress firewall</h2>
+          <p id="egress-summary">Zero-key mode: 0 bytes outbound. The assistant receives schemas, counts, public finding IDs, executed preset SQL and receipt metadata, never raw rows.</p>
+          <h3>Schema visibility</h3>
+          <ul id="schema-list" class="schema-list">
+            <li class="schema-item"><strong class="schema-table">hris_roster — 12 rows · 9 columns</strong><span class="mono schema-columns">employee_id, full_name, email, department, manager_email, employment_status, hire_date, termination_date, last_login_date</span></li>
+            <li class="schema-item"><strong class="schema-table">iam_entitlements — 15 rows · 8 columns</strong><span class="mono schema-columns">entitlement_id, employee_id, system, role, privilege_level, account_status, approver_email, last_reviewed_date</span></li>
+            <li class="schema-item"><strong class="schema-table">trivy_scan — 10 rows · 10 columns</strong><span class="mono schema-columns">scan_id, host, internal_ip, package_name, installed_version, cve_id, severity, fixed_version, scanner, scanned_at</span></li>
+          </ul>
+          <p class="fine-note">The bundled control summaries are paraphrased references, not legal advice, a certification, or a replacement for an audit. Verify mappings against the official standards and the logged reviewer decisions.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p>DataLoom is an MIT-licensed static Open Agentic Web workbench. The intel peer is a separate read-only static origin. No telemetry. No server.</p>
+        <p><a href="./index.html">Home</a> · <a href="./workbench.html">Workbench</a> · <a href="./gallery.html">Gallery</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

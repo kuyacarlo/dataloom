@@ -57,6 +57,12 @@
    their dark text. Keep the runtime's own backgrounds. */
 #agent-app .ns-devtoggle:not(.on):hover,
 #agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-aicon { display: none; }
+#agent-app .ns-anode .ns-aname {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
 #agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
 /* The runtime's message rule hides the partner consent card's own background, and its
    Decline label then has too little contrast. */

@@ -207,6 +207,30 @@ button.secondary {
 }
 button.secondary:hover { background: var(--selected); }
 
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.75rem;
+  border: thin solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.button-link:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.button-link.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  font-weight: 600;
+}
+.button-link.secondary:hover { background: var(--selected); }
+
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
   outline: 0.1875rem solid var(--accent);
   outline-offset: 0.125rem;
@@ -549,6 +573,12 @@ th {
   margin-top: 0.75rem;
 }
 .assistant-runtime { min-width: 0; }
+.assistant-single {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+.assistant-page { max-width: 78rem; }
 .egress-panel {
   border: thin solid var(--rule);
   border-radius: var(--radius);

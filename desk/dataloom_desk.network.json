@@ -17,7 +17,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8098/dataloom_intel_peer": "DataLoom Intel Peer"
+    "http://127.0.0.1:8098/dataloom_intel_peer": "Intel Peer"
   },
   "commondefs": {
     "replacement_strings": {
