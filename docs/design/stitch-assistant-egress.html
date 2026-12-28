@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DataLoom — Ask DataLoom</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#236a57",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#380c06",
+            "on-primary-container": "#8dd2bb",
+            "surface-container-highest": "#e5e2e1",
+            "primary": "#004334",
+            "on-secondary-container": "#fffbff",
+            "surface-container-low": "#f6f3f2",
+            "on-secondary-fixed": "#410002",
+            "secondary-container": "#d9352f",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#ffb4ab",
+            "surface-container-high": "#ebe7e7",
+            "on-background": "#1c1b1b",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#93000b",
+            "on-primary": "#ffffff",
+            "surface": "#fcf9f8",
+            "on-primary-fixed": "#002018",
+            "outline": "#6f7975",
+            "primary-container": "#0f5c4a",
+            "tertiary-fixed-dim": "#ffb4a6",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#3f4945",
+            "surface-bright": "#fcf9f8",
+            "secondary-fixed": "#ffdad6",
+            "surface-variant": "#e5e2e1",
+            "on-surface": "#1c1b1b",
+            "inverse-on-surface": "#f3f0ef",
+            "secondary": "#b6191a",
+            "on-error": "#ffffff",
+            "tertiary": "#602a20",
+            "tertiary-fixed": "#ffdad4",
+            "inverse-surface": "#313030",
+            "background": "#fcf9f8",
+            "primary-fixed-dim": "#8fd4bd",
+            "on-tertiary-fixed-variant": "#6f362c",
+            "tertiary-container": "#7c4035",
+            "outline-variant": "#bfc9c3",
+            "surface-dim": "#dcd9d9",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#8fd4bd",
+            "on-tertiary-container": "#ffb1a2",
+            "surface-container": "#f0edec",
+            "on-primary-fixed-variant": "#005140",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#abf1d9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-mono-sm": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-mono": ["JetBrains Mono"],
+            "label-ui": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-mono-sm": ["0.75rem", { "lineHeight": "1.125rem", "fontWeight": "400" }],
+            "headline-lg": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "label-mono": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "label-ui": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-md": ["0.875rem", { "lineHeight": "1.375rem", "fontWeight": "400" }],
+            "body-sm": ["0.75rem", { "lineHeight": "1.125rem", "fontWeight": "400" }],
+            "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-20 w-full">
+<div class="flex justify-between items-center w-full px-6 py-3 mx-auto max-w-[90rem]">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-semibold text-on-surface dark:text-inverse-on-surface tracking-tight" href="#">DataLoom</a>
+<nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 pb-1" href="#">Workbench</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 pb-1" href="#">Intel peer</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 pb-1" href="#">Audit receipt</a>
+<a aria-current="page" class="text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 font-label-ui text-label-ui transition-colors duration-150" href="#">Assistant</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-primary-container text-on-primary font-label-ui text-label-ui px-4 py-2 rounded-lg hover:bg-primary transition-colors duration-150" type="button">Run audit</button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[90rem] mx-auto px-6 py-5 flex flex-col gap-5">
+<section aria-labelledby="page-title" class="flex flex-col gap-1.5 max-w-4xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface" id="page-title">Ask DataLoom</h1>
+<p class="font-body-md text-body-md text-on-surface">Run local audits, inspect finding IDs, record reviewer decisions and finalize the audit receipt. The assistant receives schemas, counts, public finding IDs, preset SQL and receipt metadata, never raw rows.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your messages and the page data the assistant reads go to the LLM provider you choose. You confirm anything that cannot be undone before it happens.</p>
+</section>
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch flex-1">
+<div class="lg:col-span-7 bg-surface-container-lowest border border-surface-dim flex flex-col">
+<div class="px-5 py-3.5 border-b border-surface-dim flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">DataLoom Assistant</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="api-status-text">API key required</span>
+</div>
+<div class="px-5 py-3 border-b border-surface-dim bg-surface-container-low">
+<div class="flex flex-wrap gap-2">
+<button class="suggested-prompt bg-surface-container-lowest border border-surface-dim text-on-surface font-label-ui text-label-ui px-3 py-1.5 rounded-lg hover:bg-surface-container transition-colors duration-150" type="button">Run deterministic audit</button>
+<button class="suggested-prompt bg-surface-container-lowest border border-surface-dim text-on-surface font-label-ui text-label-ui px-3 py-1.5 rounded-lg hover:bg-surface-container transition-colors duration-150" type="button">Explain finding F-01</button>
+<button class="suggested-prompt bg-surface-container-lowest border border-surface-dim text-on-surface font-label-ui text-label-ui px-3 py-1.5 rounded-lg hover:bg-surface-container transition-colors duration-150" type="button">Summarize decision ledger</button>
+<button class="suggested-prompt bg-surface-container-lowest border border-surface-dim text-on-surface font-label-ui text-label-ui px-3 py-1.5 rounded-lg hover:bg-surface-container transition-colors duration-150" type="button">Draft reviewer rationale</button>
+<button class="suggested-prompt bg-surface-container-lowest border border-surface-dim text-on-surface font-label-ui text-label-ui px-3 py-1.5 rounded-lg hover:bg-surface-container transition-colors duration-150" type="button">List egress-safe fields</button>
+<button class="suggested-prompt bg-surface-container-lowest border border-surface-dim text-on-surface font-label-ui text-label-ui px-3 py-1.5 rounded-lg hover:bg-surface-container transition-colors duration-150" type="button">Finalize audit pack</button>
+</div>
+</div>
+<div class="px-5 py-4 flex-1 flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-2">
+<div class="bg-surface-container-low border border-surface-dim px-4 py-3">
+<p class="font-body-md text-body-md text-on-surface">I can help with the loaded audit. I can read schemas, counts, finding IDs and receipt metadata, but never raw rows. Add an API provider key to start.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Assistant needs your AI provider key. Add it in AI model settings.</p>
+</div>
+</div>
+<form class="flex items-center gap-2.5 pt-2" id="chat-form">
+<label class="sr-only" for="chat-input">Type a request</label>
+<input class="flex-1 bg-surface-container-lowest border border-surface-dim rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="chat-input" placeholder="Type a request..." type="text"/>
+<button class="bg-primary-container text-on-primary font-label-ui text-label-ui px-4 py-2 rounded-lg hover:bg-primary transition-colors duration-150" type="submit">Send</button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-ui text-label-ui px-2 py-2 transition-colors duration-150" id="new-chat-btn" type="button">New chat</button>
+</form>
+</div>
+<div class="px-5 py-4 border-t border-surface-dim bg-surface-container-lowest flex flex-col gap-3">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">AI model settings</h3>
+<div aria-label="AI provider" class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="radiogroup">
+<label class="flex items-center gap-2 border border-surface-dim rounded-lg px-3 py-2 cursor-pointer hover:bg-surface-container-low transition-colors duration-150">
+<input checked="" class="w-4 h-4 text-on-surface border-on-surface focus:ring-primary-container" name="provider" type="radio" value="Otari"/>
+<span class="font-body-md text-body-md text-on-surface">Otari</span>
+</label>
+<label class="flex items-center gap-2 border border-surface-dim rounded-lg px-3 py-2 cursor-pointer hover:bg-surface-container-low transition-colors duration-150">
+<input class="w-4 h-4 text-on-surface border-on-surface focus:ring-primary-container" name="provider" type="radio" value="OpenRouter"/>
+<span class="font-body-md text-body-md text-on-surface">OpenRouter</span>
+</label>
+<label class="flex items-center gap-2 border border-surface-dim rounded-lg px-3 py-2 cursor-pointer hover:bg-surface-container-low transition-colors duration-150">
+<input class="w-4 h-4 text-on-surface border-on-surface focus:ring-primary-container" name="provider" type="radio" value="OpenAI-compatible"/>
+<span class="font-body-md text-body-md text-on-surface">OpenAI-compatible</span>
+</label>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface" for="api-key-input">API key</label>
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+<input autocomplete="off" class="flex-1 min-w-0 bg-surface-container-lowest border border-surface-dim rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="api-key-input" placeholder="Paste provider key (stored only in this tab)" type="password"/>
+<button class="bg-primary-container text-on-primary font-label-ui text-label-ui px-4 py-2 rounded-lg hover:bg-primary transition-colors duration-150 whitespace-nowrap" id="save-settings-btn" type="button">Save settings</button>
+<button class="bg-transparent text-on-surface border border-surface-dim font-label-ui text-label-ui px-3 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-150" id="clear-settings-btn" type="button">Clear</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The key is sent only to your chosen provider. Page data leaves this tab only after you send a message.</p>
+</div>
+</div>
+</div>
+<aside class="lg:col-span-5 bg-surface-container-lowest border border-surface-dim flex flex-col justify-between">
+<div>
+<div class="px-5 py-3.5 border-b border-surface-dim">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Egress firewall</h2>
+</div>
+<div class="px-5 py-4 border-b border-surface-dim flex flex-col gap-1.5">
+<p class="font-headline-sm text-headline-sm text-primary">Zero-key mode: 0 bytes outbound.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">The assistant receives schemas, counts, public finding IDs, executed preset SQL and receipt metadata, never raw rows.</p>
+</div>
+<div class="px-5 py-4 border-b border-surface-dim flex flex-col gap-3">
+<h3 class="font-label-ui text-label-ui text-on-surface">Schema visibility</h3>
+<div class="flex flex-col gap-1.5">
+<div class="font-body-md text-body-md text-on-surface font-medium">hris_roster — 12 rows · 9 columns</div>
+<div class="bg-surface-container-low border border-surface-dim p-3 font-label-mono-sm text-label-mono-sm text-on-surface overflow-x-auto">employee_id, full_name, email, department, manager_email, employment_status, hire_date, termination_date, last_login_date</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="font-body-md text-body-md text-on-surface font-medium">iam_entitlements — 15 rows · 8 columns</div>
+<div class="bg-surface-container-low border border-surface-dim p-3 font-label-mono-sm text-label-mono-sm text-on-surface overflow-x-auto">entitlement_id, employee_id, system, role, privilege_level, account_status, approver_email, last_reviewed_date</div>
+</div>
+</div>
+<div class="px-5 py-3 border-b border-surface-dim flex flex-col gap-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface">
+<span>Outbound bytes:</span>
+<span class="font-label-mono-sm text-label-mono-sm">0</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface">
+<span>Messages to provider:</span>
+<span class="font-label-mono-sm text-label-mono-sm">0</span>
+</div>
+</div>
+</div>
+<div class="px-5 py-3.5 bg-surface-container-low">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Bundled control summaries are paraphrased references, not legal advice, a certification, or a replacement for an audit. Verify mappings against the official standards and the logged reviewer decisions.</p>
+</div>
+</aside>
+</section>
+</main>
+<script>
+    (function () {
+      const chatInput = document.getElementById('chat-input');
+      const apiKeyInput = document.getElementById('api-key-input');
+      const apiStatusText = document.getElementById('api-status-text');
+      const saveBtn = document.getElementById('save-settings-btn');
+      const clearBtn = document.getElementById('clear-settings-btn');
+      const newChatBtn = document.getElementById('new-chat-btn');
+      const promptButtons = document.querySelectorAll('.suggested-prompt');
+
+      promptButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          chatInput.value = btn.textContent.trim();
+          chatInput.focus();
+        });
+      });
+
+      saveBtn.addEventListener('click', () => {
+        if (apiKeyInput.value.trim().length > 0) {
+          apiStatusText.textContent = 'Key saved in tab';
+        } else {
+          apiStatusText.textContent = 'API key required';
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        apiKeyInput.value = '';
+        apiStatusText.textContent = 'API key required';
+      });
+
+      newChatBtn.addEventListener('click', () => {
+        chatInput.value = '';
+        chatInput.focus();
+      });
+
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+      });
+    })();
+  </script>
+</body></html>

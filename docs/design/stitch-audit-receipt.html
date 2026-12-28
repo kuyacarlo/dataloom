@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DataLoom — Decision ledger and audit receipt</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ba1a1a",
+            "on-secondary-container": "#fffbff",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#380c06",
+            "on-tertiary-fixed-variant": "#6f362c",
+            "primary": "#004334",
+            "outline-variant": "#bfc9c3",
+            "tertiary-container": "#7c4035",
+            "error-container": "#ffdad6",
+            "on-background": "#1c1b1b",
+            "secondary": "#b6191a",
+            "on-primary-fixed": "#002018",
+            "primary-fixed-dim": "#8fd4bd",
+            "surface-container-high": "#ebe7e7",
+            "on-secondary-fixed-variant": "#93000b",
+            "tertiary-fixed-dim": "#ffb4a6",
+            "primary-fixed": "#abf1d9",
+            "background": "#fcf9f8",
+            "on-error-container": "#93000a",
+            "surface": "#fcf9f8",
+            "surface-bright": "#fcf9f8",
+            "on-surface": "#1c1b1b",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#ffb1a2",
+            "secondary-container": "#d9352f",
+            "surface-container": "#f0edec",
+            "on-surface-variant": "#3f4945",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e5e2e1",
+            "tertiary": "#602a20",
+            "inverse-primary": "#8fd4bd",
+            "on-primary-fixed-variant": "#005140",
+            "secondary-fixed-dim": "#ffb4ab",
+            "inverse-surface": "#313030",
+            "surface-tint": "#236a57",
+            "surface-container-low": "#f6f3f2",
+            "tertiary-fixed": "#ffdad4",
+            "on-primary-container": "#8dd2bb",
+            "secondary-fixed": "#ffdad6",
+            "surface-dim": "#dcd9d9",
+            "outline": "#6f7975",
+            "on-primary": "#ffffff",
+            "inverse-on-surface": "#f3f0ef",
+            "primary-container": "#0f5c4a",
+            "surface-container-highest": "#e5e2e1",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#410002"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "label-mono": [
+              "JetBrains Mono"
+            ],
+            "headline-sm": [
+              "Inter"
+            ],
+            "label-mono-sm": [
+              "JetBrains Mono"
+            ],
+            "headline-lg-mobile": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "label-ui": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "headline-lg": [
+              "1.75rem",
+              {
+                "lineHeight": "2.25rem",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "1rem",
+              {
+                "lineHeight": "1.5rem",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "1.25rem",
+              {
+                "lineHeight": "1.75rem",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "0.75rem",
+              {
+                "lineHeight": "1.125rem",
+                "fontWeight": "400"
+              }
+            ],
+            "label-mono": [
+              "0.8125rem",
+              {
+                "lineHeight": "1.25rem",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "1rem",
+              {
+                "lineHeight": "1.5rem",
+                "fontWeight": "600"
+              }
+            ],
+            "label-mono-sm": [
+              "0.75rem",
+              {
+                "lineHeight": "1.125rem",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "1.5rem",
+              {
+                "lineHeight": "2rem",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "0.875rem",
+              {
+                "lineHeight": "1.375rem",
+                "fontWeight": "400"
+              }
+            ],
+            "label-ui": [
+              "0.75rem",
+              {
+                "lineHeight": "1rem",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-30 w-full">
+<div class="flex justify-between items-center w-full max-w-[1440px] px-6 py-3 mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-semibold text-on-surface dark:text-inverse-on-surface tracking-tight" href="#">DataLoom</a>
+<nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors duration-150 px-1.5 py-1 rounded-lg" href="#">Workbench</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors duration-150 px-1.5 py-1 rounded-lg" href="#">Intel peer</a>
+<a aria-current="page" class="text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 font-label-ui text-label-ui transition-colors duration-150 px-1.5 py-1" href="#">Audit receipt</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors duration-150 px-1.5 py-1 rounded-lg" href="#">Assistant</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-primary-container text-on-primary font-label-ui text-label-ui px-4 py-2 rounded-lg hover:bg-primary transition-colors duration-150" type="button">Run audit</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-[1440px] mx-auto px-6 py-5">
+<!-- Page Header -->
+<div class="mb-5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Decision ledger and audit receipt</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Reviewer sign-off, per-finding decisions, and the exported SHA-256 audit receipt.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">User access review · synthetic demo data · 8 findings · 2 local tables loaded</p>
+</div>
+<!-- Two-Column Workbench Layout -->
+<div class="grid grid-cols-12 gap-4 items-start">
+<!-- LEFT COLUMN: Decision ledger -->
+<section class="col-span-12 lg:col-span-7 bg-surface-container-lowest border border-surface-dim p-5">
+<div class="flex items-baseline justify-between mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Decision ledger</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">1 of 8 findings have a recorded decision. Undecided findings will be marked NOT_REVIEWED in the receipt.</p>
+<!-- Compact Ledger Table -->
+<div class="overflow-x-auto border-t border-surface-dim">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-dim text-on-surface-variant font-label-ui text-label-ui">
+<th class="py-2 pr-3 font-medium whitespace-nowrap">ID</th>
+<th class="py-2 px-3 font-medium">Finding</th>
+<th class="py-2 px-3 font-medium whitespace-nowrap">Subject</th>
+<th class="py-2 px-3 font-medium whitespace-nowrap">Severity</th>
+<th class="py-2 pl-3 font-medium whitespace-nowrap text-right">Decision</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-dim font-body-sm text-body-sm">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2 pr-3 font-label-mono-sm text-label-mono-sm text-on-surface whitespace-nowrap">F-01</td>
+<td class="py-2 px-3 text-on-surface">Orphaned terminated account</td>
+<td class="py-2 px-3 text-on-surface-variant whitespace-nowrap">Lena Cruz</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="inline-block border border-surface-dim bg-surface-container-lowest px-2 py-0.5 rounded-lg font-label-mono-sm text-label-mono-sm text-tertiary">High</span>
+</td>
+<td class="py-2 pl-3 text-right whitespace-nowrap text-primary font-medium">Revoke (recorded)</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2 pr-3 font-label-mono-sm text-label-mono-sm text-on-surface whitespace-nowrap">F-02</td>
+<td class="py-2 px-3 text-on-surface">Unapproved privileged access</td>
+<td class="py-2 px-3 text-on-surface-variant whitespace-nowrap">Iris Tan</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="inline-block border border-surface-dim bg-surface-container-lowest px-2 py-0.5 rounded-lg font-label-mono-sm text-label-mono-sm text-tertiary">High</span>
+</td>
+<td class="py-2 pl-3 text-right whitespace-nowrap text-on-surface-variant">Not reviewed</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2 pr-3 font-label-mono-sm text-label-mono-sm text-on-surface whitespace-nowrap">F-03</td>
+<td class="py-2 px-3 text-on-surface">Orphaned terminated account</td>
+<td class="py-2 px-3 text-on-surface-variant whitespace-nowrap">Ivan Tan</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="inline-block border border-surface-dim bg-surface-container-lowest px-2 py-0.5 rounded-lg font-label-mono-sm text-label-mono-sm text-secondary">Critical</span>
+</td>
+<td class="py-2 pl-3 text-right whitespace-nowrap text-on-surface-variant">Not reviewed</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2 pr-3 font-label-mono-sm text-label-mono-sm text-on-surface whitespace-nowrap">F-04</td>
+<td class="py-2 px-3 text-on-surface">Orphaned terminated account</td>
+<td class="py-2 px-3 text-on-surface-variant whitespace-nowrap">Kai Navarro</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="inline-block border border-surface-dim bg-surface-container-lowest px-2 py-0.5 rounded-lg font-label-mono-sm text-label-mono-sm text-secondary">Critical</span>
+</td>
+<td class="py-2 pl-3 text-right whitespace-nowrap text-on-surface-variant">Not reviewed</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2 pr-3 font-label-mono-sm text-label-mono-sm text-on-surface whitespace-nowrap">F-05</td>
+<td class="py-2 px-3 text-on-surface">Dormant account</td>
+<td class="py-2 px-3 text-on-surface-variant whitespace-nowrap">Noah Lim</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="inline-block border border-surface-dim bg-surface-container-lowest px-2 py-0.5 rounded-lg font-label-mono-sm text-label-mono-sm text-on-surface-variant">Medium</span>
+</td>
+<td class="py-2 pl-3 text-right whitespace-nowrap text-on-surface-variant">Not reviewed</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2 pr-3 font-label-mono-sm text-label-mono-sm text-on-surface whitespace-nowrap">F-06</td>
+<td class="py-2 px-3 text-on-surface">Dormant account</td>
+<td class="py-2 px-3 text-on-surface-variant whitespace-nowrap">Theo Castillo</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="inline-block border border-surface-dim bg-surface-container-lowest px-2 py-0.5 rounded-lg font-label-mono-sm text-label-mono-sm text-tertiary">High</span>
+</td>
+<td class="py-2 pl-3 text-right whitespace-nowrap text-on-surface-variant">Not reviewed</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2 pr-3 font-label-mono-sm text-label-mono-sm text-on-surface whitespace-nowrap">F-07</td>
+<td class="py-2 px-3 text-on-surface">IT self-review conflict</td>
+<td class="py-2 px-3 text-on-surface-variant whitespace-nowrap">Iris Tan</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="inline-block border border-surface-dim bg-surface-container-lowest px-2 py-0.5 rounded-lg font-label-mono-sm text-label-mono-sm text-on-surface-variant">Medium</span>
+</td>
+<td class="py-2 pl-3 text-right whitespace-nowrap text-on-surface-variant">Not reviewed</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2 pr-3 font-label-mono-sm text-label-mono-sm text-on-surface whitespace-nowrap">F-08</td>
+<td class="py-2 px-3 text-on-surface">IT self-review conflict</td>
+<td class="py-2 px-3 text-on-surface-variant whitespace-nowrap">Kai Navarro</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="inline-block border border-surface-dim bg-surface-container-lowest px-2 py-0.5 rounded-lg font-label-mono-sm text-label-mono-sm text-on-surface-variant">Medium</span>
+</td>
+<td class="py-2 pl-3 text-right whitespace-nowrap text-on-surface-variant">Not reviewed</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Sign-off Block -->
+<div class="mt-5 pt-4 border-t border-surface-dim">
+<label class="block font-label-ui text-label-ui text-on-surface mb-1.5" for="reviewer-name">Reviewer name for sign-off</label>
+<div class="flex flex-col sm:flex-row sm:items-center gap-3">
+<input class="flex-1 bg-surface-container-lowest border border-surface-dim rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="reviewer-name" type="text" value="Demo reviewer"/>
+<button class="bg-primary-container text-on-primary font-label-ui text-label-ui px-4 py-2 rounded-lg hover:bg-primary transition-colors duration-150 whitespace-nowrap" id="finalize-btn" type="button">Finalize audit pack</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Finalizing locks the ledger and generates a SHA-256 audit receipt. This action cannot be undone.</p>
+</div>
+</section>
+<!-- RIGHT COLUMN: Audit receipt -->
+<section class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-surface-dim p-5">
+<div class="flex items-baseline justify-between mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Audit receipt</h2>
+</div>
+<p class="font-body-sm text-body-sm text-primary font-medium mb-4">Audit pack finalized.</p>
+<!-- Receipt SHA-256 -->
+<div class="mb-5">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-ui text-label-ui text-on-surface">Receipt SHA-256</span>
+<button class="bg-surface-container-lowest text-on-surface border border-surface-dim font-label-ui text-label-ui px-3 py-1 rounded-lg hover:bg-surface-container-low transition-colors duration-150" id="copy-hash-btn" type="button">Copy hash</button>
+</div>
+<div class="bg-surface-container-low border border-surface-dim p-3 font-label-mono text-label-mono text-on-surface break-all select-all" id="receipt-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</div>
+</div>
+<!-- Receipt Contents -->
+<div class="mb-5">
+<h3 class="font-label-ui text-label-ui text-on-surface mb-2">Receipt contents</h3>
+<dl class="border-t border-b border-surface-dim divide-y divide-surface-dim font-body-sm text-body-sm">
+<div class="py-2 flex justify-between gap-4">
+<dt class="text-on-surface-variant whitespace-nowrap">Input file digests</dt>
+<dd class="font-label-mono-sm text-label-mono-sm text-on-surface text-right">hris_roster.csv, iam_entitlements.csv</dd>
+</div>
+<div class="py-2 flex justify-between gap-4">
+<dt class="text-on-surface-variant whitespace-nowrap">Executed SQL</dt>
+<dd class="text-on-surface text-right">recorded verbatim</dd>
+</div>
+<div class="py-2 flex justify-between gap-4">
+<dt class="text-on-surface-variant whitespace-nowrap">Peer snapshot</dt>
+<dd class="font-label-mono-sm text-label-mono-sm text-on-surface text-right">CISA KEV 2026.12.23</dd>
+</div>
+<div class="py-2 flex justify-between gap-4">
+<dt class="text-on-surface-variant whitespace-nowrap">Decisions</dt>
+<dd class="text-on-surface text-right">8 findings (1 decided, 7 NOT_REVIEWED)</dd>
+</div>
+<div class="py-2 flex justify-between gap-4">
+<dt class="text-on-surface-variant whitespace-nowrap">Reviewer</dt>
+<dd class="text-on-surface text-right">Demo reviewer</dd>
+</div>
+<div class="py-2 flex justify-between gap-4">
+<dt class="text-on-surface-variant whitespace-nowrap">Receipt hash</dt>
+<dd class="font-label-mono-sm text-label-mono-sm text-on-surface text-right">SHA-256</dd>
+</div>
+</dl>
+</div>
+<!-- Download Buttons Row -->
+<div class="flex flex-wrap items-center gap-2.5">
+<button class="bg-surface-container-lowest text-on-surface border border-surface-dim font-label-ui text-label-ui px-3 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-150" type="button">Download Markdown</button>
+<button class="bg-surface-container-lowest text-on-surface border border-surface-dim font-label-ui text-label-ui px-3 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-150" type="button">Download CSV</button>
+<button class="bg-surface-container-lowest text-on-surface border border-surface-dim font-label-ui text-label-ui px-3 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-150" type="button">Download JSON</button>
+</div>
+</section>
+</div>
+<!-- Bottom Fine Note -->
+<footer class="mt-4 pt-2">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Bundled control summaries are paraphrased references, not legal advice, a certification, or a replacement for an audit. Verify mappings against the official standards and the logged reviewer decisions.</p>
+</footer>
+</main>
+<script>
+    (function () {
+      const copyBtn = document.getElementById('copy-hash-btn');
+      const hashEl = document.getElementById('receipt-hash');
+      if (copyBtn && hashEl) {
+        copyBtn.addEventListener('click', function () {
+          const text = hashEl.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          const original = copyBtn.textContent;
+          copyBtn.textContent = 'Copied';
+          setTimeout(function () {
+            copyBtn.textContent = original;
+          }, 1500);
+        });
+      }
+    })();
+  </script>
+</body></html>
