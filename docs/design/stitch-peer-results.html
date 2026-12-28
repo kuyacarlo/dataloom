@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DataLoom — Peer enrichment complete</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#ffdad6",
+            "on-error-container": "#93000a",
+            "inverse-primary": "#8fd4bd",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#3f4945",
+            "tertiary-container": "#7c4035",
+            "surface-dim": "#dcd9d9",
+            "surface-bright": "#fcf9f8",
+            "on-secondary-container": "#fffbff",
+            "surface-container-low": "#f6f3f2",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#005140",
+            "on-primary-container": "#8dd2bb",
+            "on-secondary-fixed-variant": "#93000b",
+            "surface-container": "#f0edec",
+            "surface": "#fcf9f8",
+            "surface-container-highest": "#e5e2e1",
+            "surface-container-high": "#ebe7e7",
+            "secondary": "#b6191a",
+            "primary": "#004334",
+            "primary-fixed": "#abf1d9",
+            "on-surface": "#1c1b1b",
+            "inverse-on-surface": "#f3f0ef",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#602a20",
+            "outline-variant": "#bfc9c3",
+            "tertiary-fixed-dim": "#ffb4a6",
+            "tertiary-fixed": "#ffdad4",
+            "surface-variant": "#e5e2e1",
+            "primary-fixed-dim": "#8fd4bd",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb4ab",
+            "outline": "#6f7975",
+            "background": "#fcf9f8",
+            "on-tertiary-fixed-variant": "#6f362c",
+            "secondary-container": "#d9352f",
+            "primary-container": "#0f5c4a",
+            "on-tertiary-container": "#ffb1a2",
+            "on-primary-fixed": "#002018",
+            "on-background": "#1c1b1b",
+            "on-tertiary-fixed": "#380c06",
+            "on-secondary-fixed": "#410002",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#313030",
+            "surface-tint": "#236a57"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Inter"
+            ],
+            "label-mono-sm": [
+              "JetBrains Mono"
+            ],
+            "headline-md": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "label-ui": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "label-mono": [
+              "JetBrains Mono"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "1.5rem",
+              {
+                "lineHeight": "2rem",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-mono-sm": [
+              "0.75rem",
+              {
+                "lineHeight": "1.125rem",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "1.25rem",
+              {
+                "lineHeight": "1.75rem",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "1rem",
+              {
+                "lineHeight": "1.5rem",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "0.75rem",
+              {
+                "lineHeight": "1.125rem",
+                "fontWeight": "400"
+              }
+            ],
+            "label-ui": [
+              "0.75rem",
+              {
+                "lineHeight": "1rem",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "0.875rem",
+              {
+                "lineHeight": "1.375rem",
+                "fontWeight": "400"
+              }
+            ],
+            "label-mono": [
+              "0.8125rem",
+              {
+                "lineHeight": "1.25rem",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "1rem",
+              {
+                "lineHeight": "1.5rem",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "1.75rem",
+              {
+                "lineHeight": "2.25rem",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-10 w-full">
+<div class="flex justify-between items-center w-full px-6 py-3 mx-auto max-w-[90rem]">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-semibold text-on-surface dark:text-inverse-on-surface tracking-tight" href="#">DataLoom</a>
+<nav aria-label="Primary" class="flex items-center gap-6">
+<a class="text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 font-label-ui text-label-ui transition-colors duration-150" href="#">Workbench</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-2 py-1 rounded transition-colors duration-150" href="#">Intel peer</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-2 py-1 rounded transition-colors duration-150" href="#">Audit receipt</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-2 py-1 rounded transition-colors duration-150" href="#">Assistant</a>
+</nav>
+</div>
+<div class="flex items-center">
+<button class="bg-primary-container text-on-primary font-label-ui text-label-ui px-4 py-2 rounded-lg hover:bg-primary transition-colors duration-150" type="button">Run audit</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[90rem] mx-auto px-6 py-5 flex flex-col gap-4">
+<!-- Workbench Context Header -->
+<section class="flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Evidence triage workbench</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Reconcile HRIS, IAM, and scanner CSVs locally in DuckDB-WASM and export a SHA-256 audit receipt.</p>
+</div>
+<!-- Preset Switcher & Status -->
+<div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+<div class="inline-flex items-center border border-outline-variant rounded-lg bg-surface-container-lowest overflow-hidden">
+<button class="px-3.5 py-1.5 font-label-ui text-label-ui bg-surface-container-low text-on-surface font-semibold border-r border-outline-variant" type="button">User access review</button>
+<button class="px-3.5 py-1.5 font-label-ui text-label-ui text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150" type="button">Vulnerability and SBOM</button>
+</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">2 local tables loaded · 0 B outbound</div>
+</div>
+<!-- Compact Single-Row Summary Strip -->
+<div class="flex flex-wrap items-center gap-6 px-4 py-2.5 bg-surface-container-lowest border border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-label-ui text-on-surface-variant">Findings</span>
+<span class="font-label-mono text-label-mono text-on-surface font-medium">8</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-label-ui text-on-surface-variant">High or critical</span>
+<span class="font-label-mono text-label-mono text-secondary font-medium">4</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-label-ui text-on-surface-variant">Controls</span>
+<span class="font-label-mono text-label-mono text-on-surface font-medium">5</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-label-ui text-on-surface-variant">Query time</span>
+<span class="font-label-mono text-label-mono text-on-surface font-medium">59.2 ms</span>
+</div>
+</div>
+</section>
+<!-- Main Workspace Panel -->
+<section class="bg-surface-container-lowest border border-outline-variant flex flex-col flex-1">
+<!-- Panel Tabs -->
+<div class="flex items-center gap-6 px-6 border-b border-outline-variant">
+<button class="py-3 font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface transition-colors duration-150" type="button">Executed SQL</button>
+<button class="py-3 font-label-ui text-label-ui text-primary font-semibold border-b-2 border-primary" type="button">Outbound payload inspector</button>
+<button class="py-3 font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface transition-colors duration-150" type="button">Decision ledger &amp; SHA-256 export</button>
+</div>
+<!-- Two-Column Peer Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-outline-variant flex-1">
+<!-- LEFT Column: Outbound payload -->
+<div class="lg:col-span-5 p-6 flex flex-col gap-4">
+<div class="flex flex-col gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Outbound payload</h2>
+<p class="font-body-md text-body-md text-on-surface">109 bytes outbound.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Allowed fields: cve_ids, control_codes · Raw rows: 0 · PII fields: 0</p>
+<p class="font-label-mono text-label-mono text-on-surface-variant pt-0.5">http://127.0.0.1:8098</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-4 overflow-x-auto">
+<pre class="font-label-mono text-label-mono text-on-surface leading-relaxed"><code>{
+  "cve_ids": [],
+  "control_codes": [
+    "ISO27001-A.5.18",
+    "ISO27001-A.8.2",
+    "PCI-DSS-7.2.4",
+    "SOC2-CC6.1",
+    "SOC2-CC6.3"
+  ]
+}</code></pre>
+</div>
+</div>
+<!-- RIGHT Column: Peer response -->
+<div class="lg:col-span-7 p-6 flex flex-col gap-5">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Peer response</h2>
+<p class="font-body-md text-body-md text-on-surface">Peer answered: 0 KEV match(es), 5 control summary item(s).</p>
+</div>
+<!-- Key/Value Summary Table -->
+<div class="border-t border-outline-variant divide-y divide-outline-variant">
+<div class="py-2 grid grid-cols-12 gap-4 items-center">
+<span class="col-span-4 font-label-ui text-label-ui text-on-surface-variant">Network</span>
+<span class="col-span-8 font-label-mono text-label-mono text-on-surface">dataloom_intel_peer</span>
+</div>
+<div class="py-2 grid grid-cols-12 gap-4 items-center">
+<span class="col-span-4 font-label-ui text-label-ui text-on-surface-variant">Outbound bytes</span>
+<span class="col-span-8 font-label-mono text-label-mono text-on-surface">109</span>
+</div>
+<div class="py-2 grid grid-cols-12 gap-4 items-center">
+<span class="col-span-4 font-label-ui text-label-ui text-on-surface-variant">Outbound payload SHA-256</span>
+<span class="col-span-8 font-label-mono-sm text-label-mono-sm text-on-surface break-all">7f8c9a2b4d1e6f03a5c8b2d9e1f4a7c0b3d6e9f2a5c8b1d4e7f0a3c6b9d2e5f8</span>
+</div>
+<div class="py-2 grid grid-cols-12 gap-4 items-center">
+<span class="col-span-4 font-label-ui text-label-ui text-on-surface-variant">CISA KEV snapshot</span>
+<span class="col-span-8 font-label-mono text-label-mono text-on-surface">2026.12.23</span>
+</div>
+<div class="py-2 grid grid-cols-12 gap-4 items-center">
+<span class="col-span-4 font-label-ui text-label-ui text-on-surface-variant">Snapshot SHA-256</span>
+<span class="col-span-8 font-label-mono-sm text-label-mono-sm text-on-surface break-all">a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b</span>
+</div>
+<div class="py-2 grid grid-cols-12 gap-4 items-center">
+<span class="col-span-4 font-label-ui text-label-ui text-on-surface-variant">Controls returned</span>
+<span class="col-span-8 font-label-mono text-label-mono text-on-surface">5</span>
+</div>
+</div>
+<!-- CISA KEV matches -->
+<div class="flex flex-col gap-1.5 pt-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">CISA KEV matches</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">No CVE IDs in the payload matched the KEV snapshot.</p>
+</div>
+<!-- Control summaries -->
+<div class="flex flex-col gap-2 pt-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Control summaries</h3>
+<div class="border-t border-outline-variant divide-y divide-outline-variant">
+<div class="py-2 flex items-center gap-3">
+<span class="font-label-mono text-label-mono text-on-surface font-medium min-w-[9.5rem]">ISO27001-A.5.18</span>
+<span class="font-body-md text-body-md text-on-surface-variant">—</span>
+<span class="font-body-md text-body-md text-on-surface">Access rights</span>
+</div>
+<div class="py-2 flex items-center gap-3">
+<span class="font-label-mono text-label-mono text-on-surface font-medium min-w-[9.5rem]">ISO27001-A.8.2</span>
+<span class="font-body-md text-body-md text-on-surface-variant">—</span>
+<span class="font-body-md text-body-md text-on-surface">Privileged access rights</span>
+</div>
+<div class="py-2 flex items-center gap-3">
+<span class="font-label-mono text-label-mono text-on-surface font-medium min-w-[9.5rem]">PCI-DSS-7.2.4</span>
+<span class="font-body-md text-body-md text-on-surface-variant">—</span>
+<span class="font-body-md text-body-md text-on-surface">User access review</span>
+</div>
+<div class="py-2 flex items-center gap-3">
+<span class="font-label-mono text-label-mono text-on-surface font-medium min-w-[9.5rem]">SOC2-CC6.1</span>
+<span class="font-body-md text-body-md text-on-surface-variant">—</span>
+<span class="font-body-md text-body-md text-on-surface">Logical access security</span>
+</div>
+<div class="py-2 flex items-center gap-3">
+<span class="font-label-mono text-label-mono text-on-surface font-medium min-w-[9.5rem]">SOC2-CC6.3</span>
+<span class="font-body-md text-body-md text-on-surface-variant">—</span>
+<span class="font-body-md text-body-md text-on-surface">Access removal</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

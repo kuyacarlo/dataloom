@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>DataLoom — Evidence triage workbench</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#fffbff",
+            "surface-container-highest": "#e5e2e1",
+            "surface-tint": "#236a57",
+            "tertiary-container": "#7c4035",
+            "background": "#fcf9f8",
+            "surface-container-high": "#ebe7e7",
+            "on-primary-fixed": "#002018",
+            "on-secondary-fixed": "#410002",
+            "surface-variant": "#e5e2e1",
+            "on-background": "#1c1b1b",
+            "secondary": "#b6191a",
+            "primary-container": "#0f5c4a",
+            "inverse-on-surface": "#f3f0ef",
+            "primary": "#004334",
+            "outline": "#6f7975",
+            "tertiary-fixed-dim": "#ffb4a6",
+            "surface-bright": "#fcf9f8",
+            "secondary-fixed-dim": "#ffb4ab",
+            "secondary-fixed": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#dcd9d9",
+            "inverse-surface": "#313030",
+            "on-tertiary-fixed": "#380c06",
+            "on-tertiary-fixed-variant": "#6f362c",
+            "on-primary": "#ffffff",
+            "on-error": "#ffffff",
+            "tertiary-fixed": "#ffdad4",
+            "on-primary-container": "#8dd2bb",
+            "on-tertiary-container": "#ffb1a2",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#8fd4bd",
+            "on-primary-fixed-variant": "#005140",
+            "secondary-container": "#d9352f",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#abf1d9",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "outline-variant": "#bfc9c3",
+            "on-secondary-fixed-variant": "#93000b",
+            "on-surface-variant": "#3f4945",
+            "tertiary": "#602a20",
+            "inverse-primary": "#8fd4bd",
+            "surface-container": "#f0edec",
+            "surface-container-low": "#f6f3f2",
+            "on-surface": "#1c1b1b",
+            "surface": "#fcf9f8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-ui": ["Inter"],
+            "label-mono": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-mono-sm": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-ui": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-mono": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "headline-lg": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "600" }],
+            "body-sm": ["0.75rem", { "lineHeight": "1.125rem", "fontWeight": "400" }],
+            "label-mono-sm": ["0.75rem", { "lineHeight": "1.125rem", "fontWeight": "400" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["0.875rem", { "lineHeight": "1.375rem", "fontWeight": "400" }],
+            "body-lg": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<header class="sticky top-0 z-30 w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full px-6 py-3 mx-auto max-w-[90rem]">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-semibold text-on-surface dark:text-inverse-on-surface tracking-tight" href="#">DataLoom</a>
+<nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+<a class="text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 font-label-ui text-label-ui transition-colors duration-150" href="#">Workbench</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 pb-1" href="#">Intel peer</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 pb-1" href="#">Audit receipt</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-ui text-label-ui hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 pb-1" href="#">Assistant</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-primary-container text-on-primary font-label-ui text-label-ui px-4 py-2 rounded-lg hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 transition-colors duration-150" id="run-audit-btn" type="button">Run audit</button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[90rem] mx-auto px-6 py-6">
+<section class="mb-6">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Evidence triage workbench</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Reconcile HRIS, IAM, and scanner CSVs locally in DuckDB-WASM and export a SHA-256 audit receipt.</p>
+<div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+<div aria-label="Audit preset" class="inline-flex border border-outline-variant rounded-lg bg-surface-container-lowest overflow-hidden" role="group">
+<button class="preset-btn px-3 py-1.5 font-label-ui text-label-ui bg-surface-container-low text-on-surface font-semibold border-r border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary-container" data-preset="access" type="button">User access review</button>
+<button class="preset-btn px-3 py-1.5 font-label-ui text-label-ui bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary-container" data-preset="vuln" type="button">Vulnerability and SBOM</button>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant rounded-lg px-3 py-1.5 font-label-ui text-label-ui hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary-container transition-colors duration-150" id="load-synthetic-btn" type="button">Load synthetic data</button>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant" id="dataset-status">2 local tables loaded · 0 B outbound</span>
+</div>
+</div>
+</section>
+<div class="border-t border-outline-variant pt-6 flex flex-col lg:flex-row gap-6 items-start">
+<aside class="w-full lg:w-[22ch] flex-shrink-0 space-y-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">Loaded datasets</h2>
+<ul class="space-y-2 border-t border-outline-variant pt-2">
+<li class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface">hris_roster.csv</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">(12 rows, 9 cols)</span>
+</li>
+<li class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface">iam_entitlements.csv</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">(15 rows, 8 cols)</span>
+</li>
+</ul>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">Active review rules</h2>
+<ul class="space-y-1.5 border-t border-outline-variant pt-2 font-body-sm text-body-sm text-on-surface-variant">
+<li class="py-0.5">Orphaned terminated accounts</li>
+<li class="py-0.5">Unapproved privileged access</li>
+<li class="py-0.5">Dormant over 90 days</li>
+<li class="py-0.5">IT self-review conflicts</li>
+</ul>
+</div>
+</aside>
+<div class="flex-1 min-w-0 w-full border-t lg:border-t-0 lg:border-l border-outline-variant pt-6 lg:pt-0 lg:pl-6 space-y-4">
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2 py-2 border-b border-outline-variant font-label-ui text-label-ui">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface-variant">Findings</span>
+<span class="font-label-mono text-label-mono text-on-surface font-medium" id="metric-findings">8</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface-variant">High or critical</span>
+<span class="font-label-mono text-label-mono text-secondary font-medium" id="metric-high-crit">4</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface-variant">Controls</span>
+<span class="font-label-mono text-label-mono text-on-surface font-medium">5</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface-variant">Query time</span>
+<span class="font-label-mono text-label-mono text-on-surface font-medium" id="metric-query-time">59.2 ms</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div aria-label="Severity filter" class="flex flex-wrap items-center gap-1 font-label-ui text-label-ui" role="group">
+<button class="filter-btn px-2 py-1 rounded text-primary font-semibold bg-surface-container-lowest border border-outline-variant" data-filter="all" type="button">All (8)</button>
+<span class="text-on-surface-variant px-0.5">·</span>
+<button class="filter-btn px-2 py-1 rounded text-on-surface-variant hover:text-on-surface" data-filter="Critical" type="button">Critical (2)</button>
+<span class="text-on-surface-variant px-0.5">·</span>
+<button class="filter-btn px-2 py-1 rounded text-on-surface-variant hover:text-on-surface" data-filter="High" type="button">High (2)</button>
+<span class="text-on-surface-variant px-0.5">·</span>
+<button class="filter-btn px-2 py-1 rounded text-on-surface-variant hover:text-on-surface" data-filter="Medium" type="button">Medium (4)</button>
+</div>
+<div class="w-full sm:w-64">
+<label class="sr-only" for="search-findings">Search findings</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-1.5 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="search-findings" placeholder="Search findings..." type="search">
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant overflow-x-auto">
+<table class="w-full text-left border-collapse" id="findings-table">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low font-label-ui text-label-ui text-on-surface-variant">
+<th class="py-2.5 px-3 font-medium">Finding</th>
+<th class="py-2.5 px-3 font-medium">Subject</th>
+<th class="py-2.5 px-3 font-medium">Scope</th>
+<th class="py-2.5 px-3 font-medium">Severity</th>
+<th class="py-2.5 px-3 font-medium text-right">Decision</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm">
+<tr class="finding-row min-h-[2.75rem] h-11 hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-severity="High">
+<td class="py-2 px-3 text-on-surface font-medium">Orphaned terminated account</td>
+<td class="py-2 px-3 text-on-surface">Lena Cruz</td>
+<td class="py-2 px-3 font-label-mono-sm text-label-mono-sm text-on-surface-variant">AWS / Developer</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1.5 font-label-mono-sm text-label-mono-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary inline-block"></span>High
+                  </span>
+</td>
+<td class="py-2 px-3 text-right">
+<span class="decision-badge inline-block border border-outline-variant rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm bg-surface-container-lowest text-on-surface">Revoke</span>
+</td>
+</tr>
+<tr class="finding-row min-h-[2.75rem] h-11 hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-severity="High">
+<td class="py-2 px-3 text-on-surface font-medium">Unapproved privileged access</td>
+<td class="py-2 px-3 text-on-surface">Iris Tan</td>
+<td class="py-2 px-3 font-label-mono-sm text-label-mono-sm text-on-surface-variant">AWS / BillingAdmin</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1.5 font-label-mono-sm text-label-mono-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary inline-block"></span>High
+                  </span>
+</td>
+<td class="py-2 px-3 text-right">
+<span class="decision-badge inline-block border border-outline-variant rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm bg-surface-container-lowest text-on-surface-variant">Pending</span>
+</td>
+</tr>
+<tr class="finding-row min-h-[2.75rem] h-11 hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-severity="Critical">
+<td class="py-2 px-3 text-on-surface font-medium">Orphaned terminated account</td>
+<td class="py-2 px-3 text-on-surface">Ivan Tan</td>
+<td class="py-2 px-3 font-label-mono-sm text-label-mono-sm text-on-surface-variant">GitHub / org admin</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1.5 font-label-mono-sm text-label-mono-sm text-secondary font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>Critical
+                  </span>
+</td>
+<td class="py-2 px-3 text-right">
+<span class="decision-badge inline-block border border-outline-variant rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm bg-surface-container-lowest text-on-surface-variant">Pending</span>
+</td>
+</tr>
+<tr class="finding-row min-h-[2.75rem] h-11 hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-severity="Critical">
+<td class="py-2 px-3 text-on-surface font-medium">Orphaned terminated account</td>
+<td class="py-2 px-3 text-on-surface">Kai Navarro</td>
+<td class="py-2 px-3 font-label-mono-sm text-label-mono-sm text-on-surface-variant">GitHub / org admin</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1.5 font-label-mono-sm text-label-mono-sm text-secondary font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>Critical
+                  </span>
+</td>
+<td class="py-2 px-3 text-right">
+<span class="decision-badge inline-block border border-outline-variant rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm bg-surface-container-lowest text-on-surface-variant">Pending</span>
+</td>
+</tr>
+<tr class="finding-row min-h-[2.75rem] h-11 hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-severity="Medium">
+<td class="py-2 px-3 text-on-surface font-medium">Dormant account</td>
+<td class="py-2 px-3 text-on-surface">Noah Lim</td>
+<td class="py-2 px-3 font-label-mono-sm text-label-mono-sm text-on-surface-variant">Okta / Finance</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1.5 font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline inline-block"></span>Medium
+                  </span>
+</td>
+<td class="py-2 px-3 text-right">
+<span class="decision-badge inline-block border border-outline-variant rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm bg-surface-container-lowest text-on-surface">Retain</span>
+</td>
+</tr>
+<tr class="finding-row min-h-[2.75rem] h-11 hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-severity="High">
+<td class="py-2 px-3 text-on-surface font-medium">Dormant account</td>
+<td class="py-2 px-3 text-on-surface">Theo Castillo</td>
+<td class="py-2 px-3 font-label-mono-sm text-label-mono-sm text-on-surface-variant">AWS / AdminAccess</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1.5 font-label-mono-sm text-label-mono-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary inline-block"></span>High
+                  </span>
+</td>
+<td class="py-2 px-3 text-right">
+<span class="decision-badge inline-block border border-outline-variant rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm bg-surface-container-lowest text-on-surface">Remediate</span>
+</td>
+</tr>
+<tr class="finding-row min-h-[2.75rem] h-11 hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-severity="Medium">
+<td class="py-2 px-3 text-on-surface font-medium">IT self-review conflict</td>
+<td class="py-2 px-3 text-on-surface">Iris Tan</td>
+<td class="py-2 px-3 font-label-mono-sm text-label-mono-sm text-on-surface-variant">GitHub / org admin</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1.5 font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline inline-block"></span>Medium
+                  </span>
+</td>
+<td class="py-2 px-3 text-right">
+<span class="decision-badge inline-block border border-outline-variant rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm bg-surface-container-lowest text-on-surface-variant">Pending</span>
+</td>
+</tr>
+<tr class="finding-row min-h-[2.75rem] h-11 hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-severity="Medium">
+<td class="py-2 px-3 text-on-surface font-medium">IT self-review conflict</td>
+<td class="py-2 px-3 text-on-surface">Kai Navarro</td>
+<td class="py-2 px-3 font-label-mono-sm text-label-mono-sm text-on-surface-variant">GitHub / org admin</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1.5 font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline inline-block"></span>Medium
+                  </span>
+</td>
+<td class="py-2 px-3 text-right">
+<span class="decision-badge inline-block border border-outline-variant rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm bg-surface-container-lowest text-on-surface-variant">Pending</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant">
+<div aria-label="Evidence inspector" class="flex border-b border-outline-variant bg-surface-container-low" role="tablist">
+<button aria-selected="true" class="inspector-tab px-4 py-2.5 font-label-ui text-label-ui text-primary font-semibold border-b-2 border-primary bg-surface-container-lowest focus:outline-none" data-tab="sql" role="tab" type="button">Executed SQL</button>
+<button aria-selected="false" class="inspector-tab px-4 py-2.5 font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface focus:outline-none" data-tab="payload" role="tab" type="button">Outbound payload inspector</button>
+<button aria-selected="false" class="inspector-tab px-4 py-2.5 font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface focus:outline-none" data-tab="ledger" role="tab" type="button">Decision ledger &amp; SHA-256 export</button>
+</div>
+<div class="p-4">
+<div class="tab-panel" id="tab-sql">
+<pre class="bg-surface-container-low border border-outline-variant p-4 font-label-mono text-label-mono text-on-surface overflow-x-auto leading-relaxed"><code><span class="text-primary font-medium">SELECT</span>
+  <span class="text-tertiary">'Orphaned terminated account'</span> <span class="text-primary font-medium">AS</span> finding,
+  h.full_name <span class="text-primary font-medium">AS</span> subject,
+  i.system || <span class="text-tertiary">' / '</span> || i.role_name <span class="text-primary font-medium">AS</span> scope,
+  <span class="text-primary font-medium">CASE WHEN</span> i.is_privileged <span class="text-primary font-medium">THEN</span> <span class="text-tertiary">'Critical'</span> <span class="text-primary font-medium">ELSE</span> <span class="text-tertiary">'High'</span> <span class="text-primary font-medium">END AS</span> severity
+<span class="text-primary font-medium">FROM</span> iam_entitlements i
+<span class="text-primary font-medium">JOIN</span> hris_roster h <span class="text-primary font-medium">ON</span> i.employee_id = h.employee_id
+<span class="text-primary font-medium">WHERE</span> h.employment_status = <span class="text-tertiary">'Terminated'</span>
+  <span class="text-primary font-medium">AND</span> i.account_status = <span class="text-tertiary">'Active'</span>
+<span class="text-primary font-medium">ORDER BY</span> severity <span class="text-primary font-medium">ASC</span>, h.full_name <span class="text-primary font-medium">ASC</span>;</code></pre>
+</div>
+<div class="tab-panel hidden" id="tab-payload">
+<pre class="bg-surface-container-low border border-outline-variant p-4 font-label-mono text-label-mono text-on-surface overflow-x-auto leading-relaxed"><code>{
+  "mode": "zero-key-local",
+  "engine": "duckdb-wasm-1.29.0",
+  "outbound_bytes": 0,
+  "network_requests": [],
+  "tables_hashed": [
+    { "name": "hris_roster.csv", "bytes": 1428 },
+    { "name": "iam_entitlements.csv", "bytes": 2104 }
+  ]
+}</code></pre>
+</div>
+<div class="tab-panel hidden space-y-4" id="tab-ledger">
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant pb-3">
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">Local decision ledger ready for cryptographic sealing.</p>
+<p class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mt-0.5">8 findings · 4 pending · 4 triaged</p>
+</div>
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant rounded-lg px-3 py-1.5 font-label-ui text-label-ui hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary-container transition-colors duration-150" id="finalize-pack-btn" type="button">Finalize audit pack</button>
+</div>
+<div class="hidden bg-surface-container-low border border-outline-variant p-3 font-label-mono-sm text-label-mono-sm text-on-surface" id="audit-pack-receipt">
+<div class="text-primary font-medium">Audit pack sealed locally (0 B outbound)</div>
+<div class="mt-1 text-on-surface-variant break-all">SHA-256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    (function () {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const searchInput = document.getElementById('search-findings');
+      const rows = document.querySelectorAll('.finding-row');
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        rows.forEach((row) => {
+          const severity = row.getAttribute('data-severity');
+          const text = row.textContent.toLowerCase();
+          const matchesSeverity = activeFilter === 'all' || severity === activeFilter;
+          const matchesQuery = !query || text.includes(query);
+          row.classList.toggle('hidden', !(matchesSeverity && matchesQuery));
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) => {
+            b.classList.remove('text-primary', 'font-semibold', 'bg-surface-container-lowest', 'border', 'border-outline-variant');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.remove('text-on-surface-variant');
+          btn.classList.add('text-primary', 'font-semibold', 'bg-surface-container-lowest', 'border', 'border-outline-variant');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      const decisions = ['Pending', 'Revoke', 'Retain', 'Remediate'];
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          const badge = row.querySelector('.decision-badge');
+          const current = badge.textContent.trim();
+          const next = decisions[(decisions.indexOf(current) + 1) % decisions.length];
+          badge.textContent = next;
+          badge.classList.toggle('text-on-surface-variant', next === 'Pending');
+          badge.classList.toggle('text-on-surface', next !== 'Pending');
+        });
+      });
+
+      const tabs = document.querySelectorAll('.inspector-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('text-primary', 'font-semibold', 'border-b-2', 'border-primary', 'bg-surface-container-lowest');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('text-on-surface-variant');
+          tab.classList.add('text-primary', 'font-semibold', 'border-b-2', 'border-primary', 'bg-surface-container-lowest');
+
+          panels.forEach((p) => p.classList.add('hidden'));
+          document.getElementById('tab-' + target).classList.remove('hidden');
+        });
+      });
+
+      const finalizeBtn = document.getElementById('finalize-pack-btn');
+      const receiptBox = document.getElementById('audit-pack-receipt');
+      finalizeBtn.addEventListener('click', () => {
+        receiptBox.classList.remove('hidden');
+        finalizeBtn.textContent = 'Audit pack finalized';
+      });
+
+      const runAuditBtn = document.getElementById('run-audit-btn');
+      const queryTimeEl = document.getElementById('metric-query-time');
+      runAuditBtn.addEventListener('click', () => {
+        const ms = (42 + Math.random() * 24).toFixed(1);
+        queryTimeEl.textContent = ms + ' ms';
+      });
+
+      const presetBtns = document.querySelectorAll('.preset-btn');
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach((b) => {
+            b.classList.remove('bg-surface-container-low', 'text-on-surface', 'font-semibold');
+            b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          btn.classList.add('bg-surface-container-low', 'text-on-surface', 'font-semibold');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DataLoom — Evidence Triage Workbench</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "primary-fixed": "#abf1d9",
+            "on-primary": "#ffffff",
+            "outline": "#6f7975",
+            "secondary-container": "#d9352f",
+            "on-surface-variant": "#3f4945",
+            "inverse-primary": "#8fd4bd",
+            "inverse-surface": "#313030",
+            "tertiary-fixed-dim": "#ffb4a6",
+            "on-primary-fixed-variant": "#005140",
+            "on-secondary-fixed-variant": "#93000b",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#e5e2e1",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#7c4035",
+            "surface-bright": "#fcf9f8",
+            "surface-container-high": "#ebe7e7",
+            "surface-container": "#f0edec",
+            "error": "#ba1a1a",
+            "tertiary": "#602a20",
+            "on-secondary-container": "#fffbff",
+            "secondary-fixed": "#ffdad6",
+            "secondary": "#b6191a",
+            "surface-container-highest": "#e5e2e1",
+            "on-secondary-fixed": "#410002",
+            "surface-container-low": "#f6f3f2",
+            "on-surface": "#1c1b1b",
+            "surface-tint": "#236a57",
+            "on-tertiary-fixed": "#380c06",
+            "on-tertiary-container": "#ffb1a2",
+            "on-secondary": "#ffffff",
+            "primary": "#004334",
+            "on-tertiary-fixed-variant": "#6f362c",
+            "secondary-fixed-dim": "#ffb4ab",
+            "background": "#fcf9f8",
+            "inverse-on-surface": "#f3f0ef",
+            "on-primary-fixed": "#002018",
+            "on-background": "#1c1b1b",
+            "outline-variant": "#bfc9c3",
+            "primary-container": "#0f5c4a",
+            "surface-dim": "#dcd9d9",
+            "surface": "#fcf9f8",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#8fd4bd",
+            "on-primary-container": "#8dd2bb",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed": "#ffdad4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-mono": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-mono-sm": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "label-ui": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "label-mono": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "headline-lg": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["0.875rem", { "lineHeight": "1.375rem", "fontWeight": "400" }],
+            "label-mono-sm": ["0.75rem", { "lineHeight": "1.125rem", "fontWeight": "400" }],
+            "body-lg": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "label-ui": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["0.75rem", { "lineHeight": "1.125rem", "fontWeight": "400" }],
+            "headline-sm": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "600" }],
+            "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant docked full-width top-0 z-10">
+<div class="flex justify-between items-center w-full px-6 py-3 mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-semibold text-on-surface tracking-tight" href="#">DataLoom</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary font-semibold border-b-2 border-primary pb-1 font-label-ui text-label-ui transition-colors duration-150" href="#">Workbench</a>
+<a class="text-on-surface-variant font-label-ui text-label-ui hover:text-on-surface hover:bg-surface-container-low px-2 py-1 rounded transition-colors duration-150" href="#">Intel peer</a>
+<a class="text-on-surface-variant font-label-ui text-label-ui hover:text-on-surface hover:bg-surface-container-low px-2 py-1 rounded transition-colors duration-150" href="#">Audit receipt</a>
+<a class="text-on-surface-variant font-label-ui text-label-ui hover:text-on-surface hover:bg-surface-container-low px-2 py-1 rounded transition-colors duration-150" href="#">Assistant</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-tint text-on-primary font-label-ui text-label-ui px-4 py-2 rounded-lg hover:bg-primary-container transition-colors duration-150" type="button">
+          Run audit
+        </button>
+</div>
+</div>
+</header>
+<!-- Main Workbench Workspace (Background) -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Sidebar -->
+<aside class="w-60 shrink-0 bg-surface-container-lowest border-r border-outline-variant p-4 flex flex-col gap-6 overflow-y-auto">
+<div>
+<h2 class="font-label-ui text-label-ui text-on-surface-variant mb-3">Loaded datasets</h2>
+<div class="flex flex-col gap-2">
+<div class="p-2.5 bg-surface-container-low border border-outline-variant rounded-lg">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface font-medium truncate">hris_roster.csv</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mt-0.5">(12 rows, 9 cols)</div>
+</div>
+<div class="p-2.5 bg-surface-container-low border border-outline-variant rounded-lg">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface font-medium truncate">iam_entitlements.csv</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mt-0.5">(15 rows, 8 cols)</div>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-4">
+<h2 class="font-label-ui text-label-ui text-on-surface-variant mb-3">Active review rules</h2>
+<ul class="flex flex-col gap-2 font-body-sm text-body-sm text-on-surface">
+<li class="py-1 border-b border-outline-variant/60">Orphaned terminated accounts</li>
+<li class="py-1 border-b border-outline-variant/60">Unapproved privileged access</li>
+<li class="py-1 border-b border-outline-variant/60">Dormant over 90 days</li>
+<li class="py-1">IT self-review conflicts</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-6 overflow-y-auto flex flex-col gap-4">
+<!-- Page Header & Summary Strip -->
+<div class="flex flex-wrap items-start justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Evidence triage workbench</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Reconcile HRIS, IAM, and scanner CSVs locally in DuckDB-WASM and export a SHA-256 audit receipt.</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2 flex items-center gap-4 font-label-mono-sm text-label-mono-sm">
+<span>Findings <strong class="text-on-surface font-semibold">8</strong></span>
+<span class="text-outline-variant">|</span>
+<span>High or critical <strong class="text-secondary font-semibold">4</strong></span>
+<span class="text-outline-variant">|</span>
+<span>Controls <strong class="text-on-surface font-semibold">5</strong></span>
+<span class="text-outline-variant">|</span>
+<span>Query time <strong class="text-on-surface font-semibold">59.2 ms</strong></span>
+</div>
+</div>
+<!-- Preset Toggle & Status -->
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="inline-flex bg-surface-container-low border border-outline-variant rounded-lg p-0.5">
+<button class="bg-surface-container-lowest text-on-surface font-label-ui text-label-ui px-3 py-1.5 rounded border border-outline-variant" type="button">User access review</button>
+<button class="text-on-surface-variant font-label-ui text-label-ui px-3 py-1.5 rounded hover:text-on-surface" type="button">Vulnerability and SBOM</button>
+</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+          2 local tables loaded · 0 B outbound
+        </div>
+</div>
+<!-- Filter Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<button class="bg-surface-tint text-on-primary font-label-ui text-label-ui px-3 py-1.5 rounded-lg" type="button">All (8)</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-label-ui text-label-ui px-3 py-1.5 rounded-lg hover:bg-surface-container-low" type="button">Critical (2)</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-label-ui text-label-ui px-3 py-1.5 rounded-lg hover:bg-surface-container-low" type="button">High (2)</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-label-ui text-label-ui px-3 py-1.5 rounded-lg hover:bg-surface-container-low" type="button">Medium (4)</button>
+</div>
+<div class="relative w-64">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-1.5 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-surface-tint" placeholder="Search findings..." type="text" value=""/>
+</div>
+</div>
+<!-- Findings Table -->
+<div class="bg-surface-container-lowest border border-outline-variant overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant">ID</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant">Subject</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant">Scope</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant">Severity</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant">Decision</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm">
+<tr class="hover:bg-surface-container-low">
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">F-01</td>
+<td class="py-3 px-4 text-on-surface font-medium">Lena Cruz</td>
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">AWS / Developer</td>
+<td class="py-3 px-4"><span class="inline-block border border-outline-variant bg-surface-container-lowest rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm text-tertiary font-medium">High</span></td>
+<td class="py-3 px-4 text-on-surface-variant">revoke</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">F-02</td>
+<td class="py-3 px-4 text-on-surface font-medium">Iris Tan</td>
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">AWS / BillingAdmin</td>
+<td class="py-3 px-4"><span class="inline-block border border-outline-variant bg-surface-container-lowest rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm text-tertiary font-medium">High</span></td>
+<td class="py-3 px-4 text-on-surface-variant">Pending</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">F-03</td>
+<td class="py-3 px-4 text-on-surface font-medium">Ivan Tan</td>
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">GitHub / org admin</td>
+<td class="py-3 px-4"><span class="inline-block border border-outline-variant bg-surface-container-lowest rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm text-secondary font-medium">Critical</span></td>
+<td class="py-3 px-4 text-on-surface-variant">Pending</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">F-04</td>
+<td class="py-3 px-4 text-on-surface font-medium">Kai Navarro</td>
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">GitHub / org admin</td>
+<td class="py-3 px-4"><span class="inline-block border border-outline-variant bg-surface-container-lowest rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm text-secondary font-medium">Critical</span></td>
+<td class="py-3 px-4 text-on-surface-variant">Pending</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">F-05</td>
+<td class="py-3 px-4 text-on-surface font-medium">Noah Lim</td>
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">Okta / Finance</td>
+<td class="py-3 px-4"><span class="inline-block border border-outline-variant bg-surface-container-lowest rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm text-on-surface">Medium</span></td>
+<td class="py-3 px-4 text-on-surface-variant">Retain</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">F-06</td>
+<td class="py-3 px-4 text-on-surface font-medium">Theo Castillo</td>
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">AWS / AdminAccess</td>
+<td class="py-3 px-4"><span class="inline-block border border-outline-variant bg-surface-container-lowest rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm text-tertiary font-medium">High</span></td>
+<td class="py-3 px-4 text-on-surface-variant">Remediate</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">F-07</td>
+<td class="py-3 px-4 text-on-surface font-medium">Iris Tan</td>
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">GitHub / org admin</td>
+<td class="py-3 px-4"><span class="inline-block border border-outline-variant bg-surface-container-lowest rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm text-on-surface">Medium</span></td>
+<td class="py-3 px-4 text-on-surface-variant">Pending</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">F-08</td>
+<td class="py-3 px-4 text-on-surface font-medium">Kai Navarro</td>
+<td class="py-3 px-4 font-label-mono-sm text-label-mono-sm text-on-surface">GitHub / org admin</td>
+<td class="py-3 px-4"><span class="inline-block border border-outline-variant bg-surface-container-lowest rounded-lg px-2 py-0.5 font-label-mono-sm text-label-mono-sm text-on-surface">Medium</span></td>
+<td class="py-3 px-4 text-on-surface-variant">Pending</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+<!-- Light-to-Medium Scrim + Centered Modal Consent Dialog -->
+<div aria-labelledby="modal-title" aria-modal="true" class="fixed inset-0 z-50 bg-on-surface/25 flex items-center justify-center p-6" role="dialog">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg w-[45rem] max-w-[92vw] p-6 flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="modal-title">
+          Send sanitized lookup to the intel peer?
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          The peer will receive exactly the payload below. It contains public CVE IDs and control codes only. No employee names, emails, hostnames, IPs or raw rows are sent.
+        </p>
+</div>
+<div class="font-label-mono text-label-mono text-on-surface">
+        Peer origin: http://127.0.0.1:8098
+      </div>
+<pre class="bg-surface-container-low border border-outline-variant rounded-lg p-4 font-label-mono text-label-mono text-on-surface overflow-x-auto"><code>{
+  "cve_ids": [],
+  "control_codes": [
+    "ISO27001-A.5.18",
+    "ISO27001-A.8.2",
+    "PCI-DSS-7.2.4",
+    "SOC2-CC6.1",
+    "SOC2-CC6.3"
+  ]
+}</code></pre>
+<div class="flex flex-col gap-1">
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+          109 bytes outbound · Allowed fields: cve_ids, control_codes · Raw rows: 0 · PII fields: 0
+        </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+          This payload matches what the Outbound payload inspector shows.
+        </div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2 border-t border-outline-variant">
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-label-ui text-label-ui px-4 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-150" type="button">
+          Keep data local
+        </button>
+<button class="bg-surface-tint text-on-primary font-label-ui text-label-ui px-4 py-2 rounded-lg hover:bg-primary-container transition-colors duration-150" type="button">
+          Send to intel peer
+        </button>
+</div>
+</div>
+</div>
+</body></html>

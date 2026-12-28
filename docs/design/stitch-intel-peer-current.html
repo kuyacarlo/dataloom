@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DataLoom Intel Peer — Public threat and control catalog</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#93000b",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#602a20",
+            "secondary-container": "#d9352f",
+            "outline": "#6f7975",
+            "surface-container": "#f0edec",
+            "secondary-fixed-dim": "#ffb4ab",
+            "primary-fixed-dim": "#8fd4bd",
+            "tertiary-container": "#7c4035",
+            "on-error": "#ffffff",
+            "surface-tint": "#236a57",
+            "primary-container": "#0f5c4a",
+            "tertiary-fixed-dim": "#ffb4a6",
+            "outline-variant": "#bfc9c3",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#410002",
+            "on-tertiary-fixed-variant": "#6f362c",
+            "on-surface-variant": "#3f4945",
+            "surface-container-low": "#f6f3f2",
+            "secondary": "#b6191a",
+            "surface-container-highest": "#e5e2e1",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#313030",
+            "background": "#fcf9f8",
+            "on-primary": "#ffffff",
+            "surface-bright": "#fcf9f8",
+            "primary-fixed": "#abf1d9",
+            "on-tertiary-container": "#ffb1a2",
+            "on-primary-container": "#8dd2bb",
+            "inverse-on-surface": "#f3f0ef",
+            "error-container": "#ffdad6",
+            "on-background": "#1c1b1b",
+            "surface-dim": "#dcd9d9",
+            "on-primary-fixed": "#002018",
+            "on-surface": "#1c1b1b",
+            "surface-variant": "#e5e2e1",
+            "on-secondary-container": "#fffbff",
+            "surface": "#fcf9f8",
+            "on-primary-fixed-variant": "#005140",
+            "inverse-primary": "#8fd4bd",
+            "on-tertiary-fixed": "#380c06",
+            "primary": "#004334",
+            "secondary-fixed": "#ffdad6",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#ffdad4",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#ebe7e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Inter"
+            ],
+            "label-mono-sm": [
+              "JetBrains Mono"
+            ],
+            "headline-lg-mobile": [
+              "Inter"
+            ],
+            "label-ui": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "label-mono": [
+              "JetBrains Mono"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "headline-lg": [
+              "1.75rem",
+              {
+                "lineHeight": "2.25rem",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "1rem",
+              {
+                "lineHeight": "1.5rem",
+                "fontWeight": "600"
+              }
+            ],
+            "label-mono-sm": [
+              "0.75rem",
+              {
+                "lineHeight": "1.125rem",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "1.5rem",
+              {
+                "lineHeight": "2rem",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-ui": [
+              "0.75rem",
+              {
+                "lineHeight": "1rem",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "0.875rem",
+              {
+                "lineHeight": "1.375rem",
+                "fontWeight": "400"
+              }
+            ],
+            "label-mono": [
+              "0.8125rem",
+              {
+                "lineHeight": "1.25rem",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "0.75rem",
+              {
+                "lineHeight": "1.125rem",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "1rem",
+              {
+                "lineHeight": "1.5rem",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "1.25rem",
+              {
+                "lineHeight": "1.75rem",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="sticky top-0 z-20 w-full bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex justify-between items-center w-full max-w-[90rem] px-6 py-3 mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-semibold text-on-surface tracking-tight" href="#">DataLoom Intel Peer</a>
+<nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+<a aria-current="page" class="text-primary font-label-ui text-label-ui font-semibold border-b-2 border-primary pb-1 transition-colors duration-150" href="#">Catalog</a>
+<a class="text-on-surface-variant font-label-ui text-label-ui hover:text-on-surface pb-1 border-b-2 border-transparent transition-colors duration-150" href="#compliance-controls">Controls</a>
+<a class="text-on-surface-variant font-label-ui text-label-ui hover:text-on-surface pb-1 border-b-2 border-transparent transition-colors duration-150" href="#">Assistant</a>
+</nav>
+</div>
+<div class="flex items-center">
+<a class="font-label-ui text-label-ui font-semibold text-primary hover:underline underline-offset-4 transition-colors duration-150" href="#">Open Desk</a>
+</div>
+</div>
+</header>
+<main class="w-full max-w-[90rem] mx-auto px-6 py-8">
+<section aria-labelledby="catalog-heading" class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface" id="catalog-heading">Public threat and control catalog</h1>
+<p class="mt-2 font-body-lg text-body-lg text-on-surface-variant max-w-[65ch]">
+        Read-only CISA KEV snapshot and compliance control reference queried over the OAW action bridge.
+      </p>
+<div class="mt-5 flex flex-wrap items-center gap-y-2 border-y border-outline-variant py-2.5 bg-surface-container-lowest px-4 font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span class="pr-4 border-r border-outline-variant">KEV entries: <strong class="font-medium text-on-surface">1,667</strong></span>
+<span class="px-4 border-r border-outline-variant">Snapshot date: <strong class="font-medium text-on-surface">2026-12-23</strong></span>
+<span class="px-4 border-r border-outline-variant">Controls: <strong class="font-medium text-on-surface">7</strong></span>
+<span class="pl-4">Catalog size: <strong class="font-medium text-on-surface">1.86 MB (CC0)</strong></span>
+</div>
+<form class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 min-h-[2.75rem]" id="kev-filter-form">
+<div class="flex-1 min-w-0">
+<label class="sr-only" for="kev-search">Search CVE, vendor, or product</label>
+<input class="w-full min-h-[2.75rem] bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" id="kev-search" placeholder="CVE-2026-12345, vendor, or product" type="text"/>
+</div>
+<div class="sm:w-48 shrink-0">
+<label class="sr-only" for="ransomware-filter">Ransomware status</label>
+<select class="w-full min-h-[2.75rem] bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" id="ransomware-filter">
+<option value="all">All entries</option>
+<option value="Known">Known</option>
+<option value="Unknown">Unknown</option>
+</select>
+</div>
+<button class="min-h-[2.75rem] px-4 py-2 bg-primary-container text-on-primary font-label-ui text-label-ui rounded-lg hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 transition-colors duration-150 shrink-0 whitespace-nowrap" type="submit">
+          Filter catalog
+        </button>
+</form>
+</section>
+<section aria-label="CISA KEV vulnerabilities" class="mb-12">
+<div class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant whitespace-nowrap" scope="col">CVE</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant whitespace-nowrap" scope="col">Vendor and product</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant whitespace-nowrap" scope="col">Added</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant whitespace-nowrap" scope="col">Due</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant whitespace-nowrap" scope="col">Ransomware</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="kev-table-body">
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-ransomware="Known">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap">CVE-2026-21894</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">Palo Alto Networks PAN-OS</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2026-12-18</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2027-01-08</td>
+<td class="py-2.5 px-4 font-label-mono-sm text-label-mono-sm text-secondary whitespace-nowrap">Known</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-ransomware="Known">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap">CVE-2026-19402</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">Fortinet FortiOS</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2026-12-14</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2027-01-04</td>
+<td class="py-2.5 px-4 font-label-mono-sm text-label-mono-sm text-secondary whitespace-nowrap">Known</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-ransomware="Known">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap">CVE-2025-55120</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">Ivanti Connect Secure</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-11-29</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-12-20</td>
+<td class="py-2.5 px-4 font-label-mono-sm text-label-mono-sm text-secondary whitespace-nowrap">Known</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-ransomware="Unknown">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap">CVE-2025-48911</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">Microsoft Exchange Server</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-11-12</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-12-03</td>
+<td class="py-2.5 px-4 font-label-mono-sm text-label-mono-sm text-on-surface-variant whitespace-nowrap">Unknown</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-ransomware="Known">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap">CVE-2025-44023</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">Cisco IOS XE</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-10-28</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-11-18</td>
+<td class="py-2.5 px-4 font-label-mono-sm text-label-mono-sm text-secondary whitespace-nowrap">Known</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-ransomware="Unknown">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap">CVE-2025-39104</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">Atlassian Confluence</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-10-09</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-10-30</td>
+<td class="py-2.5 px-4 font-label-mono-sm text-label-mono-sm text-on-surface-variant whitespace-nowrap">Unknown</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-ransomware="Known">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap">CVE-2025-31288</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">Citrix NetScaler ADC</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-09-21</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-10-12</td>
+<td class="py-2.5 px-4 font-label-mono-sm text-label-mono-sm text-secondary whitespace-nowrap">Known</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-ransomware="Unknown">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap">CVE-2025-27450</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">VMware vCenter Server</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-09-04</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-09-25</td>
+<td class="py-2.5 px-4 font-label-mono-sm text-label-mono-sm text-on-surface-variant whitespace-nowrap">Unknown</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-ransomware="Unknown">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap">CVE-2025-22109</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">Apache HTTP Server</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-08-19</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-09-09</td>
+<td class="py-2.5 px-4 font-label-mono-sm text-label-mono-sm text-on-surface-variant whitespace-nowrap">Unknown</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-ransomware="Known">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap">CVE-2025-18432</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">SonicWall SonicOS</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-08-02</td>
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface-variant whitespace-nowrap">2025-08-23</td>
+<td class="py-2.5 px-4 font-label-mono-sm text-label-mono-sm text-secondary whitespace-nowrap">Known</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="controls-heading" id="compliance-controls">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4" id="controls-heading">Compliance control reference</h2>
+<div class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant whitespace-nowrap" scope="col">Code</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant whitespace-nowrap" scope="col">Framework</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant whitespace-nowrap" scope="col">Title</th>
+<th class="py-2.5 px-4 font-label-ui text-label-ui text-on-surface-variant" scope="col">Summary</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap align-top">ISO 27001:2022 A.5.18</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap align-top">ISO/IEC 27001</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface font-medium whitespace-nowrap align-top">Access rights</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface-variant align-top">Provision, review, and revoke user access rights in accordance with organizational access control policy.</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap align-top">ISO 27001:2022 A.8.2</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap align-top">ISO/IEC 27001</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface font-medium whitespace-nowrap align-top">Privileged access rights</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface-variant align-top">Restrict and tightly control allocation and use of privileged access rights across production systems.</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap align-top">PCI DSS v4.0.1 7.2.4</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap align-top">PCI DSS</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface font-medium whitespace-nowrap align-top">User access review</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface-variant align-top">Review all user accounts and related access privileges at least once every six months to ensure appropriateness.</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap align-top">SOC 2 CC6.1</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap align-top">AICPA SOC 2</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface font-medium whitespace-nowrap align-top">Logical access security</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface-variant align-top">Implement logical access security software, infrastructure, and architectures over protected information assets.</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-label-mono text-label-mono text-on-surface whitespace-nowrap align-top">PH NPC Circular 2022-01</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap align-top">PH NPC</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface font-medium whitespace-nowrap align-top">Security incident &amp; breach reporting</td>
+<td class="py-2.5 px-4 font-body-md text-body-md text-on-surface-variant align-top">Notify the National Privacy Commission and affected data subjects within 72 hours of personal data breach discovery.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<script>
+    (function () {
+      const form = document.getElementById('kev-filter-form');
+      const searchInput = document.getElementById('kev-search');
+      const ransomwareSelect = document.getElementById('ransomware-filter');
+      const rows = Array.from(document.querySelectorAll('#kev-table-body tr'));
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        const ransomware = ransomwareSelect.value;
+
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const rowRansomware = row.getAttribute('data-ransomware');
+          const matchesQuery = !query || text.includes(query);
+          const matchesRansomware = ransomware === 'all' || rowRansomware === ransomware;
+          row.style.display = matchesQuery && matchesRansomware ? '' : 'none';
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        applyFilters();
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      ransomwareSelect.addEventListener('change', applyFilters);
+    })();
+  </script>
+</body></html>
